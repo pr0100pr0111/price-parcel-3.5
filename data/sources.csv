@@ -1,0 +1,15 @@
+﻿site_id,url,title,status,tables,rows_tr,json_ld,bytes,collected_at,split_draft,category,notes
+printservis,https://www.printservis.ru/id/remont_telefonov_planshety/,Принт-Сервис :: Прайс-лист на ремонт смартфонов планшетов,200,3,55,False,26410,2026-12-09,holdout,телефоны и планшеты,
+usbshop44,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,"РЕМОНТ ТЕЛЕФОНОВ, НОУТБУКОВ, ПЛАНШЕТОВ В КОСТРОМЕ USB СЕРВИС ул. Советская 119 |",200,6,66,False,137325,2026-12-09,train,смешанная,много таблиц
+click_s,https://click-s.ru/,Клик-сервис,200,7,132,False,129971,2026-12-09,train,смешанная,много таблиц
+remont_telefonov_spb,https://remont-telefonov-spb.ru/prices/,Цены,200,5,75,False,22756,2026-12-09,train,телефоны,много таблиц
+kompyuternaya_spb,https://kompyuternaya.spb.ru/uslugi/remont-telefonov,Ремонт телефонов в СПб от 750 ₽ — сотовые и смартфоны,200,2,28,True,151223,2026-12-09,train,телефоны,есть JSON-LD
+repairmobile,https://repairmobile.ru/phones/,Ремонт телефонов и смартфонов в Москве | RepairMobile,200,1,9,True,279979,2026-12-09,train,телефоны,есть JSON-LD
+dilaxy,https://www.dilaxy.ru/remont-telefonov/remont-apple-iphone/iphone-13.html,Ремонт Iphone 13 в Санкт-Петербурге,200,1,19,False,151351,2026-12-09,holdout,телефоны,
+tvoy_servis,https://tvoy-servis.ru/remont-planshetov/,Ремонт планшетов в Москве — Твой Сервис,200,1,30,False,108359,2026-12-09,holdout,планшеты,
+rabit,https://rabit.ru/tablet/,Ремонт планшетов андроид в Москве - Сервисный центр с выездом на дом,200,1,5,True,238277,2026-12-09,train,планшеты,есть JSON-LD
+astraservice,https://astraservice.ru/remont-planshetov/,Ремонт планшетов в Москве | Цены на ремонт планшетов в СЦ «Астра-Сервис»,200,0,0,True,79836,2026-12-09,train,планшеты,"таблиц нет, разметка на div или JS; есть JSON-LD"
+ritmservice,https://www.ritmservice.ru/direction/telefon-remont/,"Ремонт техники в Омске - ноутбуки, ПК, принтеры, телефоны",200,1,13,True,70225,2026-12-09,train,смешанная,есть JSON-LD
+askon55,https://askon55.ru/price/,Прайс-лист | Аскон55 — цены на ремонт и заправку в Омске,200,5,29,True,26969,2026-12-09,holdout,смешанная,есть JSON-LD; много таблиц
+aiti_nn,https://www.aiti-nn.ru/price.html,"Цены на ремонт цифровой техники в Нижнем Новгороде | ""Айти-НН""",200,12,130,False,85072,2026-12-09,holdout,смешанная,много таблиц
+quantumservice,https://quantumservice.ru/pricelist,Цены на ремонт телефонов и ноутбуков - Quantum Service,200,0,0,True,147511,2026-12-09,train,смешанная,"таблиц нет, разметка на div или JS; есть JSON-LD"

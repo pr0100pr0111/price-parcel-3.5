@@ -1,0 +1,7 @@
+﻿site_id,split,url,section_name,row_order,service_name,price_type,amount,currency,unit,condition,raw_text,labeled_by
+astar,train,https://example.ru/price,Диагностика и обслуживание,1,Диагностика ноутбука,cond_free,0,RUB,услуга,при дальнейшем ремонте,Диагностика ноутбука - 0 руб. при дальнейшем ремонте,u05
+astar,train,https://example.ru/price,Диагностика и обслуживание,2,Чистка системы охлаждения,from,2500,RUB,услуга,,Чистка системы охлаждения - от 2 500 ₽,u05
+astar,train,https://example.ru/price,Ремонт экрана,3,Замена матрицы,exact,4900,RUB,услуга,,Замена матрицы - 4900 руб.,u02
+astar,train,https://example.ru/price,Доставка,4,Выезд курьера,free,0,RUB,услуга,,Выезд курьера - бесплатно,u03
+astar,train,https://example.ru/price,Сложный ремонт,5,Восстановление после залития,missing,,,услуга,по согласованию,Восстановление после залития - по согласованию,u04
+astar,train,https://example.ru/price,Сложный ремонт,6,Ремонт цепи питания,from,1500,RUB,услуга,диапазон 1500-3000,Ремонт цепи питания - 1500-3000 руб.,u01

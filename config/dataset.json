@@ -1,0 +1,147 @@
+{
+  "category": "Ремонт мобильной цифровой техники: смартфоны и планшеты",
+  "status": "proposed_before_parser_development",
+  "note": "Возвращено исходное предложение координатора: 14 train + 6 holdout. split_draft в sources.csv является другим черновиком. Проверить владельцев и подтвердить отсутствие настройки на holdout перед фиксацией.",
+  "sites": [
+    {
+      "site_id": "printservis",
+      "url": "https://www.printservis.ru/id/remont_telefonov_planshety/",
+      "split": "train",
+      "owner_group": "printservis",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "usbshop44",
+      "url": "https://usbshop44.ru/remont-telefonov-noutbukov-planshetov",
+      "split": "train",
+      "owner_group": "usbshop44",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "click_s",
+      "url": "https://click-s.ru/",
+      "split": "train",
+      "owner_group": "click_s",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "remont_telefonov_spb",
+      "url": "https://remont-telefonov-spb.ru/prices/",
+      "split": "train",
+      "owner_group": "remont_telefonov_spb",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "kompyuternaya_spb",
+      "url": "https://kompyuternaya.spb.ru/uslugi/remont-telefonov",
+      "split": "train",
+      "owner_group": "kompyuternaya_spb",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "repairmobile",
+      "url": "https://repairmobile.ru/phones/",
+      "split": "train",
+      "owner_group": "repairmobile",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "dilaxy",
+      "url": "https://www.dilaxy.ru/remont-telefonov/remont-apple-iphone/iphone-13.html",
+      "split": "train",
+      "owner_group": "dilaxy",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "tvoy_servis",
+      "url": "https://tvoy-servis.ru/remont-planshetov/",
+      "split": "train",
+      "owner_group": "tvoy_servis",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "rabit",
+      "url": "https://rabit.ru/tablet/",
+      "split": "train",
+      "owner_group": "rabit",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "astraservice",
+      "url": "https://astraservice.ru/remont-planshetov/",
+      "split": "train",
+      "owner_group": "astraservice",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "ritmservice",
+      "url": "https://www.ritmservice.ru/direction/telefon-remont/",
+      "split": "train",
+      "owner_group": "ritmservice",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "askon55",
+      "url": "https://askon55.ru/price/",
+      "split": "train",
+      "owner_group": "askon55",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "aiti_nn",
+      "url": "https://www.aiti-nn.ru/price.html",
+      "split": "train",
+      "owner_group": "aiti_nn",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "quantumservice",
+      "url": "https://quantumservice.ru/pricelist",
+      "split": "train",
+      "owner_group": "quantumservice",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "helpservis",
+      "url": "https://helpservis.ru/prajs-list-na-remont-telefonov-planshetov-i-navigatorov",
+      "split": "holdout",
+      "owner_group": "helpservis",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "electronik_spb",
+      "url": "https://electronik-spb.com/uslugi/remont-telefonov-i-planshetov",
+      "split": "holdout",
+      "owner_group": "electronik_spb",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "pedant",
+      "url": "https://pedant-novosibirsk.ru/remont-iphone-13-13mini-13pro-13promax/",
+      "split": "holdout",
+      "owner_group": "pedant",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "pioneer_service",
+      "url": "https://novosib.pioneer-service.ru/прайс-лист/",
+      "split": "holdout",
+      "owner_group": "pioneer_service",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "gostsc",
+      "url": "https://gostsc.ru/tablet/price-repair-tablet.html",
+      "split": "holdout",
+      "owner_group": "gostsc",
+      "ownership_verified": false
+    },
+    {
+      "site_id": "asc",
+      "url": "https://kzn.asc-rem.ru/remont-planshetov",
+      "split": "holdout",
+      "owner_group": "asc",
+      "ownership_verified": false
+    }
+  ]
+}
