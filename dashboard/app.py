@@ -1,3 +1,5 @@
+import math
+from urllib.parse import urlsplit
 import io # нужен, чтобы читать CSV, который пользователь загрузил прямо в браузере
 from pathlib import Path # для удобной работы с путями к файлам и папкам на любом компьютере
 import pandas as pd # для работы с таблицами (как Excel, только внутри Python)
@@ -18,12 +20,13 @@ ALLOWED_PRICE_TYPE_NAMES = { # множество всех допустимых 
     "from", # цена с приставкой "от" (например, от 2500 руб.)
     "cond_free", # условный ноль (например, 0 руб. при дальнейшем ремонте)
     "free", # безусловно бесплатная услуга (например, выезд курьера бесплатно)
+    "range", # диапазон с нижней и верхней границей
     "missing", # цены в строке вообще нет (прочерк или "по договоренности")
 }
 
 MIN_REASONABLE_AMOUNT = 0 # дешевле нуля услуга стоить не может
 SUSPICIOUS_CHEAP_AMOUNT = 50 # все, что дешевле 50 рублей, скорее всего заглушка или цена за винт
-MAX_REASONABLE_AMOUNT = 150000 # дороже 150 тысяч рублей за ремонт ноутбука - почти наверняка ошибка разбора
+MAX_REASONABLE_AMOUNT = 150000 # рабочий порог для ручной проверки, не доказанная граница цен
 
 TABLE_NAMES = ["archive", "metrics", "errors", "benchmarks", "gold", "restarts"] # все таблицы дашборда: четыре обязательные и две, которые появятся позже
 
@@ -93,7 +96,8 @@ def parse_amount(raw_amount): # аккуратно превращаем сумм
         text = text.replace(currency_mark, "") # просто выкидываем обозначение валюты
     text = text.replace("\u00a0", "").replace(" ", "").replace(",", ".") # убираем пробелы (и неразрывный) и меняем запятую на точку
     try:
-        return float(text) # пробуем прочитать как число
+        value = float(text)
+        return value if math.isfinite(value) else None # NaN/inf не являются ценами
     except ValueError:
         return None # не число - считаем, что суммы нет, и не роняем программу
 
@@ -161,7 +165,7 @@ def validate_single_price_row(price_row): # проверяем одну стро
     if price_type in {"exact", "from"} and is_amount_present and MIN_REASONABLE_AMOUNT < amount <= SUSPICIOUS_CHEAP_AMOUNT: # цена мелкая, но положительная
         found_problems_list.append("Подозрительно низкая сумма (1-50 ₽)") # обычно это заглушка, а не цена ремонта
 
-    if price_type in {"free", "cond_free"} and is_amount_present and amount != 0: # бесплатная услуга, но сумма не ноль
+    if price_type in {"free", "cond_free"} and (not is_amount_present or amount != 0): # бесплатная услуга, но сумма не ноль
         found_problems_list.append("Для бесплатной услуги сумма != 0") # фиксируем несоответствие
 
     if is_amount_present and (amount < MIN_REASONABLE_AMOUNT or amount > MAX_REASONABLE_AMOUNT): # сумма вне разумного диапазона
@@ -174,9 +178,13 @@ def validate_single_price_row(price_row): # проверяем одну стро
 
     raw_page_url = price_row.get("url", "") # достаем ссылку на исходную страницу
     page_url = "" if pd.isna(raw_page_url) else str(raw_page_url).strip().lower() # NaN превращаем в пустую строку, ссылку приводим к нижнему регистру
-    if not (page_url.startswith("http://") or page_url.startswith("https://")): # ссылка должна начинаться с нормального протокола
+    if urlsplit(page_url).scheme not in {"http", "https"} or not urlsplit(page_url).hostname: # ссылка должна начинаться с нормального протокола
         found_problems_list.append("Некорректный URL") # иначе на защите не докажем, откуда взялась цена
 
+    if price_type == "range":
+        upper = parse_amount(price_row.get("amount_max"))
+        if amount is None or upper is None or upper < amount:
+            found_problems_list.append("Неверные границы диапазона")
     return found_problems_list # пустой список значит, что строка прошла проверку
 
 
@@ -194,7 +202,7 @@ def check_price_rows_table(price_rows_table): # прогоняем валида�
             "problems": " | ".join(problems), # все найденные проблемы через разделитель
             "status": "ок" if problems == [] else "проверить", # короткий статус для фильтра
         })
-    return pd.DataFrame(report_rows_list), "" # отчет и пустая строка вместо ошибки
+    return pd.DataFrame(report_rows_list, columns=["row", "service_name", "problems", "status"]), "" # отчет и пустая строка вместо ошибки
 
 
 def create_demo_tables(): # собираем демонстрационные таблицы на случай, пока реальные CSV не готовы
@@ -310,7 +318,7 @@ def files_signature(data_folder): # "отпечаток" папки data: мен
 
 
 @st.cache_data(show_spinner=False) # кэшируем чтение файлов, чтобы каждый клик по фильтру не перечитывал диск
-def load_dashboard_tables(data_folder_text, data_signature): # data_signature внутри не нужен, он только заставляет кэш сбрасываться при новых файлах
+def load_dashboard_tables(data_folder_text, data_signature, demo_mode=False): # data_signature внутри не нужен, он только заставляет кэш сбрасываться при новых файлах
     data_folder = Path(data_folder_text) # превращаем строку обратно в путь
     demo_tables = create_demo_tables() # демо-таблицы пригодятся, если какой-то файл не загрузится
     loaded_tables = {} # сюда собираем итоговые таблицы
@@ -320,6 +328,9 @@ def load_dashboard_tables(data_folder_text, data_signature): # data_signature в
         spec = TABLE_SPECS[table_name] # описание конкретной таблицы
         file_path = data_folder / spec["file_name"] # путь к ее CSV
         table, notice = load_one_table(file_path, spec, demo_tables[table_name]) # пытаемся загрузить реальные данные
+        if notice and not demo_mode:
+            table = pd.DataFrame(columns=spec["required_columns"])
+            notice = notice.replace("показываю демо", "реальных данных нет")
         loaded_tables[table_name] = table # запоминаем результат
         if notice != "" and not spec.get("optional", False): # про необязательные файлы не шумим
             data_notices.append(notice)
@@ -335,7 +346,8 @@ def collect_all_site_ids(*tables): # собираем список сайтов 
     return sorted(site_ids) # отдаем по алфавиту
 
 
-dashboard_tables, data_notices = load_dashboard_tables(str(data_folder_path), files_signature(data_folder_path)) # читаем данные при старте, результат кэшируется
+demo_mode = st.sidebar.checkbox("Показывать демо вместо отсутствующих данных", value=False)
+dashboard_tables, data_notices = load_dashboard_tables(str(data_folder_path), files_signature(data_folder_path), demo_mode) # читаем данные при старте, результат кэшируется
 archive_table = dashboard_tables["archive"] # статистика сборщика по сайтам
 metrics_table = dashboard_tables["metrics"] # метрики качества двух методов
 errors_table = dashboard_tables["errors"] # каталог разобранных ошибок
@@ -348,7 +360,7 @@ st.title("Кейс 05 (Яндекс): извлечение прайс-листо
 required_table_names = [table_name for table_name in TABLE_NAMES if not TABLE_SPECS[table_name].get("optional", False)] # четыре обязательные таблицы
 existing_files_count = sum((data_folder_path / TABLE_SPECS[table_name]["file_name"]).exists() for table_name in required_table_names) # сколько из них реально лежит в data/
 if existing_files_count == 0: # папка data/ пока пустая
-    st.info("Режим прототипа: показаны демонстрационные данные по теме ремонта ноутбуков. Положи CSV в data/ - дашборд подхватит их сам.")
+    st.info("Реальные результаты ещё не добавлены. Демо включается отдельно в боковой панели." if not demo_mode else "ДЕМО: демонстрационные цифры не являются результатами проекта.")
 elif data_notices: # файлы есть, но не все прочитались
     notices_text = "Не все взято из папки data/:\n" + "\n".join(f"- {notice}" for notice in data_notices) # каждый косяк отдельным пунктом
     st.warning(notices_text) # показываем, что именно подставили демо-данными
@@ -427,7 +439,7 @@ with archive_tab: # первая вкладка: сколько страниц �
 with quality_tab: # вторая вкладка: сравнение Метода 1 и Метода 2
     st.subheader("Сравнение Метода 1 и Метода 2")
 
-    metric_column_names = TABLE_SPECS["metrics"]["number_columns"] # семь числовых метрик, их и усредняем
+    metric_column_names = TABLE_SPECS["metrics"]["number_columns"] + [c for c in ["currency_acc", "unit_acc", "amount_max_acc"] if c in filtered_metrics_table.columns] # семь числовых метрик, их и усредняем
 
     if len(filtered_metrics_table) == 0: # пользователь снял все сайты или все методы
         st.warning("Нет метрик под выбранные фильтры: выбери хотя бы один сайт и один метод.") # предупреждаем вместо пустой таблицы
@@ -448,7 +460,7 @@ with quality_tab: # вторая вкладка: сравнение Метода
     st.markdown("**Отложенная выборка (Holdout): среднее по сайтам и доля успешно разобранных сайтов**") # блок проверки на закрытых сайтах
     is_holdout_row = metrics_table["split"] == "holdout" # отложенные сайты, независимо от переключателя слева
     is_holdout_method_chosen = metrics_table["method"].isin(selected_method_names) # учитываем выбранные методы
-    holdout_metrics_table = metrics_table[is_holdout_row & is_holdout_method_chosen] # только отложенные строки выбранных методов
+    holdout_metrics_table = metrics_table[is_holdout_row & is_holdout_method_chosen & metrics_table["site_id"].isin(selected_site_ids)] # только отложенные строки выбранных методов
 
     if len(holdout_metrics_table) == 0: # не выбран ни один метод или отложенных сайтов нет
         st.info("Выбери хотя бы один метод слева, чтобы увидеть сводку по отложенным сайтам.") # подсказка
@@ -465,6 +477,17 @@ with quality_tab: # вторая вкладка: сравнение Метода
         }
         holdout_summary_table = holdout_summary_table.rename(columns=readable_holdout_column_names) # применяем новые имена
         st.dataframe(holdout_summary_table, width="stretch", hide_index=True) # итоговая таблица по отложенной выборке
+        counts = ["tp", "gold_count", "pred_count", "exact_count"]
+        if all(c in holdout_metrics_table.columns for c in counts):
+            totals = holdout_metrics_table.groupby("method")[counts].sum()
+            totals["micro_precision"] = totals["tp"].div(totals["pred_count"].replace(0, float("nan"))).fillna(0)
+            totals["micro_recall"] = totals["tp"].div(totals["gold_count"].replace(0, float("nan"))).fillna(0)
+            totals["micro_exact_row"] = totals["exact_count"].div(totals["gold_count"].replace(0, float("nan"))).fillna(0)
+            st.markdown("**Общий результат по строкам отложенных сайтов (micro)**")
+            st.dataframe(totals.reset_index(), width="stretch", hide_index=True)
+        else:
+            st.info("Для общего результата по строкам нужны tp, gold_count, pred_count, exact_count из модуля оценки.")
+
 
 
 with errors_tab: # третья вкладка: каталог ошибок, регламент импорта и проверка строк
@@ -491,10 +514,10 @@ with errors_tab: # третья вкладка: каталог ошибок, р�
     auto_import_column, manual_review_column = st.columns(2) # две колонки: слева автоимпорт, справа ручная проверка
 
     auto_import_rules_text = ( # когда прайс можно грузить без человека
-        "**Автоматический импорт разрешен, если:**\n"
+        "**Предварительные проверки перед рассмотрением импорта:**\n"
         "- Страница имеет табличную (`<table>`) или регулярную повторяющуюся разметку.\n"
         "- Все суммы попадают в диапазон `0 .. 150 000 ₽`.\n"
-        "- Доля строк с пропущенной ценой (`missing`) < 15%.\n"
+        "- Пропуски цен сохранены явно; их допустимая доля определяется по эталону, а не произвольным порогом.\n"
         "- Валидатор ниже не нашел ни одной проблемной строки."
     )
     with auto_import_column: # левая колонка
@@ -534,7 +557,7 @@ with errors_tab: # третья вкладка: каталог ошибок, р�
         metric_right.metric("Строк с проблемами", len(problem_rows_table)) # сколько из них с косяками
 
         if len(problem_rows_table) == 0: # ни одной проблемы
-            st.success("Все строки прошли проверку, такой файл можно импортировать автоматически.")
+            st.success("Строки прошли формальную проверку. Это не подтверждает полноту извлечения и не разрешает автоматический импорт без оценки на эталоне.")
         else: # есть что показать
             st.warning("Эти строки нельзя импортировать без ручной проверки:")
             st.dataframe(problem_rows_table, width="stretch", hide_index=True) # список проблемных строк
@@ -565,7 +588,7 @@ with bigdata_tab: # четвертая вкладка: результаты Ча
             total_duplicates = int(restarts_table["duplicates"].sum()) # сколько дублей нашли
             total_losses = int(restarts_table["losses"].sum()) # сколько страниц потеряли
             if total_duplicates + total_losses == 0: # все чисто
-                st.success(f"Повторный запуск дал те же строки: 0 дублей и 0 потерь (проверок: {len(restarts_table)}).")
+                st.success(f"По переданным счётчикам: 0 дублей и 0 потерь; совпадение содержимого проверяется отдельно (проверок: {len(restarts_table)}).")
             else: # есть расхождения
                 st.warning(f"Расхождения: дублей {total_duplicates}, потерь {total_losses}. Пока не исправим - импортировать нельзя.")
 
@@ -608,9 +631,9 @@ with gold_tab: # пятая вкладка: эталон и прогресс р�
 with st.expander("Ограничения и что пока не покрыто"): # честно про границы, а не только удачные примеры
     st.markdown(
         "- В пилоте только страницы с таблицами и повторяющимися блоками: PDF и сайты на JavaScript не берем.\n"
-        "- Категория услуг уточняется: в списке источников смешаны телефоны, планшеты и ноутбуки.\n"
-        "- Эталон пока не размечен, метрики на вкладках 1-4 демонстрационные.\n"
+        "- Категория: смартфоны и планшеты; на смешанных страницах выбираем только их разделы.\n"
+        "- Черновик разметки не является проверенным эталоном; включённый демо-режим не даёт результатов исследования.\n"
         "- Отложенные сайты не используем для настройки правил парсера.\n"
-        "- Замеры скорости сделаны на локальном архиве, а не на боевых сайтах."
+        "- Настоящие замеры производительности пока не предоставлены; проводить их нужно на локальном архиве."
     )
 
