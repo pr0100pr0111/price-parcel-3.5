@@ -1,0 +1,12 @@
+site_id,split,url,section_name,row_order,service_name,price_type,amount,currency,unit,condition,amount_max,raw_text,raw_price,warnings,parser_version,method,collected_at
+demo,train,https://example.org/price,Ремонт смартфонов,1,Замена экрана iPhone 15,exact,3500,RUB,,,,Замена экрана iPhone 15 | 3500,3500,,1.2.0,A,
+demo,train,https://example.org/price,Ремонт смартфонов,2,Замена камеры,missing,,,,,,Замена камеры | ,,,1.2.0,A,
+demo,train,https://example.org/price,Ремонт смартфонов,3,Замена аккумулятора,from,2500,RUB,,,,Замена аккумулятора | от 2 500 ₽,от 2 500 ₽,,1.2.0,A,
+demo,train,https://example.org/price,Ремонт смартфонов,4,Диагностика (при ремонте),cond_free,0,,,при ремонте,,"Диагностика - бесплатно при ремонте, при отказе 500 ₽",бесплатно,,1.2.0,A,
+demo,train,https://example.org/price,Ремонт смартфонов,4,Диагностика (при отказе),exact,500,RUB,,при отказе,,"Диагностика - бесплатно при ремонте, при отказе 500 ₽",500 ₽,,1.2.0,A,
+demo,train,https://example.org/price,Ремонт смартфонов,5,Замена дисплея (без разборки),exact,1000,RUB,,,,Замена дисплея без разборки 1000 ₽ / с разборкой 2000 ₽,1000 ₽,,1.2.0,A,
+demo,train,https://example.org/price,Ремонт смартфонов,5,Замена дисплея (с разборкой),exact,2000,RUB,,,,Замена дисплея без разборки 1000 ₽ / с разборкой 2000 ₽,2000 ₽,,1.2.0,A,
+demo,train,https://example.org/price,Ремонт смартфонов,6,Ремонт платы,range,2000,RUB,,,3500,Ремонт платы - 2000-3500 руб.,2000-3500 руб.,,1.2.0,A,
+demo,train,https://example.org/price,Ремонт смартфонов,7,Настройка,exact,1000,RUB,час,,,Настройка - 1000 ₽/час,1000 ₽,,1.2.0,A,
+demo,train,https://example.org/price,Ремонт смартфонов,8,Замена стекла,exact,3500,RUB,,* При наличии детали,,Замена стекла - 5000 ₽ 3500 ₽* | * При наличии детали,3500 ₽,,1.2.0,A,
+demo,train,https://example.org/price,Ремонт смартфонов,9,Восстановление данных,missing,,,,,,Восстановление данных - по запросу,по запросу,non_numeric_price,1.2.0,A,
