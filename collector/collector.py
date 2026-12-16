@@ -1,169 +1,306 @@
+"""Download source HTML from config/dataset.json and maintain a resumable archive."""
+from __future__ import annotations
 
+import argparse
+import csv
+import json
+import sqlite3
 import time
+from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
 import requests
 from bs4 import BeautifulSoup
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 
-# Корневая папка проекта
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-
-# Путь к файлу со списком URL
-URLS_FILE = PROJECT_ROOT / "urls.txt"
-
-# Папка для сохранения HTML
-HTML_DIR = PROJECT_ROOT / "data" / "html"
-
-# Пауза между запросами в секундах
-REQUEST_DELAY = 2
-
-# Тайм-аут: подключение 5 секунд, ожидание ответа 20 секунд
-REQUEST_TIMEOUT = (5, 20)
+DATA_DIR = PROJECT_ROOT / "data"
+CONFIG_FILE = PROJECT_ROOT / "config" / "dataset.json"
+STATE_DB = DATA_DIR / "archive_state.sqlite3"
+SOURCES_CSV = DATA_DIR / "sources.csv"
+HTML_DIR = DATA_DIR / "html"
+REQUEST_TIMEOUT = (15, 45)
+USER_AGENT = "PriceParcelArchive/2.0 (educational research)"
 
 
-def load_urls() -> list[str]:
-    """Читает URL из файла и исключает повторы."""
+def now_utc() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
-    if not URLS_FILE.exists():
-        raise FileNotFoundError(
-            f"Файл со списком URL не найден: {URLS_FILE}"
+
+def load_sites() -> tuple[str, list[dict[str, Any]]]:
+    """Load and validate the dataset manifest."""
+    with CONFIG_FILE.open("r", encoding="utf-8") as file:
+        dataset = json.load(file)
+
+    sites = dataset.get("sites", [])
+    ids = [site.get("site_id") for site in sites]
+    urls = [site.get("url") for site in sites]
+    if not sites or len(ids) != len(set(ids)) or len(urls) != len(set(urls)):
+        raise ValueError("В dataset.json должны быть непустые уникальные site_id и URL.")
+    if any(site.get("split") not in {"train", "holdout"} for site in sites):
+        raise ValueError("Для каждого сайта split должен быть train или holdout.")
+    return dataset.get("category", ""), sites
+
+
+def connect_db() -> sqlite3.Connection:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    connection = sqlite3.connect(STATE_DB)
+    connection.execute(
+        """
+        CREATE TABLE IF NOT EXISTS archive_state (
+            site_id TEXT PRIMARY KEY,
+            split TEXT NOT NULL,
+            url TEXT NOT NULL,
+            status TEXT NOT NULL,
+            status_code INTEGER,
+            title TEXT,
+            tables INTEGER,
+            rows_tr INTEGER,
+            json_ld INTEGER,
+            bytes INTEGER,
+            collected_at TEXT,
+            archive_path TEXT,
+            final_url TEXT,
+            content_type TEXT,
+            error TEXT,
+            attempts INTEGER NOT NULL DEFAULT 0
         )
-
-    urls = []
-
-    with URLS_FILE.open("r", encoding="utf-8") as file:
-        for line in file:
-            url = line.strip()
-
-            if url and not url.startswith("#"):
-                urls.append(url)
-
-    # Убираем повторы, сохраняя порядок
-    urls = list(dict.fromkeys(urls))
-
-    return urls
+        """
+    )
+    connection.commit()
+    return connection
 
 
-def download_page(
+def make_session() -> requests.Session:
+    retry = Retry(
+        total=3,
+        connect=3,
+        read=3,
+        status=3,
+        backoff_factor=1,
+        status_forcelist=(429, 500, 502, 503, 504),
+        allowed_methods=frozenset({"GET"}),
+        respect_retry_after_header=True,
+    )
+    adapter = HTTPAdapter(max_retries=retry)
+    session = requests.Session()
+    session.mount("https://", adapter)
+    session.mount("http://", adapter)
+    session.headers.update({"User-Agent": USER_AGENT})
+    return session
+
+
+def rows_for_manifest(
+    sites: list[dict[str, Any]], state: dict[str, dict[str, Any]]
+) -> list[dict[str, Any]]:
+    rows = []
+    for site in sites:
+        saved = state.get(site["site_id"], {})
+        rows.append(
+            {
+                "site_id": site["site_id"],
+                "split": site["split"],
+                "url": site["url"],
+                "title": saved.get("title", ""),
+                "status": saved.get("status", "pending"),
+                "http_status": saved.get("status_code", ""),
+                "tables": saved.get("tables", ""),
+                "rows_tr": saved.get("rows_tr", ""),
+                "json_ld": str(bool(saved.get("json_ld", False))),
+                "bytes": saved.get("bytes", ""),
+                "collected_at": saved.get("collected_at", ""),
+                "owner_group": site.get("owner_group", ""),
+                "owner_review_status": site.get("owner_review_status", "pending"),
+                "ownership_verified": str(bool(site.get("ownership_verified", False))),
+                "section_name": site.get("section_name") or "",
+                "section_locator": site.get("section_locator") or "",
+                "section_status": site.get("section_status", "pending_manual_review"),
+                "archive_path": saved.get("archive_path", ""),
+                "final_url": saved.get("final_url", ""),
+                "content_type": saved.get("content_type", ""),
+                "error": saved.get("error", ""),
+                "notes": "",
+            }
+        )
+    return rows
+
+
+def write_sources_csv(rows: list[dict[str, Any]]) -> None:
+    fields = [
+        "site_id", "split", "url", "title", "status", "http_status", "tables", "rows_tr",
+        "json_ld", "bytes", "collected_at", "owner_group", "owner_review_status",
+        "ownership_verified", "section_name", "section_locator",
+        "section_status", "archive_path", "final_url", "content_type",
+        "error", "notes",
+    ]
+    temp_path = SOURCES_CSV.with_suffix(".csv.tmp")
+    with temp_path.open("w", encoding="utf-8-sig", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    temp_path.replace(SOURCES_CSV)
+
+
+def read_state(connection: sqlite3.Connection) -> dict[str, dict[str, Any]]:
+    connection.row_factory = sqlite3.Row
+    result = {}
+    for row in connection.execute("SELECT * FROM archive_state"):
+        item = dict(row)
+        item["ownership_verified"] = False
+        result[item["site_id"]] = item
+    return result
+
+
+def update_state(
+    connection: sqlite3.Connection,
+    site: dict[str, Any],
+    **values: Any,
+) -> None:
+    current = connection.execute(
+        "SELECT attempts FROM archive_state WHERE site_id = ?", (site["site_id"],)
+    ).fetchone()
+    attempts = (current[0] if current else 0) + 1
+    fields = {
+        "site_id": site["site_id"],
+        "split": site["split"],
+        "url": site["url"],
+        "attempts": attempts,
+        **values,
+    }
+    columns = list(fields)
+    placeholders = ", ".join("?" for _ in columns)
+    updates = ", ".join(
+        f"{column}=excluded.{column}" for column in columns if column != "site_id"
+    )
+    connection.execute(
+        f"INSERT INTO archive_state ({', '.join(columns)}) VALUES ({placeholders}) "
+        f"ON CONFLICT(site_id) DO UPDATE SET {updates}",
+        [fields[column] for column in columns],
+    )
+    connection.commit()
+
+
+def download_site(
     session: requests.Session,
-    url: str,
-    page_number: int
+    connection: sqlite3.Connection,
+    site: dict[str, Any],
+    refresh: bool,
 ) -> bool:
-    """Загружает HTML-страницу и сохраняет её на диск."""
+    previous = connection.execute(
+        "SELECT status, archive_path, url, split, bytes FROM archive_state WHERE site_id = ?",
+        (site["site_id"],),
+    ).fetchone()
+    if (previous and previous[0] == "downloaded" and not refresh
+            and previous[2] == site["url"] and previous[3] == site["split"]):
+        existing_path = PROJECT_ROOT / previous[1] if previous[1] else None
+        if (existing_path and existing_path.is_file()
+                and existing_path.stat().st_size == previous[4] and previous[4] > 0):
+            print(f"Пропуск, уже сохранено: {site['site_id']}")
+            return True
 
-    filename = f"page_{page_number:03d}.html"
-    file_path = HTML_DIR / filename
-
+    target = HTML_DIR / site["split"] / site["site_id"] / "index.html"
+    relative_target = target.relative_to(PROJECT_ROOT).as_posix()
     try:
-        response = session.get(
-            url,
-            timeout=REQUEST_TIMEOUT
-        )
-
-        # Проверяем HTTP-статус
+        response = session.get(site["url"], timeout=REQUEST_TIMEOUT)
         response.raise_for_status()
-
-    except requests.RequestException as error:
-        print(f"Ошибка загрузки: {url}")
-        print(f"Причина: {error}")
-
+        target.parent.mkdir(parents=True, exist_ok=True)
+        temporary_target = target.with_suffix(".html.tmp")
+        temporary_target.write_bytes(response.content)
+        temporary_target.replace(target)
+        soup = BeautifulSoup(response.content, "html.parser")
+        title = soup.title.get_text(" ", strip=True) if soup.title else ""
+        tables = soup.find_all("table")
+        rows_tr = sum(len(table.find_all("tr")) for table in tables)
+        json_ld = any(
+            "ld+json" in script.get("type", "").lower()
+            for script in soup.find_all("script")
+        )
+        update_state(
+            connection,
+            site,
+            status="downloaded",
+            status_code=response.status_code,
+            title=title,
+            tables=len(tables),
+            rows_tr=rows_tr,
+            json_ld=int(json_ld),
+            bytes=len(response.content),
+            collected_at=now_utc(),
+            archive_path=relative_target,
+            final_url=response.url,
+            content_type=response.headers.get("Content-Type", ""),
+            error="",
+        )
+        print(f"Сохранено {site['site_id']}: {relative_target} ({len(response.content)} байт)")
+        return True
+    except (requests.RequestException, OSError) as error:
+        update_state(
+            connection,
+            site,
+            status="error",
+            status_code=(error.response.status_code
+                         if isinstance(error, requests.HTTPError)
+                         and error.response is not None else None),
+            error=f"{type(error).__name__}: {error}",
+            collected_at=now_utc(),
+        )
+        print(f"Ошибка {site['site_id']} ({site['url']}): {error}")
         return False
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Архивирование HTML источников проекта.")
+    parser.add_argument("--split", choices=("all", "train", "holdout"), default="all")
+    parser.add_argument("--only", help="Список site_id через запятую.")
+    parser.add_argument("--refresh", action="store_true", help="Повторно скачать успешные страницы.")
+    parser.add_argument("--delay", type=float, default=2.0, help="Пауза между запросами в секундах.")
+    args = parser.parse_args()
 
     try:
-        # Сохраняем исходные байты HTML
-        file_path.write_bytes(response.content)
+        category, sites = load_sites()
+        all_sites = list(sites)
+    except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as error:
+        raise SystemExit(f"Не удалось прочитать конфигурацию: {error}") from error
 
-    except OSError as error:
-        print(f"Ошибка сохранения {filename}: {error}")
-        return False
+    if args.split != "all":
+        sites = [site for site in sites if site["split"] == args.split]
+    if args.only:
+        wanted = {value.strip() for value in args.only.split(",") if value.strip()}
+        unknown = wanted - {site["site_id"] for site in sites}
+        if unknown:
+            raise SystemExit(f"Неизвестные site_id для выбранной выборки: {', '.join(sorted(unknown))}")
+        sites = [site for site in sites if site["site_id"] in wanted]
 
-    # Изучаем HTML, но пока не извлекаем цены
-    soup = BeautifulSoup(response.content, "html.parser")
+    if not sites:
+        raise SystemExit("Для выбранных фильтров источников нет.")
 
-    # Получаем заголовок страницы
-    title = (
-        soup.title.get_text(" ", strip=True)
-        if soup.title
-        else "Без заголовка"
-    )
-
-    # Считаем количество HTML-таблиц
-    tables = soup.find_all("table")
-
-    # Считаем количество строк во всех таблицах
-    rows_count = sum(
-        len(table.find_all("tr"))
-        for table in tables
-    )
-
-    print("Загрузка успешна!")
-    print(f"URL: {url}")
-    print(f"HTTP-статус: {response.status_code}")
-    print(f"Заголовок: {title}")
-    print(f"Размер HTML: {len(response.content)} байт")
-    print(f"Количество таблиц: {len(tables)}")
-    print(f"Количество строк таблиц: {rows_count}")
-    print(f"Сохранено: {file_path}")
-
-    return True
-
-
-def main() -> None:
-    """Основная функция программы."""
-
-    # Создаём папку для HTML, если её ещё нет
     HTML_DIR.mkdir(parents=True, exist_ok=True)
-
-    # Получаем список URL
+    connection = connect_db()
+    session = make_session()
+    successes = 0
+    failures = 0
     try:
-        urls = load_urls()
-    except (OSError, UnicodeError) as error:
-        print(f"Ошибка чтения списка URL: {error}")
-        return
-
-    if not urls:
-        print("Список URL пуст.")
-        return
-
-    print(f"Найдено URL: {len(urls)}")
-    print("Начинаем загрузку...\n")
-
-    successful = 0
-    failed = 0
-
-    # Создаём одну HTTP-сессию для всех запросов
-    with requests.Session() as session:
-
-        session.headers.update({
-            "User-Agent": "PriceArchiveStudentProject/1.0"
-        })
-
-        for index, url in enumerate(urls, start=1):
-
-            print(f"\n[{index}/{len(urls)}] Загрузка страницы")
-
-            result = download_page(
-                session,
-                url,
-                index
-            )
-
-            if result:
-                successful += 1
+        for index, site in enumerate(sites, start=1):
+            print(f"[{index}/{len(sites)}] {site['site_id']} ({site['split']})")
+            if download_site(session, connection, site, args.refresh):
+                successes += 1
             else:
-                failed += 1
+                failures += 1
+            write_sources_csv(rows_for_manifest(all_sites, read_state(connection)))
+            if index < len(sites) and args.delay > 0:
+                time.sleep(args.delay)
+    finally:
+        session.close()
+        connection.close()
 
-            # Пауза между запросами
-            if index < len(urls):
-                time.sleep(REQUEST_DELAY)
-
-    print("\n========== РЕЗУЛЬТАТ ==========")
-    print(f"Всего URL: {len(urls)}")
-    print(f"Успешно загружено: {successful}")
-    print(f"Ошибок: {failed}")
-    print(f"HTML сохранены в: {HTML_DIR}")
+    print(f"\nКатегория: {category}")
+    print(f"Сайтов обработано: {len(sites)}, успешно/пропущено: {successes}, ошибок: {failures}")
+    print(f"Реестр: {SOURCES_CSV}")
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

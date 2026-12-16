@@ -1,38 +1,40 @@
-# Источники: список сайтов и скрининг
+# Реестр источников
 
-Черновик на день 1. Все 14 страниц проверены 2026-12-09: отвечают 200, доступ автоматического сбора есть.
-Машиночитаемая версия: `data/sources.csv` (ее и стоит дополнять дальше).
+Машиночитаемый список: `config/dataset.json`; текущий журнал загрузок: `data/sources.csv`. Распределение в конфигурации — предложенное, не окончательное: юридических владельцев нужно сверить, связанные сайты объединить в `owner_group`, сохранить подтверждение и только после этого подтвердить split 14/6.
 
-## Риск, который надо решить с координатором
+Категория — ремонт смартфонов и планшетов в России. Для смешанных страниц вручную фиксируем только соответствующие полные разделы. Точные границы не заполняются по догадке: поля `section_name` и `section_locator` остаются пустыми до просмотра сохранённого HTML. Отложенные сайты можно архивировать, но нельзя использовать для настройки правил парсеров.
 
-В кейсе требуется **одна категория** услуг. В нашем списке смешаны телефоны, планшеты, ноутбуки и принтеры
-(printservis - смартфоны и планшеты, aiti-nn - цифровая техника, askon55 - ремонт и заправка).
-Пока в таблице стоит фактическая категория каждой страницы. Нужно выбрать одно из двух и зафиксировать в инструкции:
+## Предложенный список
 
-- сузить до одной категории (например, ремонт телефонов и смартфонов) и выкинуть неподходящие страницы;
-- расширить категорию до ремонта мобильной и компьютерной техники и согласовать это в описании кейса.
+| site_id | split | URL | owner_group | проверка владельца | раздел |
+| --- | --- | --- | --- | --- | --- |
+| printservis | train | [страница](https://www.printservis.ru/id/remont_telefonov_planshety/) | printservis (предварительно) | ожидает проверки | ожидает фиксации |
+| usbshop44 | train | [страница](https://usbshop44.ru/remont-telefonov-noutbukov-planshetov) | usbshop44 (предварительно) | ожидает проверки | ожидает фиксации |
+| click_s | train | [страница](https://click-s.ru/) | click_s (предварительно) | ожидает проверки | ожидает фиксации |
+| remont_telefonov_spb | train | [страница](https://remont-telefonov-spb.ru/prices/) | remont_telefonov_spb (предварительно) | ожидает проверки | ожидает фиксации |
+| kompyuternaya_spb | train | [страница](https://kompyuternaya.spb.ru/uslugi/remont-telefonov) | kompyuternaya_spb (предварительно) | ожидает проверки | ожидает фиксации |
+| repairmobile | train | [страница](https://repairmobile.ru/phones/) | repairmobile (предварительно) | ожидает проверки | ожидает фиксации |
+| dilaxy | train | [страница](https://www.dilaxy.ru/remont-telefonov/remont-apple-iphone/iphone-13.html) | dilaxy (предварительно) | ожидает проверки | ожидает фиксации |
+| tvoy_servis | train | [страница](https://tvoy-servis.ru/remont-planshetov/) | tvoy_servis (предварительно) | ожидает проверки | ожидает фиксации |
+| rabit | train | [страница](https://rabit.ru/tablet/) | rabit (предварительно) | ожидает проверки | ожидает фиксации |
+| astraservice | train | [страница](https://astraservice.ru/remont-planshetov/) | astraservice (предварительно) | ожидает проверки | ожидает фиксации |
+| ritmservice | train | [страница](https://www.ritmservice.ru/direction/telefon-remont/) | ritmservice (предварительно) | ожидает проверки | ожидает фиксации |
+| askon55 | train | [страница](https://askon55.ru/price/) | askon55 (предварительно) | ожидает проверки | ожидает фиксации |
+| aiti_nn | train | [страница](https://www.aiti-nn.ru/price.html) | aiti_nn (предварительно) | ожидает проверки | ожидает фиксации |
+| quantumservice | train | [страница](https://quantumservice.ru/pricelist) | quantumservice (предварительно) | ожидает проверки | ожидает фиксации |
+| helpservis | holdout | [страница](https://helpservis.ru/prajs-list-na-remont-telefonov-planshetov-i-navigatorov) | helpservis (предварительно) | ожидает проверки | ожидает фиксации |
+| electronik_spb | holdout | [страница](https://electronik-spb.com/uslugi/remont-telefonov-i-planshetov) | electronik_spb (предварительно) | ожидает проверки | ожидает фиксации |
+| pedant | holdout | [страница](https://pedant-novosibirsk.ru/remont-iphone-13-13mini-13pro-13promax/) | pedant (предварительно) | ожидает проверки | ожидает фиксации |
+| pioneer_service | holdout | [страница](https://novosib.pioneer-service.ru/прайс-лист/) | pioneer_service (предварительно) | ожидает проверки | ожидает фиксации |
+| gostsc | holdout | [страница](https://gostsc.ru/tablet/price-repair-tablet.html) | gostsc (предварительно) | ожидает проверки | ожидает фиксации |
+| asc | holdout | [страница](https://kzn.asc-rem.ru/remont-planshetov) | asc (предварительно) | ожидает проверки | ожидает фиксации |
 
-## Таблица
+## Что закрыть перед разметкой
 
-| site_id | страница | таблиц на странице | JSON-LD | категория | split (черновик) | заметки |
-| --- | --- | --- | --- | --- | --- | --- |
-| printservis | [www.printservis.ru](https://www.printservis.ru/id/remont_telefonov_planshety/) | 3 | нет | телефоны и планшеты | holdout |  |
-| usbshop44 | [usbshop44.ru](https://usbshop44.ru/remont-telefonov-noutbukov-planshetov) | 6 | нет | смешанная | train | много таблиц |
-| click_s | [click-s.ru](https://click-s.ru/) | 7 | нет | смешанная | train | много таблиц |
-| remont_telefonov_spb | [remont-telefonov-spb.ru](https://remont-telefonov-spb.ru/prices/) | 5 | нет | телефоны | train | много таблиц |
-| kompyuternaya_spb | [kompyuternaya.spb.ru](https://kompyuternaya.spb.ru/uslugi/remont-telefonov) | 2 | да | телефоны | train | есть JSON-LD |
-| repairmobile | [repairmobile.ru](https://repairmobile.ru/phones/) | 1 | да | телефоны | train | есть JSON-LD |
-| dilaxy | [www.dilaxy.ru](https://www.dilaxy.ru/remont-telefonov/remont-apple-iphone/iphone-13.html) | 1 | нет | телефоны | holdout |  |
-| tvoy_servis | [tvoy-servis.ru](https://tvoy-servis.ru/remont-planshetov/) | 1 | нет | планшеты | holdout |  |
-| rabit | [rabit.ru](https://rabit.ru/tablet/) | 1 | да | планшеты | train | есть JSON-LD |
-| astraservice | [astraservice.ru](https://astraservice.ru/remont-planshetov/) | 0 | да | планшеты | train | таблиц нет, разметка на div или JS; есть JSON-LD |
-| ritmservice | [www.ritmservice.ru](https://www.ritmservice.ru/direction/telefon-remont/) | 1 | да | смешанная | train | есть JSON-LD |
-| askon55 | [askon55.ru](https://askon55.ru/price/) | 5 | да | смешанная | holdout | есть JSON-LD; много таблиц |
-| aiti_nn | [www.aiti-nn.ru](https://www.aiti-nn.ru/price.html) | 12 | нет | смешанная | holdout | много таблиц |
-| quantumservice | [quantumservice.ru](https://quantumservice.ru/pricelist) | 0 | да | смешанная | train | таблиц нет, разметка на div или JS; есть JSON-LD |
+1. Для каждого домена зафиксировать юридическое лицо/ИП и ссылку на реквизиты или официальный документ.
+2. Объединить сайты с одним владельцем в один `owner_group`; не считать франшизу доказательством независимости.
+3. Подтвердить 14/6 после группировки связанных владельцев.
+4. Для каждой страницы записать название раздела и устойчивый локатор (заголовок, контейнер, таблица или другой DOM-якорь).
+5. После фиксации не менять split и границы, ориентируясь на результаты парсеров.
 
-## Что с этим делать дальше
-
-1. Координатор утверждает категорию и split: holdout не трогаем при настройке правил.
-2. На каждый сайт берем 1-3 страницы (по кейсу), в таблице пока только точки входа.
-3. Для каждой страницы фиксируем URL, дату, статус загрузки и исключения - это файл sources.csv.
+Старый реестр участника сохранён в `data/sources_legacy_2026-12-17.csv`; его `split_draft` не является источником текущего распределения.

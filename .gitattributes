@@ -1,0 +1,2 @@
+# Preserve the original HTTP response bytes in the HTML archive.
+data/html/** -text
