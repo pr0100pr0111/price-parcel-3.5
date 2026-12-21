@@ -1,0 +1,8 @@
+{
+  "u02_archive/collector/collector.py": "0850b147e26daa2363983dd73d844ed3fa315b80604afa16e7f4da905249f6b7",
+  "parcel_a/Parcel_A/parcel.py": "f0f2a865e9ebf68f84e1ebf4e2154d00f0cbf155818817a13b32b1013098fdf2",
+  "parcel_a/Parcel_A/normalization.py": "92347eb89e0a4cdb4cc3d2842eae37c06affe9f0170ab01838d5faee1f8fb5cb",
+  "parse_b/parser_B/parse_tables.py": "2d0c9164de594d19cfec6867f78aecdcb1690f04cd7a55f48304567b5867af54",
+  "u02_archive/config/dataset.json": "ea1919759d272eaf4076f536ef727b13b4ab4bc3ecac4725fdede253b18b0188",
+  "u02_archive/data/sources.csv": "1111c58ab0efcd422bf8a3051d29ea51e2e1a238ff78bb03a5e10b6cd2026513"
+}

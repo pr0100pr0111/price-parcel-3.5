@@ -76,4 +76,24 @@ class HandoverTests(unittest.TestCase):
         connection.commit()
         connection.close()
         result = self.inspect()
-        self.assertIn('archive_state_schema_missing_page_id', result['technical_issues'])
+        self.assertIn('legacy_snapshot_db_missing_page_id_runtime_not_checked', result['warnings'])
+        explicit = inspect_handover(self.gold, self.sources, self.dataset, {'a':self.prediction,'b':self.prediction}, state_db_path=self.root/'data/archive_state.sqlite3')
+        self.assertIn('archive_state_schema_missing_page_id', explicit['technical_issues'])
+
+
+    def test_explicit_multisection_manifest_preserves_a_second_section(self):
+        import csv
+        sections = [dict(self.registry[0]), dict(self.registry[0], section_name='Tablets')]
+        manifest = self.root/'sections.csv'
+        write_csv(manifest, sections, list(sections[0]))
+        second = dict(self.row, section_name='Tablets')
+        write_csv(self.gold, [self.row,second], GOLD)
+        for row in sections: row['section_locator']='table'
+        write_csv(manifest, sections, list(sections[0]))
+        result=inspect_handover(self.gold,self.sources,self.dataset,{'a':self.prediction,'b':self.prediction},sections_path=manifest)
+        self.assertEqual(result['gold']['section_mismatches'],[])
+        self.assertNotIn('invalid_section_declaration',result['technical_issues'])
+        sections[1]['sha256']='wrong'
+        write_csv(manifest,sections,list(sections[0]))
+        result=inspect_handover(self.gold,self.sources,self.dataset,{'a':self.prediction,'b':self.prediction},sections_path=manifest)
+        self.assertIn('section_manifest_hash_mismatch',result['technical_issues'])

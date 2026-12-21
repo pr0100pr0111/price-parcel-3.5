@@ -1,0 +1,86 @@
+{
+  "job": {
+    "source_sha256": "41ff0d82afff338627378a3551214cf90f94e7d006b99de3c8d7132c9cf9b372",
+    "code_sha256": [
+      "f0f2a865e9ebf68f84e1ebf4e2154d00f0cbf155818817a13b32b1013098fdf2",
+      "92347eb89e0a4cdb4cc3d2842eae37c06affe9f0170ab01838d5faee1f8fb5cb"
+    ],
+    "section": {
+      "site_id": "dilaxy",
+      "url": "https://www.dilaxy.ru/remont-telefonov/remont-apple-iphone/iphone-13.html",
+      "section_name": "iPhone 13 • Экран и корпус",
+      "section_locator": {
+        "root": "#ff-prices details.model-rate-group",
+        "index": 0,
+        "rows": "li.dcat-work-row",
+        "start": 0,
+        "end": null
+      },
+      "source_sha256": "41ff0d82afff338627378a3551214cf90f94e7d006b99de3c8d7132c9cf9b372",
+      "html_path": "/Users/osama/Documents/Codex/2026-12-06/x20/work/readiness-audit-latest/u02_archive/data/html/train/dilaxy/index.html",
+      "footnote": ""
+    }
+  },
+  "rows": [
+    {
+      "site_id": "dilaxy",
+      "split": "train",
+      "url": "https://www.dilaxy.ru/remont-telefonov/remont-apple-iphone/iphone-13.html",
+      "section_name": "iPhone 13 • Экран и корпус",
+      "row_order": 1,
+      "service_name": "Замена корпуса (крышки)",
+      "raw_text": "Замена корпуса (крышки) от 30 мин · Гарантия 6 месяцев от 1 500 ₽ Только работа, запчасть отдельно Уточнить цену",
+      "raw_price": "от 1 500 ₽",
+      "parser_version": "1.4.0",
+      "method": "A",
+      "collected_at": "",
+      "price_type": "from",
+      "amount": "1500",
+      "amount_max": "",
+      "currency": "RUB",
+      "unit": "услуга",
+      "condition": "Только работа, запчасть отдельно",
+      "warnings": []
+    },
+    {
+      "site_id": "dilaxy",
+      "split": "train",
+      "url": "https://www.dilaxy.ru/remont-telefonov/remont-apple-iphone/iphone-13.html",
+      "section_name": "iPhone 13 • Экран и корпус",
+      "row_order": 2,
+      "service_name": "Замена дисплейного модуля",
+      "raw_text": "Замена дисплейного модуля 50 мин · Гарантия 3 месяца 1 900 ₽ Только работа, запчасть отдельно Уточнить цену",
+      "raw_price": "1 900 ₽",
+      "parser_version": "1.4.0",
+      "method": "A",
+      "collected_at": "",
+      "price_type": "exact",
+      "amount": "1900",
+      "amount_max": "",
+      "currency": "RUB",
+      "unit": "услуга",
+      "condition": "Только работа, запчасть отдельно",
+      "warnings": []
+    },
+    {
+      "site_id": "dilaxy",
+      "split": "train",
+      "url": "https://www.dilaxy.ru/remont-telefonov/remont-apple-iphone/iphone-13.html",
+      "section_name": "iPhone 13 • Экран и корпус",
+      "row_order": 3,
+      "service_name": "Наклейка защитной пленки (стекла)",
+      "raw_text": "Наклейка защитной пленки (стекла) 10 мин 800 ₽ Состав услуги и материал уточним по модели Уточнить цену",
+      "raw_price": "800 ₽",
+      "parser_version": "1.4.0",
+      "method": "A",
+      "collected_at": "",
+      "price_type": "exact",
+      "amount": "800",
+      "amount_max": "",
+      "currency": "RUB",
+      "unit": "услуга",
+      "condition": "Состав услуги и материал уточним по модели",
+      "warnings": []
+    }
+  ]
+}

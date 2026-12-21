@@ -5,7 +5,7 @@ from pathlib import Path
 from .evaluation import FIELDS, text, number, write_csv, validate
 
 
-def compare_reviews(folder):
+def inspect_review_forms(folder):
     folder = Path(folder)
     manifest = json.loads((folder/'sample_manifest.json').read_text())
     forms=[]
@@ -25,7 +25,7 @@ def compare_reviews(folder):
                 raise ValueError(f'{name}: неполная или неверная проверенная строка: {problems}')
         reviewers.append(next(iter(identities)))
         forms.append({r['row_key']:r for r in rows})
-    if reviewers[0]==reviewers[1]:
+    if text(reviewers[0])==text(reviewers[1]):
         raise ValueError('Нужны два разных проверяющих')
     diffs=[]; agreements=0
     for key in manifest['row_keys']:
@@ -34,6 +34,16 @@ def compare_reviews(folder):
             equal = number(left)==number(right) if field in {'amount','amount_max'} else text(left)==text(right)
             if equal: agreements+=1
             else: diffs.append(dict(row_key=key,field=field,reviewer1_value=left,reviewer2_value=right,final_value='',resolution_reason=''))
+    return dict(manifest=manifest, forms=forms, reviewers=reviewers, diffs=diffs, agreements=agreements)
+
+
+def compare_reviews(folder):
+    folder = Path(folder)
+    result = inspect_review_forms(folder)
+    diffs = result['diffs']
+    expected = result['manifest']['row_keys']
+    reviewers = result['reviewers']
+    agreements = result['agreements']
     dest=folder/'reconciliation_pending.csv'
     if dest.exists():raise ValueError('Файл расхождений уже существует; сохраните предыдущие решения перед повторным запуском')
     write_csv(dest,diffs,['row_key','field','reviewer1_value','reviewer2_value','final_value','resolution_reason'])

@@ -1,6 +1,6 @@
 # Кейс 05: прайс из HTML
 
-Текущая подготовка координатора: [порядок финального запуска](docs/coordinator_final_run.md), [обновлённый отчёт](reports/final_report.md), [проверка входных файлов](reports/coordinator_preflight/README.md), [повторный перезапуск](reports/coordinator_restart_current/README.md). Итоговая независимая оценка пока не завершена. Старые разделы ниже описывают историю проекта.
+Текущая подготовка координатора: [порядок финального запуска](docs/coordinator_final_run.md), [обновлённый отчёт](reports/final_report.md), [приёмка и финальный допуск](reports/coordinator_acceptance_next/README.md), [перезапуск всех frozen train-разделов](reports/coordinator_train_restart/README.md). Итоговая независимая оценка пока не завершена. Старые разделы ниже описывают историю проекта.
 
 Сравниваем извлечение услуг и цен двумя методами (regex/соседний текст и HTML-структура) и проверяем обработку большого архива. Команда из пяти человек. Категория: ремонт смартфонов и планшетов в России; на смешанных страницах выбираем только нужные разделы.
 
@@ -83,3 +83,9 @@ python -m unittest discover -s tests -v
 Точный формат принят в [docs/team_csv_standard.md](docs/team_csv_standard.md). Текущий обменный пилот: `data/pilot/gold_u01_standard.csv` — 37 предложений, без BOM и лишних колонок, человеческое подтверждение ещё не выставлено. Прежние draft/review_ready/reviewed и отчёты сохранены как история. Новые пустые формы пилотной сверки: `data/pilot/review_standard/` (10 из 37). Общего эталона и итоговых метрик пока нет.
 
 `python -m priceparcel check-contract --kind gold --csv data/pilot/gold_u01_standard.csv` проверяет формат. Для оценки командных выгрузок используйте `evaluate --strict-contract`; у предсказаний обязательна parser_version. Шаблоны в docs/templates обновлены.
+
+## Финальная приёмка и сверка
+
+`evaluate --final` требует подтверждения всех строк, минимума 120 / 20 разных URL / 12 сайтов, групп владельцев без пересечения train/holdout, завершённой сверки 25% и приёмки файлов. Хэши документов сохраняются. Обычная диагностика остаётся в `evaluate --strict-contract`. Инструкция: [протокол сверки](docs/final_review_protocol.md), [полный чеклист](docs/submission_checklist.md), [заготовка PR](docs/final_pr_template.md).
+
+Текущий train-перезапуск: A 1.4.0 — 226/226, B 1.2.0 — 224/224 на 16 разделах. Это проверка обвязки координатора, не независимое качество и не замеры Big Data. [62 межметодных расхождения](reports/coordinator_train_comparison/disagreements.csv) сохранены с пустыми решениями для проверки по HTML.

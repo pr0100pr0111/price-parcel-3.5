@@ -12,6 +12,8 @@ p.add_argument('--sources', required=True)
 p.add_argument('--dataset', required=True)
 p.add_argument('--prediction', action='append', required=True, help='method=path.csv; twice')
 p.add_argument('--out', required=True)
+p.add_argument('--state-db', help='Actual runtime state; legacy archive DB is only a warning when not specified')
+p.add_argument('--sections', help='Approved multi-section CSV with site_id,url,split,section_name,section_locator,sha256')
 a = p.parse_args()
 if Path(a.out).exists():
     p.error('Output exists; choose a new path to keep earlier evidence.')
@@ -24,7 +26,7 @@ for item in a.prediction:
         p.error('Methods must be nonempty and distinct')
     methods[method] = path
 try:
-    result = inspect_handover(a.gold, a.sources, a.dataset, methods)
+    result = inspect_handover(a.gold, a.sources, a.dataset, methods, state_db_path=a.state_db, sections_path=a.sections)
 except (OSError, ValueError, KeyError) as error:
     p.error(str(error))
 target = Path(a.out)

@@ -23,7 +23,7 @@ def scope(row):
     return row['site_id'], urldefrag(row['url'])[0], row['section_name']
 
 
-def inspect_handover(gold_path, sources_path, dataset_path, predictions):
+def inspect_handover(gold_path, sources_path, dataset_path, predictions, state_db_path=None, sections_path=None):
     issues, warnings, inputs = [], [], {}
     def record(label, path):
         path = Path(path).resolve()
@@ -38,10 +38,15 @@ def inspect_handover(gold_path, sources_path, dataset_path, predictions):
     source_index = {(r['site_id'], urldefrag(r['url'])[0]): r for r in downloaded}
     if len(source_index) != len(downloaded):
         issues.append('archive_duplicate_site_url')
+    distinct_urls = {urldefrag(r['url'])[0] for r in downloaded}
+    if len(distinct_urls) != len(source_index):
+        issues.append('archive_url_multiple_site_ids')
     archive_root = sources_path.parent.parent
     archive_issues, payload_hashes = [], Counter()
     database_schema = []
-    state_db = archive_root / 'data/archive_state.sqlite3'
+    state_db = Path(state_db_path).resolve() if state_db_path else archive_root / 'data/archive_state.sqlite3'
+    if state_db_path and not state_db.exists():
+        issues.append('runtime_state_database_missing')
     if state_db.exists():
         connection = sqlite3.connect(state_db.as_uri() + '?mode=ro', uri=True)
         try:
@@ -49,7 +54,10 @@ def inspect_handover(gold_path, sources_path, dataset_path, predictions):
         finally:
             connection.close()
         if any(r.get('page_id') for r in sources) and 'page_id' not in database_schema:
-            issues.append('archive_state_schema_missing_page_id')
+            if state_db_path:
+                issues.append('archive_state_schema_missing_page_id')
+            else:
+                warnings.append('legacy_snapshot_db_missing_page_id_runtime_not_checked')
     for row in downloaded:
         path = (archive_root / row['archive_path']).resolve()
         if archive_root not in path.parents:
@@ -64,7 +72,7 @@ def inspect_handover(gold_path, sources_path, dataset_path, predictions):
             archive_issues.append({'page': row['url'], 'error': 'size_or_hash_mismatch'})
     if archive_issues:
         issues.append('archive_integrity')
-    if len(source_index) < 20:
+    if len(distinct_urls) < 20:
         issues.append('archive_below_20_pages')
     if any(n > 1 for n in payload_hashes.values()):
         warnings.append('archive_contains_identical_payloads')
@@ -85,10 +93,24 @@ def inspect_handover(gold_path, sources_path, dataset_path, predictions):
         and source_index[(r['site_id'], urldefrag(r['url'])[0])]['split'] != r['split']})
     if split_mismatches:
         issues.append('gold_archive_split_mismatch')
+    declared_sections = downloaded
+    if sections_path:
+        sections_path = record('sections', sections_path)
+        declared_sections = read_table(sections_path)
+        declared_keys = [scope(r) for r in declared_sections]
+        if len(set(declared_keys)) != len(declared_keys):
+            issues.append('duplicate_section_declarations')
+        for row in declared_sections:
+            page = source_index.get((row['site_id'], urldefrag(row['url'])[0]))
+            if not page or row['split'] != page['split'] or not row.get('section_locator') or not row.get('sha256'):
+                issues.append('invalid_section_declaration')
+            elif row['sha256'] != sha(archive_root / page['archive_path']):
+                issues.append('section_manifest_hash_mismatch')
+    declared_scope = {scope(row) for row in declared_sections}
     sections_unaligned = []
     for sid, url, section in sorted(gold_scope):
         source = source_index.get((sid, url))
-        if source and source.get('section_name') != section:
+        if source and (sid, url, section) not in declared_scope:
             sections_unaligned.append({'site_id': sid, 'url': url, 'gold_section': section,
                                        'source_section': source.get('section_name')})
     if sections_unaligned:
@@ -125,10 +147,10 @@ def inspect_handover(gold_path, sources_path, dataset_path, predictions):
     if not readiness['ready']:
         blockers.append('gold_not_ready')
     blockers.append('independent_review_and_experiment_provenance_require_coordinator_signoff')
-    return {'inputs': inputs, 'archive': {'downloaded_pages': len(source_index),
-        'site_ids': len({r['site_id'] for r in downloaded}), 'database_columns': database_schema, 'integrity_issues': archive_issues,
+    return {'inputs': inputs, 'archive': {'downloaded_pages': len(distinct_urls), 'downloaded_records': len(downloaded),
+        'site_ids': len({r['site_id'] for r in downloaded}), 'database_columns': database_schema, 'database_path': str(state_db), 'runtime_state_explicit': bool(state_db_path), 'integrity_issues': archive_issues,
         'failed_sources': [r['url'] for r in sources if r['status'] != 'downloaded']},
-        'gold': {'rows': len(gold), 'pages': len({(r['site_id'], urldefrag(r['url'])[0]) for r in gold}),
+        'gold': {'rows': len(gold), 'pages': len({urldefrag(r['url'])[0] for r in gold}),
                  'contract': gold_contract, 'unconfirmed_rows': unconfirmed, 'readiness': readiness,
                  'missing_archive_pages': missing_sources, 'split_mismatches': split_mismatches,
                  'section_mismatches': sections_unaligned},

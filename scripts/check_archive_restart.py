@@ -6,6 +6,7 @@ import argparse
 import csv
 import hashlib
 import importlib.util
+import inspect
 import json
 import os
 from pathlib import Path
@@ -86,54 +87,83 @@ def worker(args):
         sys.argv = ['collector', '--delay', '0']
         raise SystemExit(c.main())
     # Parser checkpointing below belongs to this audit harness, not to the methods.
-    sections = json.loads((ROOT / 'data/pilot/sections_u01.json').read_text())
-    html_file = archive / next(r['archive_path'] for r in available if r['site_id'] == 'click_s' and r['url'] == sections['url'])
-    html = html_file.read_bytes()
-    assert digest(html_file) == sections['source_sha256']
+    jobs = parser_jobs(args.scope, archive, sources)
     if args.worker == 'a':
         sys.path.insert(0, str(snapshots / 'parcel_a/Parcel_A'))
         parser = load_module('parser_a_audit', snapshots / 'parcel_a/Parcel_A/parcel.py')
     else:
         parser = load_module('parser_b_audit', snapshots / 'parse_b/parser_B/parse_tables.py')
-    checkpoints = []
-    events = []
-    for i, section in enumerate(sections['sections']):
+    code_file = snapshots / ('parcel_a/Parcel_A/parcel.py' if args.worker == 'a' else 'parse_b/parser_B/parse_tables.py')
+    version_files = [code_file]
+    normalizer = snapshots / ('parcel_a/Parcel_A/normalization.py' if args.worker == 'a' else 'parse_b/Parcel_A/normalization.py')
+    if normalizer.exists():
+        version_files.append(normalizer)
+    checkpoints, events = [], []
+    stop_after = max(1, len(jobs)//2) if args.scope == 'train' else 1
+    for i, section in enumerate(jobs):
+        html_file = Path(section['html_path'])
+        html = html_file.read_bytes()
+        assert digest(html_file) == section['source_sha256'], 'Input HTML changed'
         target = out / f'checkpoint_{i}.json'
-        code_file = snapshots / ('parcel_a/Parcel_A/parcel.py' if args.worker == 'a' else 'parse_b/parser_B/parse_tables.py')
-        version_files = [code_file]
-        if args.worker == 'a':
-            version_files.append(snapshots / 'parcel_a/Parcel_A/normalization.py')
-        elif (snapshots / 'parse_b/Parcel_A/normalization.py').exists():
-            version_files.append(snapshots / 'parse_b/Parcel_A/normalization.py')
         job = {'source_sha256': digest(html_file), 'code_sha256': [digest(p) for p in version_files], 'section': section}
+        event = {'section': i, 'site_id': section['site_id'], 'url': section['url'], 'section_name': section['section_name']}
         if target.exists():
             checkpoint = json.loads(target.read_text())
             assert checkpoint['job'] == job, 'Stale checkpoint'
-            events.append({'section': i, 'action': 'skip_committed'})
+            event['action'] = 'skip_committed'
         else:
             if args.worker == 'a':
-                rows = parser.parse_html(html, 'click_s', 'train', sections['url'], section['section_name'], section['section_locator'])
+                options = {'locator': section['section_locator'], 'explicit_note': section.get('footnote', '')} if 'locator' in inspect.signature(parser.parse_html).parameters else {'section_selector': section['section_locator']}
+                rows = parser.parse_html(html, section['site_id'], 'train', section['url'], section['section_name'], **options)
+            elif 'locator' in inspect.signature(parser.parse_prices).parameters:
+                values = parser.parse_prices(html, section['url'], site_id=section['site_id'], split='train', section_name=section['section_name'], locator=section['section_locator'], footnote=section.get('footnote',''))
+                rows = [dict(zip(parser.FIELDS, value)) for value in values]
             else:
                 soup = BeautifulSoup(html, 'html.parser')
                 tables = soup.select(section['section_locator'])
                 assert len(tables) == 1
                 rows = []
                 if hasattr(parser, 'FIELDS'):
-                    values = parser.parse_prices(str(tables[0]), sections['url'], site_id='click_s', split='train', section_name=section['section_name'])
+                    values = parser.parse_prices(str(tables[0]), section['url'], site_id=section['site_id'], split='train', section_name=section['section_name'])
                     rows = [dict(zip(parser.FIELDS, value)) for value in values]
                 else:
-                    for values in parser.parse_prices(str(tables[0]), sections['url']):
+                    for values in parser.parse_prices(str(tables[0]), section['url']):
                         row = dict(zip(['url', 'row_order', 'service_name', 'price_type', 'amount', 'currency', 'condition'], values))
-                        row.update(site_id='click_s', split='train', section_name=section['section_name'], amount_max='', unit='', raw_text='')
+                        row.update(site_id=section['site_id'], split='train', section_name=section['section_name'], amount_max='', unit='', raw_text='')
                         rows.append(row)
             save(target, {'job': job, 'rows': rows})
-            events.append({'section': i, 'action': 'parsed', 'rows': len(rows)})
+            event.update(action='parsed', rows=len(rows))
+        events.append(event)
         checkpoints.append(target)
-        if args.stop and i == 0:
+        if args.stop and i+1 == stop_after:
             boundary()
     rows = [r for p in checkpoints for r in json.loads(p.read_text())['rows']]
     write_csv(out / 'predictions.csv', rows, (PREDICTION if rows and all('parser_version' in r for r in rows) else list(dict.fromkeys(REQUIRED + ['amount_max', 'raw_text']))))
     save(out / 'events.json', events)
+
+
+def parser_jobs(scope, archive, sources):
+    if scope == 'train':
+        jobs = []
+        for row in sources:
+            if row['split'] != 'train' or row.get('section_status') != 'frozen_v1':
+                continue
+            if row['status'] != 'downloaded' or not row.get('sha256'):
+                raise ValueError('Frozen train input missing')
+            jobs.append(dict(site_id=row['site_id'], url=row['url'], section_name=row['section_name'],
+                section_locator=json.loads(row['section_locator']), source_sha256=row['sha256'],
+                html_path=str(archive/row['archive_path']), footnote=''))
+    else:
+        manifest = json.loads((ROOT / 'data/pilot/sections_u01.json').read_text())
+        path = archive / next(row['archive_path'] for row in sources if row['site_id'] == manifest['site_id'] and row['url'] == manifest['url'] and row['status']=='downloaded')
+        jobs = [dict(section, site_id=manifest['site_id'], url=manifest['url'],
+                     source_sha256=manifest['source_sha256'], html_path=str(path)) for section in manifest['sections']]
+    if not jobs:
+        raise ValueError('No frozen sections selected')
+    keys = [(job['site_id'],job['url'],job['section_name']) for job in jobs]
+    if len(set(keys)) != len(keys):
+        raise ValueError('Duplicate section jobs')
+    return jobs
 
 
 def read_sources(archive):
@@ -142,7 +172,7 @@ def read_sources(archive):
 
 
 def launch(args, kind, folder, stop=False):
-    command = [sys.executable, str(Path(__file__).resolve()), '--snapshots', str(args.snapshots), '--out', str(folder), '--worker', kind]
+    command = [sys.executable, str(Path(__file__).resolve()), '--snapshots', str(args.snapshots), '--out', str(folder), '--worker', kind, '--scope', args.scope]
     if stop:
         command.append('--stop')
     with (folder.parent / (folder.name + ('_interrupted.log' if stop else '_run.log'))).open('w') as log:
@@ -218,7 +248,8 @@ def main(args):
             results[kind]['comparison_passed'] = results[kind]['passed']
             results[kind]['nonempty_output'] = bool(results[kind]['baseline_rows'])
             results[kind]['passed'] = results[kind]['passed'] and results[kind]['nonempty_output']
-            results[kind].update(kill_exit_code=killed, sections=2, sites=1, split='train', checkpoint_owner='coordinator audit harness; parsers have no native resume', events=json.loads((resumed/'events.json').read_text()))
+            events = json.loads((resumed/'events.json').read_text())
+            results[kind].update(kill_exit_code=killed, sections=len(events), sites=len({e['site_id'] for e in events}), skipped_sections=sum(e['action']=='skip_committed' for e in events), split='train', checkpoint_owner='coordinator audit harness; parsers have no native resume', events=events)
     save(out / 'restart_results.json', results)
     save(out / 'input_hashes.json', {str(p.relative_to(args.snapshots)): digest(p) for p in [archive/'collector/collector.py', args.snapshots/'parcel_a/Parcel_A/parcel.py', args.snapshots/'parcel_a/Parcel_A/normalization.py', args.snapshots/'parse_b/parser_B/parse_tables.py', archive/'config/dataset.json', archive/'data/sources.csv']})
     print(json.dumps({'archive':{k:v for k,v in audit.items() if k!='pages'}, 'restart':results}, ensure_ascii=False, indent=2))
@@ -230,6 +261,7 @@ if __name__ == '__main__':
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--worker', choices=['collector','a','b'])
     p.add_argument('--stop', action='store_true')
+    p.add_argument('--scope', choices=['pilot','train'], default='pilot')
     args = p.parse_args()
     args.snapshots = args.snapshots.resolve(); args.out = args.out.resolve()
     if args.worker: worker(args)

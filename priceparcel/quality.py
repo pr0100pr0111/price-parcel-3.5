@@ -17,7 +17,7 @@ def gold_readiness(rows, dataset):
         elif row.get('annotation_status') == 'confirmed' and row.get('labeled_by') in {'u01','u02','u03','u04','u05'}:
             confirmed_rows.append(row)
             covered.add(sid)
-            pages.add((sid, row['url'].split('#')[0]))
+            pages.add(row['url'].split('#')[0])
     splits = Counter(row['split'] for row in confirmed_rows)
     if len(confirmed_rows) < 120:
         problems.append('Нужно минимум 120 подтверждённых предложений')
@@ -34,10 +34,16 @@ def gold_readiness(rows, dataset):
             problems.append(f'Одна группа владельца в двух выборках: {group}')
         if group:
             owner_groups[group] = site['split']
-    unverified = sorted(sid for sid in covered if not sites[sid].get('ownership_verified'))
+    unverified = sorted(sid for sid in covered if sites[sid].get('ownership_verified') is not True)
     if unverified:
         problems.append('Не подтверждены владельцы размеченных сайтов: '+', '.join(unverified))
-    return dict(total_rows=len(rows), confirmed_rows=len(confirmed_rows), confirmed_pages=len(pages),
+    unconfirmed = len(rows)-len(confirmed_rows)
+    if unconfirmed:
+        problems.append('Все строки итогового эталона должны быть подтверждены человеком')
+    verified_groups = {sites[sid].get('owner_group') for sid in covered if sites[sid].get('ownership_verified') is True and sites[sid].get('owner_group')}
+    if any(not sites[sid].get('owner_group') for sid in covered):
+        problems.append('Для размеченных сайтов нужны подтверждённые группы владельцев')
+    return dict(unconfirmed_rows=unconfirmed, verified_owner_groups=len(verified_groups), total_rows=len(rows), confirmed_rows=len(confirmed_rows), confirmed_pages=len(pages),
                 confirmed_sites=len(covered), confirmed_by_split=dict(splits),
                 confirmed_by_labeler=dict(Counter(r['labeled_by'] for r in confirmed_rows)),
                 owner_checks_pending=unverified, ready=not problems, problems=list(dict.fromkeys(problems)))
