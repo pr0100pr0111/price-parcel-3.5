@@ -80,9 +80,23 @@ with tabs[1]: # качество методов
         st.info("Нет данных: data/metrics_summary.csv")
     else:
         columns = [c for c in ["method", "split", "sites", "precision", "recall", "exact_row_acc",
-                               "macro_precision", "macro_recall", "macro_exact_row_acc",
-                               "parsed_sites_share"] if c in table.columns]
+                               "exact_row_precision", "exact_row_recall", "macro_precision",
+                               "macro_recall", "macro_exact_row_acc", "parsed_sites_share"]
+                   if c in table.columns]
         st.dataframe(table[columns], width="stretch", hide_index=True)
+        accuracy_columns = [c for c in ["name_acc", "type_acc", "amount_acc", "amount_max_acc",
+                                        "currency_acc", "unit_acc", "cond_acc"] if c in table.columns]
+        if accuracy_columns:
+            st.markdown("**Точность по полям**")
+            st.dataframe(table[["method", "split"] + accuracy_columns], width="stretch", hide_index=True)
+        pair_columns = [c for c in [
+            "service_name_precision", "service_name_recall", "price_type_precision",
+            "price_type_recall", "amount_precision", "amount_recall", "amount_max_precision",
+            "amount_max_recall", "currency_precision", "currency_recall", "unit_precision",
+            "unit_recall", "condition_precision", "condition_recall"] if c in table.columns]
+        if pair_columns:
+            st.markdown("**Precision и recall по полям**")
+            st.dataframe(table[["method", "split"] + pair_columns], width="stretch", hide_index=True)
     table = filtered(by_site)
     if table.empty:
         st.info("Нет данных: data/metrics_by_site.csv")

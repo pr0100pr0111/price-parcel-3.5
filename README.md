@@ -5,8 +5,8 @@
 ## Состояние на 21.12.2026
 
 - дашборд: `dashboard/app.py`, 5 вкладок (архив, качество, ошибки, производительность, эталон), фильтры по сайту, методу и выборке.
-- эталон: `data/gold_standard.csv` - 307 строк с 12 страниц 12 сайтов. Это черновик u05 (`labeled_by = u05_draft_unconfirmed`, `annotation_status = needs_human_review`), нужна проверка человеком.
-- оценка: `reports/eval-v1/` - метрики двух методов на этом эталоне, плюс копии в `data/metrics_by_site.csv`, `data/metrics_summary.csv`.
+- эталон: `data/gold_standard.csv` - 308 строк с 12 страниц 12 сайтов. Это черновик u05 (`labeled_by = u05_draft_unconfirmed`, `annotation_status = needs_human_review`), нужна проверка человеком.
+- оценка: `reports/eval-v2/` - метрики двух методов на этом эталоне, плюс копии в `data/metrics_by_site.csv`, `data/metrics_summary.csv`.
 - ошибки: `data/errors_catalog.csv` - из них 36 разобраны (`review_status = reviewed`), остальные ждут разбора.
 - парсеры: метод A (u03, regex/текст) и метод B (u04, HTML-таблицы). Предсказания на размеченных разделах собраны u05 в `data/predictions_a.csv` и `data/predictions_b.csv`.
 - инструкция разметки, методика оценки, шаблоны и формы сверки - как в `docs/`.
@@ -28,7 +28,7 @@ python run_app.py
 ```bash
 python -m priceparcel evaluate --gold data/gold_standard.csv \
   --prediction regex=data/predictions_a.csv --prediction html=data/predictions_b.csv \
-  --version regex=1.2.0 --version html=parse_tables-v0 --out reports/eval-v2
+  --version regex=1.2.0 --version html=parse_tables-v0 --out reports/eval-v3
 python -m priceparcel review-sample --gold data/gold_standard.csv --out data/review-v1
 python -m priceparcel compare-reviews --folder data/review-v1
 python -m unittest discover -s tests -v
@@ -43,7 +43,7 @@ python -m unittest discover -s tests -v
 | priceparcel/ | Оценка качества, сверка и проверка готовности эталона |
 | dashboard/app.py | Дашборд участника 5 |
 | config/dataset.json | 20 сайтов, 14 train и 6 holdout; владельцы еще проверяются |
-| data/gold_standard.csv | Черновик эталона (307 строк) |
+| data/gold_standard.csv | Черновик эталона (308 строк) |
 | data/predictions_a.csv, predictions_b.csv | Предсказания методов на размеченных разделах |
 | data/metrics_by_site.csv, metrics_summary.csv | Метрики, посчитанные оценщиком |
 | data/errors_catalog.csv | Каталог ошибок |
@@ -52,7 +52,7 @@ python -m unittest discover -s tests -v
 | docs/evaluation.md | Методика оценки и правила |
 | docs/labeling_guide.md | Инструкция разметки |
 | docs/templates/ | Шаблоны CSV |
-| reports/eval-v1/ | Результаты оценки (метрики, ошибки, манифест) |
+| reports/eval-v2/ | Результаты оценки (метрики, ошибки, манифест) |
 | reports/final_report.md | Каркас отчета |
 
 ## Команда
