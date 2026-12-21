@@ -1,0 +1,163 @@
+site_id,split,url,section_name,row_order,service_name,price_type,amount,currency,unit,condition,amount_max,raw_text,parser_version,method
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",2,Диагностика (в случае ремонта бесплатно),from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",3,Замена Flash-памяти,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",4,Замена антенного переключателя,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",5,Замена антенны,from,400,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",6,Замена вибромотора,from,400,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",7,Замена внутренней части корпуса,from,400,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",8,Замена возвратного механизма корпуса,from,400,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",9,Замена динамика,from,200,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",10,Замена дисплея,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",11,Замена вибромотора,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",12,Замена стекла,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",13,Замена камеры,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",14,Замена клавиатуры,from,400,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",15,Замена кнопки,from,400,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",16,Замена кабеля,from,400,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",17,Замена коннектора карты памяти,from,400,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",18,Замена контактной группы АКБ,from,400,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",19,Замена контроллера Flash-карты,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",20,Замена контроллера зарядки,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",21,Замена контроллера изображения,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",22,Замена контроллера клавиатуры,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",23,Замена контроллера микрофона,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",24,Замена контроллера напряжения процессора,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",25,Замена контроллера питания,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",26,Замена контроллера подсветки,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",27,Замена контроллера подсветки клавиатуры,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",28,Замена корпуса,from,400,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",29,Замена механизма слайдера,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",30,Замена микрофона,from,200,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",31,Замена музыкального процессора/синтезатора,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",32,Замена передатчика,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",33,Замена платы дисплея,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",34,Замена платы клавиатуры,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",35,Замена подложки клавиатуры,from,400,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",36,Замена полифонического динамика,from,200,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",37,Замена предохранителя,from,200,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",38,Замена процессора,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",39,Замена светодиода подсветки (1шт),from,200,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",40,Замена сенсорного экрана (тачскрина),from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",41,Замена сигнального процессора,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",42,Замена сим-коннектора,from,400,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",43,Замена системного разъёма,from,400,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",44,Замена усилителя полифонии,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",45,Замена шлейфа,from,400,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",46,Замена/восстановление программного обеспечения,from,400,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",47,Ремонт аудиотракта,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",48,Ремонт клавиатурного блока,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",49,Ремонт приёмо-передающего тракта,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",50,Ремонт системной платы,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",51,Ремонт цепи зарядки,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",52,Ремонт цепи питания,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",53,Ультразвуковая чистка,from,500,RUB,,,,,parse_tables-v0,B
+printservis,train,https://www.printservis.ru/id/remont_telefonov_planshety/,"Прайс-лист на ремонт смартфонов, планшетов",54,Чистка телефона (косметическая),from,400,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 1,1,Замена динамика,from,800,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 1,2,Замена микрофона,from,800,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 1,3,Замена дисплея,from,1000,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 1,4,Замена корпусных элементов,from,800,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 1,5,Прошивка телефонов,from,1000,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 1,6,Телефон не включается,from,1000,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 1,7,В телефон попала влага,from,1000,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 1,8,Телефон не ловит сеть,from,1000,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 1,9,Замена полифонического динамика,from,800,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 1,10,Ремонт после механических повреждений,from,1000,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 1,11,Не работает клавиатура,from,800,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 1,12,Замена или ремонт разъема питания,from,800,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 1,13,Замена шлейфа,from,1000,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 1,14,Другой ремонт,from,1000,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 2,1,Замена динамика,from,500,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 2,2,Замена микрофона,from,500,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 2,3,Замена дисплея,from,1000,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 2,4,Замена корпусных элементов,from,300,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 2,5,Прошивка телефонов,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 2,6,Телефон не включается,from,300,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 2,7,В телефон попала влага,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 2,8,Телефон не ловит сеть,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 2,9,Замена полифонического динамика,from,500,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 2,10,Ремонт после механических повреждений,from,500,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 2,11,Не работает клавиатура,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 2,12,Замена или ремонт разъема питания,from,500,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 2,13,Замена шлейфа,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 2,14,Другой ремонт,from,300,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 3,1,Замена динамика,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 3,2,Замена микрофона,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 3,3,Замена дисплея,from,1500,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 3,4,Замена корпусных элементов,from,300,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 3,5,Прошивка телефонов,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 3,6,Телефон не включается,from,300,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 3,7,В телефон попала влага,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 3,8,Телефон не ловит сеть,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 3,9,Замена полифонического динамика,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 3,10,Ремонт после механических повреждений,from,500,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 3,11,Не работает клавиатура,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 3,12,Замена или ремонт разъема питания,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 3,13,Замена шлейфа,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 3,14,Другой ремонт,from,300,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 4,1,Замена динамика,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 4,2,Замена микрофона,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 4,3,Замена дисплея,from,2000,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 4,4,Замена корпусных элементов,from,300,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 4,5,Прошивка телефонов,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 4,6,Телефон не включается,from,300,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 4,7,В телефон попала влага,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 4,8,Телефон не ловит сеть,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 4,9,Замена полифонического динамика,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 4,10,Ремонт после механических повреждений,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 4,11,Не работает клавиатура,from,600,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 4,12,Замена или ремонт разъема питания,from,800,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 4,13,Замена шлейфа,from,800,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 4,14,Другой ремонт,from,300,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 5,1,Замена динамика,from,700,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 5,2,Замена микрофона,from,700,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 5,3,Замена дисплея,from,2000,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 5,4,Замена корпусных элементов,from,1000,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 5,5,Прошивка телефонов,from,800,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 5,6,Телефон не включается,from,500,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 5,7,В телефон попала влага,from,800,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 5,8,Телефон не ловит сеть,from,1000,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 5,9,Замена полифонического динамика,from,800,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 5,10,Ремонт после механических повреждений,from,1000,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 5,11,Не работает клавиатура,from,800,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 5,12,Замена или ремонт разъема питания,from,800,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 5,13,Замена шлейфа,from,1000,RUB,,,,,parse_tables-v0,B
+remont_telefonov_spb,train,https://remont-telefonov-spb.ru/prices/,Ремонт телефонов. Категория 5,14,Другой ремонт,from,500,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ТЕЛЕФОНОВ,2,Диагностика,free,0,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ТЕЛЕФОНОВ,3,Замена стекла в дисплейном модуле (цена зависит от модели телефона),from,1500,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ТЕЛЕФОНОВ,4,Замена дисплея (дисплейного модуля),from,800,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ТЕЛЕФОНОВ,5,Замена разъема,from,600,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ТЕЛЕФОНОВ,6,Замена динамика,from,400,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ТЕЛЕФОНОВ,7,Прошивка (смена ПО),from,800,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ТЕЛЕФОНОВ,8,Замена тачпада (сенсора),from,800,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ТЕЛЕФОНОВ,9,Восстановление после попадания жидкости (В зависимости от сложности разборки телефона и степени повреждения внутренних компонентов) Гарантия отсутствует.,from,1200,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ТЕЛЕФОНОВ,10,Компонентный ремонт,from,800,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ТЕЛЕФОНОВ,11,"Сложный компонентный ремонт (Замена, перекатка BGA микросхем: контроллеров питания, аудиокодеков и т.д.) Поиск и устранение короткого замыкания",from,1000,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ТЕЛЕФОНОВ,12,Сброс (обход) Google и Mi аккаунтов (от 10 минут),from,1000,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ТЕЛЕФОНОВ,13,"Извлечение данных с разбитого утопленного, полностью не включающегося телефона (фото, видео, контакты (телефонная книга). (Не все модели телефонов, уточняйте у менеджера)***",from,1000,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ПЛАНШЕТОВ,2,Диагностика,free,0,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ПЛАНШЕТОВ,3,Смена ПО (прошивка),from,800,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ПЛАНШЕТОВ,4,Замена разъема,from,600,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ПЛАНШЕТОВ,5,Замена тачпада (Сенсора),from,800,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ПЛАНШЕТОВ,6,Замена дисплея,from,800,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ПЛАНШЕТОВ,8,Восстановление после попадания жидкости (В зависимости от сложности разборки планшета и степени повреждения внутренних компонентов) Гарантия отсутствует.,from,1200,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ПЛАНШЕТОВ,9,Компонентный ремонт,from,800,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ПЛАНШЕТОВ,10,"Сложный компонентный ремонт (Замена, перекатка BGA микросхем: контроллеров питания, аудиокодеков и т.д.) Поиск и устранение короткого замыкания",from,1000,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ПЛАНШЕТОВ,11,Сброс (обход) Google аккаунта,from,1000,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ПЛАНШЕТОВ,12,"Извлечение данных с разбитого утопленного, полностью не включающегося телефона (фото, видео, контакты (телефонная книга). (Не все модели телефонов, уточняйте у менеджера)***",from,1000,RUB,,,,,parse_tables-v0,B
+usbshop44,train,https://usbshop44.ru/remont-telefonov-noutbukov-planshetov,РЕМОНТ ПЛАНШЕТОВ,13,Стоимость ремонта указана без учета запчастей. Итоговая стоимость будет зависеть от цены на запчасть,missing,,,,,,,parse_tables-v0,B
+ritmservice,train,https://www.ritmservice.ru/direction/telefon-remont/,Цены на ремонт телефонов и планшетов в Омске,2,Замена LCD модуля смартфона,exact,2000,RUB,,,,,parse_tables-v0,B
+ritmservice,train,https://www.ritmservice.ru/direction/telefon-remont/,Цены на ремонт телефонов и планшетов в Омске,3,Замена тачскрина или дисплея планшета,exact,2000,RUB,,,,,parse_tables-v0,B
+ritmservice,train,https://www.ritmservice.ru/direction/telefon-remont/,Цены на ремонт телефонов и планшетов в Омске,4,Замена дисплейного модуля (стекло и дисплей),from,2000,RUB,,,,,parse_tables-v0,B
+ritmservice,train,https://www.ritmservice.ru/direction/telefon-remont/,Цены на ремонт телефонов и планшетов в Омске,5,Замена аккумулятора,exact,2000,RUB,,,,,parse_tables-v0,B
+ritmservice,train,https://www.ritmservice.ru/direction/telefon-remont/,Цены на ремонт телефонов и планшетов в Омске,6,Замена разъёма зарядки,exact,3000,RUB,,,,,parse_tables-v0,B
+ritmservice,train,https://www.ritmservice.ru/direction/telefon-remont/,Цены на ремонт телефонов и планшетов в Омске,7,Ремонт USB-разъёма без замены,exact,3000,RUB,,,,,parse_tables-v0,B
+ritmservice,train,https://www.ritmservice.ru/direction/telefon-remont/,Цены на ремонт телефонов и планшетов в Омске,8,Замена основной или фронтальной камеры,exact,2000,RUB,,,,,parse_tables-v0,B
+ritmservice,train,https://www.ritmservice.ru/direction/telefon-remont/,Цены на ремонт телефонов и планшетов в Омске,9,Замена динамика или микрофона,exact,2000,RUB,,,,,parse_tables-v0,B
+ritmservice,train,https://www.ritmservice.ru/direction/telefon-remont/,Цены на ремонт телефонов и планшетов в Омске,10,Чистка после попадания влаги,from,3000,RUB,,,,,parse_tables-v0,B
+ritmservice,train,https://www.ritmservice.ru/direction/telefon-remont/,Цены на ремонт телефонов и планшетов в Омске,11,Компонентный ремонт,from,3000,RUB,,,,,parse_tables-v0,B
+ritmservice,train,https://www.ritmservice.ru/direction/telefon-remont/,Цены на ремонт телефонов и планшетов в Омске,12,Прошивка смартфона или планшета,exact,2000,RUB,,,,,parse_tables-v0,B
+askon55,train,https://askon55.ru/price/,Ремонт телефонов,1,Замена дисплея,from,2000,RUB,,,,,parse_tables-v0,B
+askon55,train,https://askon55.ru/price/,Ремонт телефонов,2,Замена аккумулятора,from,1500,RUB,,,,,parse_tables-v0,B
+askon55,train,https://askon55.ru/price/,Ремонт телефонов,3,Замена разъема зарядки,from,1500,RUB,,,,,parse_tables-v0,B
+askon55,train,https://askon55.ru/price/,Ремонт телефонов,4,Прошивка телефона,from,1500,RUB,,,,,parse_tables-v0,B
+askon55,train,https://askon55.ru/price/,Ремонт телефонов,5,Ремонт после воды,from,3000,RUB,,,,,parse_tables-v0,B

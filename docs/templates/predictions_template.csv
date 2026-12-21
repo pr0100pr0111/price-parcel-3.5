@@ -1,1 +1,2 @@
-﻿site_id,split,url,section_name,row_order,service_name,price_type,amount,currency,unit,condition,amount_max,raw_text,parser_version
+site_id,split,url,section_name,row_order,service_name,price_type,amount,amount_max,currency,unit,condition,raw_text,parser_version
+click_s,train,https://click-s.ru/,Ремонт планшетов,1,Замена аккумулятора,exact,500,,RUB,услуга,,Замена аккумулятора | 500 р.,1.2.0
