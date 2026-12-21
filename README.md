@@ -6,7 +6,7 @@
 
 - дашборд: `dashboard/app.py`, 5 вкладок (архив, качество, ошибки, производительность, эталон), фильтры по сайту, методу и выборке.
 - эталон: `data/gold_standard.csv` - 308 строк с 12 страниц 12 сайтов. Это черновик u05 (`labeled_by = u05_draft_unconfirmed`, `annotation_status = needs_human_review`), нужна проверка человеком.
-- оценка: `reports/eval-v2/` - метрики двух методов на этом эталоне, плюс копии в `data/metrics_by_site.csv`, `data/metrics_summary.csv`.
+- оценка: `reports/eval-v3/` - метрики двух методов на этом эталоне, плюс копии в `data/metrics_by_site.csv`, `data/metrics_summary.csv`.
 - ошибки: `data/errors_catalog.csv` - из них 36 разобраны (`review_status = reviewed`), остальные ждут разбора.
 - парсеры: метод A (u03, regex/текст) и метод B (u04, HTML-таблицы). Предсказания на размеченных разделах собраны u05 в `data/predictions_a.csv` и `data/predictions_b.csv`.
 - инструкция разметки, методика оценки, шаблоны и формы сверки - как в `docs/`.
@@ -28,7 +28,7 @@ python run_app.py
 ```bash
 python -m priceparcel evaluate --gold data/gold_standard.csv \
   --prediction regex=data/predictions_a.csv --prediction html=data/predictions_b.csv \
-  --version regex=1.2.0 --version html=parse_tables-v0 --out reports/eval-v3
+  --version regex=1.2.0 --version html=parse_tables-v0 --out reports/eval-v4
 python -m priceparcel review-sample --gold data/gold_standard.csv --out data/review-v1
 python -m priceparcel compare-reviews --folder data/review-v1
 python -m unittest discover -s tests -v
@@ -52,7 +52,7 @@ python -m unittest discover -s tests -v
 | docs/evaluation.md | Методика оценки и правила |
 | docs/labeling_guide.md | Инструкция разметки |
 | docs/templates/ | Шаблоны CSV |
-| reports/eval-v2/ | Результаты оценки (метрики, ошибки, манифест) |
+| reports/eval-v3/ | Результаты оценки (метрики, ошибки, манифест) |
 | reports/final_report.md | Каркас отчета |
 
 ## Команда
