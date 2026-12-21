@@ -167,8 +167,11 @@ class ParserTests(unittest.TestCase):
             template=Path(d)/'template.csv'
             output=Path(d)/'output.csv'
             template.write_text(','.join(reversed(FIELDS))+'\n',encoding='utf-8')
+            with self.assertRaises(ValueError):
+                write_csv(parse('<p>Ремонт - 500 ₽</p>'),output,template)
+            template.write_text(','.join(CONTRACT)+'\n',encoding='utf-8')
             write_csv(parse('<p>Ремонт - 500 ₽</p>'),output,template)
-            self.assertEqual(output.read_text(encoding='utf-8').splitlines()[0],','.join(reversed(FIELDS)))
+            self.assertEqual(output.read_text(encoding='utf-8').splitlines()[0],','.join(CONTRACT))
 
     def test_selected_table_row(self):
         rows = parse('<table><tr id="r"><td>Ремонт</td><td>100 ₽</td></tr></table>', section_selector='#r')
@@ -257,6 +260,63 @@ class ContractV1Tests(unittest.TestCase):
         r = self.one('<p>Замена дисплея iPhone 15 - 3000 \u20bd</p>')
         self.assertEqual((r['service_name'], r['amount'], r['price_type']), ('Замена дисплея iPhone 15', '3000', 'exact'))
 
+
+class TeamStandardTests(unittest.TestCase):
+    def test_scoped_marked_and_unmarked_notes(self):
+        html = """<div id="one"><table><tr><th>Услуга</th><th>Цена</th></tr>
+        <tr><td>Ремонт*</td><td>1000 р.</td></tr><tr><td>Экран</td><td>2000 р.</td></tr>
+        </table><p>*Указана стоимость работ без стоимости запчасти.</p>
+        <p class="footnote">Только при наличии детали</p></div>
+        <div id="two"><table><tr><td>Замена*</td><td>300 ₽</td></tr></table>
+        <p>* Другое примечание</p></div>"""
+        rows = parse(html, section_selector="#one table")
+        self.assertEqual([r["condition"] for r in rows],
+                         ["Без стоимости запчасти; Только при наличии детали", "Только при наличии детали"])
+        self.assertIn("*Указана стоимость работ без стоимости запчасти.", rows[0]["raw_text"])
+        self.assertNotIn("Другое примечание", rows[0]["raw_text"])
+        self.assertNotIn("Указана стоимость работ", rows[1]["raw_text"])
+
+    def test_variant_labels_and_shared_note(self):
+        rows = parse("""<table><tr><td>Замена экрана*</td><td>500/700 р. (без расклейки/с расклейкой)</td></tr>
+        <tr><td>Замена корпуса*</td><td>1000/2000 р.</td></tr></table>""",
+        locator={"root":"table"}, explicit_note="*Указана стоимость работ без стоимости запчасти.")
+        self.assertEqual([r["condition"] for r in rows], ["Без стоимости запчасти; без расклейки",
+                         "Без стоимости запчасти; с расклейкой", "Без стоимости запчасти", "Без стоимости запчасти"])
+        self.assertEqual([r["row_order"] for r in rows], [1,1,2,2])
+        self.assertIn("unlabeled_price_variant", rows[2]["warnings"])
+
+    def test_condition_column_for_all_variants_before_price(self):
+        rows = parse("""<table><tr><th>Услуга</th><th>Условия</th><th>Цена</th></tr>
+        <tr><td>Ремонт</td><td>При наличии детали</td><td>500/700 р. (а/б)</td></tr></table>""")
+        self.assertEqual([r["condition"] for r in rows], ["а; При наличии детали", "б; При наличии детали"])
+
+    def test_frozen_slice_and_bare_prices(self):
+        rows = parse("""<table><tr><th>Услуга</th><th>Акции</th><th>Цена</th><th>Срок</th></tr>
+        <tr><td>Ремонт</td><td></td><td>500</td><td>10</td></tr>
+        <tr><td>Камера</td><td></td><td>от 700</td><td>20</td></tr>
+        <tr><td>Экран</td><td></td><td>1000</td><td>30</td></tr></table>""",
+        locator={"root":"table","rows":"tr","start":2,"end":3})
+        self.assertEqual([(r["row_order"],r["service_name"],r["amount"],r["price_type"]) for r in rows],
+                         [(1,"Камера","700","from")])
+
+    def test_conditional_free_in_name_and_price(self):
+        for name, price in [("Диагностика (в случае ремонта бесплатно)", "от 500 руб."),
+                            ("Диагностика", "500 руб. (бесплатно при ремонте)")]:
+            rows = parse(f"<table><tr><td>{name}</td><td>{price}</td></tr></table>")
+            self.assertEqual([r["service_name"] for r in rows],
+                             ["Диагностика (при ремонте)", "Диагностика (без ремонта)"])
+            self.assertEqual([r["condition"] for r in rows], ["при ремонте", "без ремонта"])
+            self.assertEqual([r["amount"] for r in rows], ["0","500"])
+
+    def test_marked_note_containing_price(self):
+        rows = parse("<p>Ремонт - 1000 ₽*</p><p>* При отсутствии детали доплата 500 ₽</p>")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["condition"], "При отсутствии детали доплата 500 ₽")
+
+    def test_unresolved_marker(self):
+        r = parse("<table><tr><td>Экран*</td><td>100 ₽</td></tr></table>")[0]
+        self.assertIn("unresolved_footnote", r["warnings"])
+        self.assertEqual(r["condition"], "")
 
 if __name__ == '__main__':
     unittest.main()

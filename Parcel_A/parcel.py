@@ -12,7 +12,7 @@ if __package__:
 else:
     from normalization import DASHES, DASH_CLASS, CURRENCY, MISSING, clean_text, currency_code, find_prices, normalize_price
 
-VERSION = "1.3.1"
+VERSION = "1.4.0"
 # Колонки строго по контракту v1.0 (раздел 2), в его порядке
 FIELDS = "site_id split url section_name row_order service_name price_type amount amount_max currency unit condition".split()
 CONTRACT = FIELDS + ["raw_text", "parser_version"]
@@ -24,7 +24,12 @@ NOISE = re.compile(r"^(?:гарантия\b|телефон\s*[:+]|тел\.|ко�
 SECTION = re.compile(r"^(?:ремонт|обслуживание) (?:смартфонов|телефонов|планшетов)(?: и планшетов)?$", re.I)
 MODEL = re.compile(r"\b(?:iPhone|iPad|Samsung|Galaxy|Xiaomi|Redmi|POCO|Honor|Huawei|Realme|Pixel|OnePlus)\b", re.I)
 VARIANT = re.compile(r"(?:без|с) разборк(?:и|ой)|(?:без|с) запчаст(?:ей|ями)|оригинал(?:ьный)?|аналог|при отказе(?: от ремонта)?|при ремонте", re.I)
-FOOTNOTE = re.compile(r"^(?:\*+|\[\d+\])\s*\S")
+MARKER = re.compile(r"\*+|\[\d+\]")
+FOOTNOTE = re.compile(r"^(?P<marker>\*+|\[\d+\])\s*(?P<body>\S.*)")
+NOTE_CLASS = re.compile(r"(?:footnote|price[-_]?note|table[-_]?descr|table[-_]?note)", re.I)
+PRICE_HEADER = re.compile(r"\b(?:цена|стоимость|тариф)\b", re.I)
+CONDITION_HEADER = re.compile(r"\b(?:услови[ея]|примечани[ея])\b", re.I)
+FREE_REPAIR = re.compile(r"\(\s*(?:бесплатно\s+при ремонте|в случае ремонта\s+бесплатно|при ремонте\s+бесплатно)\s*\)", re.I)
 OLD_CLASS = re.compile(r"(?:^|[-_])(?:old[-_]?price|price[-_]?old|oldprice)(?:$|[-_])", re.I)
 
 
@@ -38,9 +43,10 @@ def expand_slash(cell):
         return None
     nums = [m.group(1).strip()] + [x.strip(" *") for x in m.group(2).split("/") if x.strip(" *")]
     labels = [x.strip() for x in (m.group(3) or "").split("/")]
-    if len(labels) != len(nums) or not all(labels):
+    labeled = len(labels) == len(nums) and all(labels) and len(set(labels)) == len(labels)
+    if not labeled:
         labels = [f"вариант {i}" for i in range(1, len(nums) + 1)]
-    return [(label, f"{num} р.") for label, num in zip(labels, nums)]
+    return [(label, f"{num} р.", label if labeled else "") for label, num in zip(labels, nums)]
 
 
 def is_old_price(tag):
@@ -75,7 +81,45 @@ def text_pair(node):
     return raw, "" if is_old_price(node) else active
 
 
-def extract_rows(html, section_selector=None):
+def join_conditions(*parts):
+    return "; ".join(dict.fromkeys(p for part in parts for p in
+                                    (clean_text(x).strip(" ;") for x in part.split(";")) if p))
+
+
+def note_condition(note):
+    match = FOOTNOTE.match(note)
+    body = match["body"] if match else note
+    if body.casefold().rstrip(".") == "указана стоимость работ без стоимости запчасти":
+        return "Без стоимости запчасти"
+    return body
+
+
+def section_notes(root):
+    """Сноски только из ближайшего локального контейнера, не из всей страницы."""
+    notes = []
+    for scope in (root, *root.parents):
+        if not isinstance(scope, Tag) or scope.name in ("body", "html", "[document]"):
+            break
+        # Следующий большой контейнер уже может включать независимые прайсы.
+        if scope is not root and len(scope.select("table")) > 2:
+            break
+        for node in scope.find_all(["p", "div", "small", "td"]):
+            if node.find_parent("tr") and not node.find_parent("tfoot"):
+                continue
+            body = clean_text(node.get_text(" ", strip=True))
+            if not body:
+                continue
+            own_class = " ".join(node.get("class", []))
+            if (node.name == "p" and FOOTNOTE.match(body)) or (
+                NOTE_CLASS.search(own_class) and not node.find(["p", "div", "small"])
+            ) or node.find_parent("tfoot"):
+                notes.append(body)
+        if notes:
+            return list(dict.fromkeys(notes))
+    return []
+
+
+def extract_rows(html, section_selector=None, locator=None, explicit_note=""):
     if isinstance(html, bytes):
         try:
             html = html.decode("utf-8-sig")
@@ -85,6 +129,49 @@ def extract_rows(html, section_selector=None):
     for tag in soup.select("head, script, style, template, noscript, [hidden], [aria-hidden=true]"):
         if tag.parent is not None:
             tag.decompose()
+    if locator is not None:
+        if isinstance(locator, str):
+            locator = {"root": locator}
+        roots = soup.select(locator["root"])
+        index = locator.get("index", 0)
+        if not 0 <= index < len(roots):
+            raise ValueError("Section locator did not match requested index")
+        root = roots[index]
+        chosen = root.select(locator.get("rows", "tr"))
+        if root.name == "table":
+            chosen = [node for node in chosen if node.find_parent("table") is root]
+        chosen = chosen[locator.get("start", 0):locator.get("end")]
+        rows = []
+        if root.name == "table":
+            # Заголовок нужен как контекст даже при start=1.
+            for tr in root.select("tr"):
+                cells = tr.find_all(["td", "th"], recursive=False)
+                if cells and (tr.find_parent("thead") or all(c.name == "th" for c in cells)
+                        or re.match(r"^(?:услуг[аи]|наименование|вид работ|работ[аы])\b",
+                                    clean_text(cells[0].get_text()), re.I)):
+                    pairs = [text_pair(c) for c in cells]
+                    rows.append(("header", " | ".join(clean_text(p[0]) for p in pairs),
+                                 [clean_text(p[1]) for p in pairs]))
+                    break
+            for tr in chosen:
+                if tr.find_parent("thead") or tr.find_parent("tfoot"):
+                    continue
+                cells = tr.find_all(["td", "th"], recursive=False)
+                if not cells or all(c.name == "th" for c in cells) or len(cells) == 1 and cells[0].has_attr("colspan"):
+                    continue
+                pairs = [text_pair(c) for c in cells]
+                rows.append(("row", " | ".join(clean_text(p[0]) for p in pairs), [clean_text(p[1]) for p in pairs]))
+        else:
+            for node in chosen:
+                # Во всех карточках границы зафиксированы манифестом; цена
+                # определяется по денежным выражениям, а не CSS-полю цены.
+                raw = clean_text(node.get_text(" ", strip=True))
+                chunks = [clean_text(str(t)) for t in node.strings
+                          if not isinstance(t, Comment) and not any(is_old_price(p) for p in t.parents if isinstance(p, Tag))]
+                rows.append(("block", raw, [c for c in chunks if c]))
+        notes = [explicit_note] if explicit_note else section_notes(root)
+        rows.extend(("note", n, [n]) for n in notes)
+        return rows
     roots = soup.select(section_selector) if section_selector else [soup.body or soup]
     if section_selector and len(roots) != 1:
         raise ValueError("Section selector must match exactly one element")
@@ -148,6 +235,9 @@ def extract_rows(html, section_selector=None):
     for root in roots:
         walk(root)
         flush()
+    if section_selector:
+        notes = [explicit_note] if explicit_note else section_notes(roots[0])
+        rows.extend(("note", n, [n]) for n in notes)
     return rows
 
 
@@ -215,7 +305,8 @@ def make_offers(name, text, matches, currency=""):
     return offers
 
 
-def parse_html(html, site_id, split, url, section_name, section_selector=None, collected_at=""):
+def parse_html(html, site_id, split, url, section_name, section_selector=None, collected_at="",
+               locator=None, explicit_note=""):
     if split not in ("train", "holdout"):
         raise ValueError("split must be train or holdout")
     if not all((site_id, url, section_name)):
@@ -226,7 +317,7 @@ def parse_html(html, site_id, split, url, section_name, section_selector=None, c
         valid_url = parsed_url.scheme in ("http", "https") and bool(parsed_url.hostname)
     except ValueError:
         valid_url = False
-    rows = extract_rows(html, section_selector)
+    rows = extract_rows(html, section_selector, locator, explicit_note)
     results = []
     seen = set()
     pending = None
@@ -292,10 +383,50 @@ def parse_html(html, site_id, split, url, section_name, section_selector=None, c
             finish_pending()
             headers = cells
             found = re.search(CURRENCY, text, re.I)
-            default_currency = currency_code(found.group()) if found else ""
+            default_currency = currency_code(found.group()) if found else ("RUB" if PRICE_HEADER.search(text) else "")
             continue
-        if FOOTNOTE.match(text) and not find_prices(text):
+        if kind == "note" or FOOTNOTE.match(text):
             footnotes.append(raw)
+            continue
+        if kind == "block":
+            finish_pending()
+            # Первая содержательная текстовая часть - название; модель
+            # может стоять отдельным фрагментом перед названием работы.
+            if not cells:
+                row_order += 1
+                continue
+            name = cells[0]
+            first = 1
+            if MODEL.search(name) and len(cells) > 1 and SERVICE.search(cells[1]):
+                name = clean_text(name + " " + cells[1])
+                first = 2
+            candidates = []
+            for i in range(first, len(cells)):
+                cell = cells[i]
+                matches = find_prices(cell)
+                if matches and matches[0].start() == 0:
+                    candidates.append((i, cell, matches))
+            if not candidates:
+                offers = make_offers(name, "", [])
+                offers[0][2]["warnings"].append("inferred_missing")
+            else:
+                # Выбираем первое денежное выражение, которое начинается с
+                # суммы/типа цены, а не доплаты или описания другой услуги.
+                i, price, matches = candidates[0]
+                offers = make_offers(name, price, matches, "RUB")
+                conditions = []
+                for chunk in cells[i + 1:]:
+                    if re.match(r"^(?:при|без|с учетом|только|если|уточняется|состав услуги)\b", chunk, re.I):
+                        conditions.append(chunk)
+                # Явные доплаты до базовой цены - условия, не отдельные услуги.
+                conditions.extend(c for c in cells[first:i] if re.search(r"\+\s*\d", c) and find_prices(c))
+                for _, _, data in offers:
+                    data["condition"] = join_conditions(data["condition"], *conditions)
+                    if data["price_type"] == "free" and data["condition"]:
+                        data["price_type"] = "cond_free"
+                    if len(candidates) > 1:
+                        data["warnings"].append("ambiguous_block_prices")
+            emit(offers, raw)
             continue
         if not text and kind != "row":
             continue
@@ -310,33 +441,66 @@ def parse_html(html, site_id, split, url, section_name, section_selector=None, c
                 if re.search(r"\bмодель\b", header, re.I) and not re.search(r"\b(?:цена|стоимость|тариф)\b", header, re.I) and cell:
                     name = clean_text(name + " " + cell)
             offers = []
+            common_conditions = []
+            name_free = FREE_REPAIR.search(name)
+            if name_free:
+                name = clean_name(FREE_REPAIR.sub("", name))
+            explicit_price = any(PRICE_HEADER.search(h) for h in headers[1:])
             for i, cell in enumerate(cells[1:], 1):
                 header = headers[i] if i < len(headers) else ""
-                # Столбцы сроков, модели и условий не являются ценовыми полями.
-                non_price = re.search(r"\b(?:срок|время|гарантия|модель|условия|примечание|описание)\b", header, re.I)
-                if non_price and not re.search(r"\b(?:цена|стоимость|тариф)\b", header, re.I):
-                    if offers and cell and re.search(r"\b(?:условия|примечание)\b", header, re.I):
-                        data = offers[-1][2]
-                        data["condition"] = clean_text(data["condition"] + " " + cell)
-                        if data["price_type"] == "free":
-                            data["price_type"] = "cond_free"
+                # Заголовок отличает цену от сроков, рекламы и кнопок.
+                if CONDITION_HEADER.search(header) and not PRICE_HEADER.search(header):
+                    if cell:
+                        common_conditions.append(cell)
                     continue
+                if explicit_price and not PRICE_HEADER.search(header):
+                    continue
+                if re.search(r"\b(?:сроки?|время|гарантия|модель|описание|акции|связаться)\b", header, re.I) and not PRICE_HEADER.search(header):
+                    continue
+                # Услуга бесплатна при ремонте, но имеет отдельную платную
+                # цену без ремонта; явное условие в скобках не часть имени.
+                cell_free = FREE_REPAIR.search(cell)
+                if name_free or cell_free:
+                    paid_text = clean_text(FREE_REPAIR.sub("", cell))
+                    _, paid_text, paid_matches = text_prices(paid_text, default_currency, bare=True)
+                    if paid_matches and all(not m.group("special") for m in paid_matches):
+                        free = make_offers(f"{name} (при ремонте)", "бесплатно при ремонте",
+                                           find_prices("бесплатно при ремонте"), "RUB")
+                        paid = make_offers(f"{name} (без ремонта)", paid_text, paid_matches, default_currency)
+                        for _, _, data in paid:
+                            data["condition"] = join_conditions("без ремонта", data["condition"])
+                        offers.extend(free + paid)
+                        continue
                 slash = expand_slash(cell)
                 if slash:
-                    for label, price_text in slash:
-                        offers.extend(make_offers(f"{name} ({label})", price_text, find_prices(price_text), default_currency))
+                    for label, price_text, condition in slash:
+                        variants = make_offers(f"{name} ({label})", price_text, find_prices(price_text), default_currency)
+                        for _, _, data in variants:
+                            data["condition"] = join_conditions(data["condition"], condition)
+                            if not condition:
+                                data["warnings"].append("unlabeled_price_variant")
+                        offers.extend(variants)
                     continue
                 label, price_text, matches = text_prices(cell, default_currency, bare=True)
                 if matches:
                     header_variant = VARIANT.search(header)
                     variant = label or (header_variant.group() if header_variant else "")
                     service = clean_text(name + " " + variant) if len(matches) > 1 else name + (f" ({variant})" if variant else "")
-                    offers.extend(make_offers(service, price_text, matches, default_currency))
+                    extracted = make_offers(service, price_text, matches, default_currency)
+                    if variant and len(matches) == 1:
+                        for _, _, data in extracted:
+                            data["condition"] = join_conditions(variant, data["condition"])
+                            if data["price_type"] == "free":
+                                data["price_type"] = "cond_free"
+                    offers.extend(extracted)
                 elif not cell or MISSING.fullmatch(cell):
                     header = headers[i] if i < len(headers) else ""
                     header_variant = VARIANT.search(header)
                     service = name + (f" ({header_variant.group()})" if header_variant else "")
-                    offers.extend(make_offers(service, "", []))
+                    absent = make_offers(service, "", [])
+                    if cell:
+                        absent[0][2]["condition"] = cell
+                    offers.extend(absent)
                 elif offers:
                     data = offers[-1][2]
                     data["condition"] = clean_text(data["condition"] + " " + cell)
@@ -347,6 +511,10 @@ def parse_html(html, site_id, split, url, section_name, section_selector=None, c
             if not offers and name:
                 offers = make_offers(name, "", [])
             if offers:
+                for _, _, data in offers:
+                    data["condition"] = join_conditions(data["condition"], *common_conditions)
+                    if data["price_type"] == "free" and data["condition"]:
+                        data["price_type"] = "cond_free"
                 emit(offers, raw)
             continue
         name, price_text, matches = text_prices(text)
@@ -369,15 +537,26 @@ def parse_html(html, site_id, split, url, section_name, section_selector=None, c
                 pending = (clean_name(text), raw)
     finish_pending()
     for record in results:
-        markers = re.findall(r"\*+|\[\d+\]", record["raw_text"])
-        for note in footnotes:
-            marker = re.match(r"(?:\*+|\[\d+\])", note).group()
-            # Одинарная звёздочка не должна совпадать с двойной.
-            if marker in markers and note not in record["raw_text"]:
+        markers = set(MARKER.findall(record["raw_text"]))
+        attached = set()
+        note_conditions = []
+        # Маркер - ссылка, не часть нормализованного условия.
+        record["condition"] = clean_text(MARKER.sub("", record["condition"])).strip(" ;")
+        for note in dict.fromkeys(footnotes):
+            match = FOOTNOTE.match(note)
+            marker = match["marker"] if match else None
+            if marker and marker not in markers:
+                continue
+            if marker:
+                attached.add(marker)
+            if note not in record["raw_text"]:
                 record["raw_text"] += " | " + note
-                record["condition"] = clean_text(record["condition"].removesuffix(marker).strip() + " " + note)
-                if record["price_type"] == "free":
-                    record["price_type"] = "cond_free"
+            note_conditions.append(note_condition(note))
+        record["condition"] = join_conditions(*note_conditions, record["condition"])
+        if markers - attached:
+            record["warnings"].append("unresolved_footnote")
+        if record["price_type"] == "free" and record["condition"]:
+            record["price_type"] = "cond_free"
     return results
 
 
@@ -387,9 +566,8 @@ def write_csv(records, output, template=None, audit=False):
     if template:
         with open(template, encoding="utf-8-sig", newline="") as file:
             fields = next(csv.reader(file), [])
-        missing = set(FIELDS) - set(fields)
-        if missing or len(fields) != len(set(fields)):
-            raise ValueError("Invalid predictions template: missing or duplicate columns: " + ", ".join(sorted(missing)))
+        if fields != CONTRACT:
+            raise ValueError("Predictions template must exactly match team CSV standard")
     with open(output, "w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
