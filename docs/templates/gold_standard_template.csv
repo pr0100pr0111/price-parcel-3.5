@@ -1,4 +1,4 @@
-﻿site_id,split,url,section_name,row_order,service_name,price_type,amount,amount_max,currency,unit,condition,raw_text,labeled_by,annotation_status
+site_id,split,url,section_name,row_order,service_name,price_type,amount,amount_max,currency,unit,condition,raw_text,labeled_by,annotation_status
 astar,train,https://example.ru/price,Диагностика и обслуживание,1,Диагностика ноутбука,cond_free,0,,RUB,услуга,при дальнейшем ремонте,Диагностика ноутбука - 0 руб. при дальнейшем ремонте,u05,example_only
 astar,train,https://example.ru/price,Диагностика и обслуживание,2,Чистка системы охлаждения,from,2500,,RUB,услуга,,Чистка системы охлаждения - от 2 500 ₽,u05,example_only
 astar,train,https://example.ru/price,Ремонт экрана,3,Замена матрицы,exact,4900,,RUB,услуга,,Замена матрицы - 4900 руб.,u02,example_only

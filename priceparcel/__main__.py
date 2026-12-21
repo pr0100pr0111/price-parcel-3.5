@@ -13,6 +13,7 @@ e.add_argument('--gold', required=True)
 e.add_argument('--prediction', action='append', required=True, help='method=path.csv; передать оба метода')
 e.add_argument('--version', action='append', default=[], help='method=version')
 e.add_argument('--out', default='data')
+e.add_argument('--strict-contract', action='store_true', help='Проверить точный формат обмена участника 5')
 r = s.add_parser('review-sample')
 r.add_argument('--gold', required=True)
 r.add_argument('--out', default='data/review')
@@ -27,7 +28,31 @@ v = s.add_parser('compare-runs')
 v.add_argument('--baseline', required=True)
 v.add_argument('--resumed', required=True)
 v.add_argument('--out', required=True)
+k = s.add_parser('check-contract')
+k.add_argument('--csv', required=True)
+k.add_argument('--kind', required=True, choices=['gold','prediction'])
 a = p.parse_args()
+if a.command == 'check-contract':
+    from .contract import check_contract
+    try:
+        rows = check_contract(a.csv, a.kind)
+    except (ValueError, UnicodeError) as error:
+        p.error(str(error))
+    print(f'Формат корректен: {len(rows)} строк; это не подтверждение ручной проверки.')
+    raise SystemExit(0)
+if a.command == 'evaluate' and a.strict_contract:
+    from .contract import check_contract
+    try:
+        check_contract(a.gold, 'gold')
+        declared = dict(item.split('=',1) for item in a.version)
+        for item in a.prediction:
+            method, path = item.split('=',1)
+            rows = check_contract(path, 'prediction')
+            versions_in_file = {row['parser_version'] for row in rows}
+            if not declared.get(method) or (rows and versions_in_file != {declared[method]}):
+                raise ValueError(f'{method}: --version должна совпадать с parser_version CSV')
+    except (ValueError, UnicodeError) as error:
+        p.error(str(error))
 if a.command in {'check-gold','compare-runs'}:
     target = Path(a.out)
     if target.exists():
@@ -98,7 +123,7 @@ else:
         matching='same site, URL, section, row_order; lock exact names; remaining similarity >= 0.6 and maximum cardinality; price ignored',
         site_success='recall >= 0.8 and precision >= 0.9 (working criterion, not import approval)',
         field_denominator='field precision = correct / all predicted rows; field recall = correct / all gold rows; empty valid field values count as values; missed/extra rows reduce recall/precision',
-        methods=sorted(methods),gold_rows=len(gold),excluded=len(exclusions),
+        strict_contract=a.strict_contract,methods=sorted(methods),gold_rows=len(gold),excluded=len(exclusions),
         warning='One annotated site/section is not a final independent evaluation. Error reasons require human review.')
     (out/'evaluation_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
     print(f'Оценены методы: {sorted(methods)}; эталон: {len(gold)}; ошибок: {len(errors)}')

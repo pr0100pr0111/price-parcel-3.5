@@ -75,3 +75,9 @@ python -m unittest discover -s tests -v
 - `python -m priceparcel compare-runs --baseline data/predictions_continuous.csv --resumed data/predictions_resumed.csv --out reports/restart-comparison.json`: сравнение содержимого двух запусков.
 
 Оценщик дополнен precision/recall полей и целых строк. Итоговый запуск требует общего подтверждённого эталона и совместимых CSV обоих методов.
+
+## Стандарт от участника 5
+
+Точный формат принят в [docs/team_csv_standard.md](docs/team_csv_standard.md). Текущий обменный пилот: `data/pilot/gold_u01_standard.csv` — 37 предложений, без BOM и лишних колонок, человеческое подтверждение ещё не выставлено. Прежние draft/review_ready/reviewed и отчёты сохранены как история. Новые пустые формы пилотной сверки: `data/pilot/review_standard/` (10 из 37). Общего эталона и итоговых метрик пока нет.
+
+`python -m priceparcel check-contract --kind gold --csv data/pilot/gold_u01_standard.csv` проверяет формат. Для оценки командных выгрузок используйте `evaluate --strict-contract`; у предсказаний обязательна parser_version. Шаблоны в docs/templates обновлены.
