@@ -1,7 +1,7 @@
 {
   "category": "Ремонт мобильной цифровой техники: смартфоны и планшеты",
-  "status": "proposed_owner_review_pending",
-  "note": "Распределение 14 train + 6 holdout предложено координатором. Перед фиксацией проверить юридических владельцев всех сайтов, объединить связанные сайты в owner_group и сохранить ссылки на подтверждающие реквизиты. Holdout разрешено архивировать, но запрещено использовать для настройки парсеров. Разделы смартфонов и планшетов на смешанных страницах фиксируются вручную до сравнения методов.",
+  "status": "frozen_for_pilot_owner_review_pending",
+  "note": "Распределение из ветки u02_archive, закреплено до сравнения. Проверка связанных владельцев не завершена. Рабочие границы в pages.",
   "sites": [
     {
       "site_id": "printservis",
@@ -9,10 +9,7 @@
       "split": "train",
       "owner_group": "printservis",
       "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "usbshop44",
@@ -20,10 +17,7 @@
       "split": "train",
       "owner_group": "usbshop44",
       "ownership_verified": false,
-      "owner_review_status": "pending_source_capture",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "pending_source_capture"
     },
     {
       "site_id": "click_s",
@@ -31,10 +25,7 @@
       "split": "train",
       "owner_group": "click_s",
       "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "remont_telefonov_spb",
@@ -42,10 +33,7 @@
       "split": "train",
       "owner_group": "remont_telefonov_spb",
       "ownership_verified": false,
-      "owner_review_status": "pending",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "pending"
     },
     {
       "site_id": "kompyuternaya_spb",
@@ -53,10 +41,7 @@
       "split": "train",
       "owner_group": "kompyuternaya_spb",
       "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "repairmobile",
@@ -64,10 +49,7 @@
       "split": "train",
       "owner_group": "repairmobile",
       "ownership_verified": false,
-      "owner_review_status": "pending",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "pending"
     },
     {
       "site_id": "dilaxy",
@@ -75,10 +57,7 @@
       "split": "train",
       "owner_group": "dilaxy",
       "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "tvoy_servis",
@@ -86,10 +65,7 @@
       "split": "train",
       "owner_group": "tvoy_servis",
       "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "rabit",
@@ -97,10 +73,7 @@
       "split": "train",
       "owner_group": "rabit",
       "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "astraservice",
@@ -108,10 +81,7 @@
       "split": "train",
       "owner_group": "astraservice",
       "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "ritmservice",
@@ -119,10 +89,7 @@
       "split": "train",
       "owner_group": "ritmservice",
       "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "askon55",
@@ -130,10 +97,7 @@
       "split": "train",
       "owner_group": "askon55",
       "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "aiti_nn",
@@ -141,10 +105,7 @@
       "split": "train",
       "owner_group": "aiti_nn",
       "ownership_verified": false,
-      "owner_review_status": "pending",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "pending"
     },
     {
       "site_id": "quantumservice",
@@ -152,10 +113,7 @@
       "split": "train",
       "owner_group": "quantumservice",
       "ownership_verified": false,
-      "owner_review_status": "pending_source_capture",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "pending_source_capture"
     },
     {
       "site_id": "helpservis",
@@ -163,10 +121,7 @@
       "split": "holdout",
       "owner_group": "helpservis",
       "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "electronik_spb",
@@ -174,10 +129,7 @@
       "split": "holdout",
       "owner_group": "electronik_spb",
       "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "pedant",
@@ -185,10 +137,7 @@
       "split": "holdout",
       "owner_group": "pedant",
       "ownership_verified": false,
-      "owner_review_status": "pending",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "pending"
     },
     {
       "site_id": "pioneer_service",
@@ -196,10 +145,7 @@
       "split": "holdout",
       "owner_group": "pioneer_service",
       "ownership_verified": false,
-      "owner_review_status": "pending",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "pending"
     },
     {
       "site_id": "gostsc",
@@ -207,10 +153,7 @@
       "split": "holdout",
       "owner_group": "gostsc",
       "ownership_verified": false,
-      "owner_review_status": "pending",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "pending"
     },
     {
       "site_id": "asc",
@@ -218,11 +161,471 @@
       "split": "holdout",
       "owner_group": "asc",
       "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck",
-      "section_name": null,
-      "section_locator": null,
-      "section_status": "pending_manual_review"
+      "owner_review_status": "source_captured_pending_crosscheck"
     }
   ],
-  "scope": "На смешанных страницах учитывать только полные разделы ремонта смартфонов и планшетов."
+  "scope": "На смешанных страницах учитывать только полные разделы ремонта смартфонов и планшетов.",
+  "pages": [
+    {
+      "page_id": "printservis",
+      "site_id": "printservis",
+      "split": "train",
+      "url": "https://www.printservis.ru/id/remont_telefonov_planshety/",
+      "archive_path": "data/html/train/printservis/index.html",
+      "collected_at": "2026-12-16T21:27:28+00:00",
+      "owner_group": "printservis",
+      "encoding": "utf-8",
+      "section_name": "Ремонт смартфонов и планшетов",
+      "locator": {
+        "root": "table.modelProperties",
+        "index": 0,
+        "rows": "tr",
+        "start": 1,
+        "end": null
+      },
+      "rows": 53,
+      "sha256": "b1aaa30228c6ef84fbd961e52014e4d4bcf1d4ec5b8136061904a7c8272a80ad"
+    },
+    {
+      "page_id": "usbshop44",
+      "site_id": "usbshop44",
+      "split": "train",
+      "url": "https://usbshop44.ru/remont-telefonov-noutbukov-planshetov",
+      "archive_path": "data/html/train/usbshop44/index.html",
+      "collected_at": "2026-12-16T21:21:26+00:00",
+      "owner_group": "usbshop44",
+      "encoding": "utf-8",
+      "section_name": "Ремонт телефонов",
+      "locator": {
+        "root": "table",
+        "index": 3,
+        "rows": "tr",
+        "start": 1,
+        "end": null
+      },
+      "rows": 12,
+      "sha256": "7b72ae4a6883798bdc058318315bd0fc1ebcc98b3a8a2e5aed111af42f8cc3ed"
+    },
+    {
+      "page_id": "usb_tab",
+      "site_id": "usbshop44",
+      "split": "train",
+      "url": "https://usbshop44.ru/remont-telefonov-noutbukov-planshetov/remont-planshetov",
+      "archive_path": "data/html/train/usbshop44/tablets.html",
+      "collected_at": "2026-12-21T12:07:31+00:00",
+      "owner_group": "usbshop44",
+      "encoding": "utf-8",
+      "section_name": "Ремонт планшетов",
+      "locator": {
+        "root": "table",
+        "index": 2,
+        "rows": "tr",
+        "start": 1,
+        "end": 12
+      },
+      "rows": 11,
+      "sha256": "e341a70e31c951e12a8352a7f98d98f49f7fc6aadadee831e418137b2cb3a484"
+    },
+    {
+      "page_id": "click_s",
+      "site_id": "click_s",
+      "split": "train",
+      "url": "https://click-s.ru/",
+      "archive_path": "data/html/train/click_s/index.html",
+      "collected_at": "2026-12-16T21:21:28+00:00",
+      "owner_group": "click_s",
+      "encoding": "utf-8",
+      "section_name": "Ремонт планшетов",
+      "locator": {
+        "root": ".screen4 table.my_table",
+        "index": 0,
+        "rows": "tr",
+        "start": 1,
+        "end": null
+      },
+      "rows": 11,
+      "sha256": "9b9b65d8ffe7b2ced780145bfb45432bbabaef9aac1f6c2b09a251e7280bc1c6"
+    },
+    {
+      "page_id": "remont_telefonov_spb",
+      "site_id": "remont_telefonov_spb",
+      "split": "train",
+      "url": "https://remont-telefonov-spb.ru/prices/",
+      "archive_path": "data/html/train/remont_telefonov_spb/index.html",
+      "collected_at": "2026-12-16T21:21:31+00:00",
+      "owner_group": "remont_telefonov_spb",
+      "encoding": "windows-1251",
+      "section_name": "Ремонт телефонов. Категория 1",
+      "locator": {
+        "root": "table.price_tab",
+        "index": 0,
+        "rows": "tr",
+        "start": 1,
+        "end": null
+      },
+      "rows": 14,
+      "sha256": "7f68191c61ebb1ae768e4f12a1628d2921c4432857040f29d36fa8959350295b"
+    },
+    {
+      "page_id": "kompyuternaya_spb",
+      "site_id": "kompyuternaya_spb",
+      "split": "train",
+      "url": "https://kompyuternaya.spb.ru/uslugi/remont-telefonov",
+      "archive_path": "data/html/train/kompyuternaya_spb/index.html",
+      "collected_at": "2026-12-16T21:21:33+00:00",
+      "owner_group": "kompyuternaya_spb",
+      "encoding": "utf-8",
+      "section_name": "Ремонт телефонов",
+      "locator": {
+        "root": "table.products",
+        "index": 0,
+        "rows": "tr",
+        "start": 1,
+        "end": null
+      },
+      "rows": 15,
+      "sha256": "73b92f0c4f11ce4451ca82ad6e873a0f645052c80b189fe2eeb50e03e7a1bdcf"
+    },
+    {
+      "page_id": "komp_tab",
+      "site_id": "kompyuternaya_spb",
+      "split": "train",
+      "url": "https://kompyuternaya.spb.ru/uslugi/remont-planshetov",
+      "archive_path": "data/html/train/kompyuternaya_spb/tablets.html",
+      "collected_at": "2026-12-21T12:07:31+00:00",
+      "owner_group": "kompyuternaya_spb",
+      "encoding": "utf-8",
+      "section_name": "Ремонт планшетов",
+      "locator": {
+        "root": "table.products",
+        "index": 0,
+        "rows": "tr",
+        "start": 1,
+        "end": null
+      },
+      "rows": 7,
+      "sha256": "b69ae2bd94f3e17ff0bf181ecf5506b0daebc05c9eb7b8304df523d350a9c504"
+    },
+    {
+      "page_id": "repairmobile",
+      "site_id": "repairmobile",
+      "split": "train",
+      "url": "https://repairmobile.ru/phones/",
+      "archive_path": "data/html/train/repairmobile/index.html",
+      "collected_at": "2026-12-16T21:21:36+00:00",
+      "owner_group": "repairmobile",
+      "encoding": "utf-8",
+      "section_name": "Цены на ремонт телефонов • перечень работ",
+      "locator": {
+        "root": "#prices ul.price-list",
+        "index": 0,
+        "rows": ":scope > li",
+        "start": 0,
+        "end": null
+      },
+      "rows": 16,
+      "sha256": "aef2a02ff09ec774ce0892867f3a523133b1c3b8b5dc98a261a39c63d894a5c8"
+    },
+    {
+      "page_id": "dilaxy",
+      "site_id": "dilaxy",
+      "split": "train",
+      "url": "https://www.dilaxy.ru/remont-telefonov/remont-apple-iphone/iphone-13.html",
+      "archive_path": "data/html/train/dilaxy/index.html",
+      "collected_at": "2026-12-16T21:21:39+00:00",
+      "owner_group": "dilaxy",
+      "encoding": "utf-8",
+      "section_name": "iPhone 13 • Экран и корпус",
+      "locator": {
+        "root": "#ff-prices details.model-rate-group",
+        "index": 0,
+        "rows": "li.dcat-work-row",
+        "start": 0,
+        "end": null
+      },
+      "rows": 3,
+      "sha256": "41ff0d82afff338627378a3551214cf90f94e7d006b99de3c8d7132c9cf9b372"
+    },
+    {
+      "page_id": "tvoy_servis",
+      "site_id": "tvoy_servis",
+      "split": "train",
+      "url": "https://tvoy-servis.ru/remont-planshetov/",
+      "archive_path": "data/html/train/tvoy_servis/index.html",
+      "collected_at": "2026-12-16T21:21:42+00:00",
+      "owner_group": "tvoy_servis",
+      "encoding": "utf-8",
+      "section_name": "Диагностика и обслуживание",
+      "locator": {
+        "root": "table.ffv3-table",
+        "index": 0,
+        "rows": "tr[data-ff-category=\"Диагностика и обслуживание\"]",
+        "start": 0,
+        "end": null
+      },
+      "rows": 5,
+      "sha256": "4f556a9064bfc82c6b356a9275e76cad84c8156eb3071e4fcea1b0d299c64e72"
+    },
+    {
+      "page_id": "rabit",
+      "site_id": "rabit",
+      "split": "train",
+      "url": "https://rabit.ru/tablet/",
+      "archive_path": "data/html/train/rabit/index.html",
+      "collected_at": "2026-12-16T21:21:44+00:00",
+      "owner_group": "rabit",
+      "encoding": "utf-8",
+      "section_name": "Стоимость ремонта планшета",
+      "locator": {
+        "root": ".price_cart_item",
+        "index": 0,
+        "rows": ":scope > div",
+        "start": 0,
+        "end": null
+      },
+      "rows": 25,
+      "sha256": "61361b71d472b0826e6baadb189eaac3d1de6edd722c093672a1526bb1713d1f"
+    },
+    {
+      "page_id": "astraservice",
+      "site_id": "astraservice",
+      "split": "train",
+      "url": "https://astraservice.ru/remont-planshetov/",
+      "archive_path": "data/html/train/astraservice/index.html",
+      "collected_at": "2026-12-16T21:21:48+00:00",
+      "owner_group": "astraservice",
+      "encoding": "utf-8",
+      "section_name": "Цены на работы",
+      "locator": {
+        "root": ".table__body",
+        "index": 0,
+        "rows": ":scope > .table__row",
+        "start": 0,
+        "end": null
+      },
+      "rows": 11,
+      "sha256": "42a664616b78d79758c321d9ada95b7466aa22cc583b164ead1815b89841db2f"
+    },
+    {
+      "page_id": "ritmservice",
+      "site_id": "ritmservice",
+      "split": "train",
+      "url": "https://www.ritmservice.ru/direction/telefon-remont/",
+      "archive_path": "data/html/train/ritmservice/index.html",
+      "collected_at": "2026-12-16T21:21:51+00:00",
+      "owner_group": "ritmservice",
+      "encoding": "utf-8",
+      "section_name": "Ремонт телефонов и планшетов",
+      "locator": {
+        "root": "table.ritm-price-table",
+        "index": 0,
+        "rows": "tr",
+        "start": 1,
+        "end": null
+      },
+      "rows": 12,
+      "sha256": "040f4580573d0fa3a4f3cdca1ddd06f454b592ccabbe64e09cecfeaa687c57d2"
+    },
+    {
+      "page_id": "askon55",
+      "site_id": "askon55",
+      "split": "train",
+      "url": "https://askon55.ru/price/",
+      "archive_path": "data/html/train/askon55/index.html",
+      "collected_at": "2026-12-16T21:21:53+00:00",
+      "owner_group": "askon55",
+      "encoding": "utf-8",
+      "section_name": "Ремонт телефонов",
+      "locator": {
+        "root": "table.price-table",
+        "index": 3,
+        "rows": "tr",
+        "start": 1,
+        "end": null
+      },
+      "rows": 5,
+      "sha256": "601dbb475acb0115e001f826909722373f064e2bd9c35855c70dad7dd847de0a"
+    },
+    {
+      "page_id": "aiti_nn",
+      "site_id": "aiti_nn",
+      "split": "train",
+      "url": "https://www.aiti-nn.ru/price.html",
+      "archive_path": "data/html/train/aiti_nn/index.html",
+      "collected_at": "2026-12-16T21:21:56+00:00",
+      "owner_group": "aiti_nn",
+      "encoding": "utf-8",
+      "section_name": "Ремонт смартфонов",
+      "locator": {
+        "root": ".price-block-6 table",
+        "index": 0,
+        "rows": "tr",
+        "start": 1,
+        "end": null
+      },
+      "rows": 12,
+      "sha256": "2e52ffab284fcdb94e5718c5c1f2a24677d3faf765465ceeaa27f8525849f039"
+    },
+    {
+      "page_id": "quantumservice",
+      "site_id": "quantumservice",
+      "split": "train",
+      "url": "https://quantumservice.ru/pricelist",
+      "archive_path": "data/html/train/quantumservice/index.html",
+      "collected_at": "2026-12-16T21:21:59+00:00",
+      "owner_group": "quantumservice",
+      "encoding": "utf-8",
+      "section_name": "Замена стекла дисплея iPad",
+      "locator": {
+        "root": "#price-page-results",
+        "index": 0,
+        "rows": "article.price-list-row",
+        "start": 7,
+        "end": 14
+      },
+      "rows": 7,
+      "sha256": "a25f4629df06377348bf764efa14dd0443a33ce973647549b9e875a7b342fc24"
+    },
+    {
+      "page_id": "helpservis",
+      "site_id": "helpservis",
+      "split": "holdout",
+      "url": "https://helpservis.ru/prajs-list-na-remont-telefonov-planshetov-i-navigatorov",
+      "archive_path": "data/html/holdout/helpservis/index.html",
+      "collected_at": "2026-12-16T21:22:01+00:00",
+      "owner_group": "helpservis",
+      "encoding": "utf-8",
+      "section_name": "Восстановление данных с телефона, планшета",
+      "locator": {
+        "root": "table.Table",
+        "index": 0,
+        "rows": "tr",
+        "start": 24,
+        "end": 29
+      },
+      "rows": 5,
+      "sha256": "a7e5ae769a1b619f3e0beb609442aaa9464a2270572f8e8a7ab7f4b18bbaf933"
+    },
+    {
+      "page_id": "pedant",
+      "site_id": "pedant",
+      "split": "holdout",
+      "url": "https://pedant-novosibirsk.ru/remont-iphone-13-13mini-13pro-13promax/",
+      "archive_path": "data/html/holdout/pedant/index.html",
+      "collected_at": "2026-12-16T21:22:34+00:00",
+      "owner_group": "pedant",
+      "encoding": "utf-8",
+      "section_name": "Стоимость работы • iPhone 13",
+      "locator": {
+        "root": "table.table",
+        "index": 0,
+        "rows": "tr",
+        "start": 1,
+        "end": null
+      },
+      "rows": 3,
+      "sha256": "0a25a564dbbfc10bdc016bdbb1ad5062ef1c353eeb9b7884793a85a270bb0068"
+    },
+    {
+      "page_id": "pedant12",
+      "site_id": "pedant",
+      "split": "holdout",
+      "url": "https://pedant-novosibirsk.ru/remont-iphone-12-12mini-12pro-12promax/",
+      "archive_path": "data/html/holdout/pedant/iphone12.html",
+      "collected_at": "2026-12-21T12:07:31+00:00",
+      "owner_group": "pedant",
+      "encoding": "utf-8",
+      "section_name": "Стоимость работы • iPhone 12",
+      "locator": {
+        "root": "table.table",
+        "index": 0,
+        "rows": "tr",
+        "start": 1,
+        "end": null
+      },
+      "rows": 3,
+      "sha256": "2557da733a0550d7262dbecde64d2f7ef9b62d15a97ca20ab290b1855f17ccf8"
+    },
+    {
+      "page_id": "pedant14",
+      "site_id": "pedant",
+      "split": "holdout",
+      "url": "https://pedant-novosibirsk.ru/remont-iphone-14-14plus-14pro-14promax/",
+      "archive_path": "data/html/holdout/pedant/iphone14.html",
+      "collected_at": "2026-12-21T12:07:38+00:00",
+      "owner_group": "pedant",
+      "encoding": "utf-8",
+      "section_name": "Стоимость работы • iPhone 14",
+      "locator": {
+        "root": "table.table",
+        "index": 0,
+        "rows": "tr",
+        "start": 1,
+        "end": null
+      },
+      "rows": 3,
+      "sha256": "cd7fbb705484e8666f2c5401359464b060bebc3b16ef2480cc901089d807fb84"
+    },
+    {
+      "page_id": "pioneer_service",
+      "site_id": "pioneer_service",
+      "split": "holdout",
+      "url": "https://novosib.pioneer-service.ru/прайс-лист/",
+      "archive_path": "data/html/holdout/pioneer_service/index.html",
+      "collected_at": "2026-12-16T21:22:37+00:00",
+      "owner_group": "pioneer_service",
+      "encoding": "utf-8",
+      "section_name": "Ремонт мобильных телефонов и планшетов",
+      "locator": {
+        "root": "table",
+        "index": 1,
+        "rows": "tr",
+        "start": 1,
+        "end": null
+      },
+      "rows": 14,
+      "sha256": "3f023a843b7d7e78c033307efa507dcbaa251a34bec6dea377af0b2fa62625e0"
+    },
+    {
+      "page_id": "gostsc",
+      "site_id": "gostsc",
+      "split": "holdout",
+      "url": "https://gostsc.ru/tablet/price-repair-tablet.html",
+      "archive_path": "data/html/holdout/gostsc/index.html",
+      "collected_at": "2026-12-16T21:22:39+00:00",
+      "owner_group": "gostsc",
+      "encoding": "utf-8",
+      "section_name": "Цены на ремонт планшетов",
+      "locator": {
+        "root": "table",
+        "index": 0,
+        "rows": "tr",
+        "start": 1,
+        "end": null
+      },
+      "rows": 18,
+      "sha256": "750522c51bb434597714c34754e28f43e9bceab50fe68fa9c065981bfae7f3a6"
+    },
+    {
+      "page_id": "asc",
+      "site_id": "asc",
+      "split": "holdout",
+      "url": "https://kzn.asc-rem.ru/remont-planshetov",
+      "archive_path": "data/html/holdout/asc/index.html",
+      "collected_at": "2026-12-16T21:22:43+00:00",
+      "owner_group": "asc",
+      "encoding": "utf-8",
+      "section_name": "Цена ремонта планшетов",
+      "locator": {
+        "root": "#type-price .tableBody",
+        "index": 0,
+        "rows": ":scope > .contentRow",
+        "start": 0,
+        "end": null
+      },
+      "rows": 25,
+      "sha256": "c6d8be6b22317e91a9d2caedf25c8847304610a4de902eb8cad4011dbf16201f"
+    }
+  ],
+  "version": "1.0"
 }

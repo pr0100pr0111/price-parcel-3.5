@@ -1,1 +1,1 @@
-site_id,split,url,title,status,http_status,tables,rows_tr,json_ld,bytes,collected_at,owner_group,owner_review_status,ownership_verified,section_name,section_locator,section_status,archive_path,final_url,content_type,error,notes
+site_id,split,url,title,status,http_status,tables,rows_tr,json_ld,bytes,collected_at,owner_group,owner_review_status,ownership_verified,section_name,section_locator,section_status,archive_path,final_url,content_type,error,notes,page_id,sha256,discovery

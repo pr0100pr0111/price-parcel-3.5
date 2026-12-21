@@ -1,4 +1,5 @@
 """Download source HTML from config/dataset.json and maintain a resumable archive."""
+
 from __future__ import annotations
 
 import argparse
@@ -17,7 +18,7 @@ from urllib3.util.retry import Retry
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = PROJECT_ROOT / "data"
+DATA_DIR = PROJECT_ROOT / "staging"
 CONFIG_FILE = PROJECT_ROOT / "config" / "dataset.json"
 STATE_DB = DATA_DIR / "archive_state.sqlite3"
 SOURCES_CSV = DATA_DIR / "sources.csv"
@@ -35,11 +36,20 @@ def load_sites() -> tuple[str, list[dict[str, Any]]]:
     with CONFIG_FILE.open("r", encoding="utf-8") as file:
         dataset = json.load(file)
 
-    sites = dataset.get("sites", [])
-    ids = [site.get("site_id") for site in sites]
+    by_site = {s["site_id"]: s for s in dataset["sites"]}
+    sites = [
+        {
+            **by_site[p["site_id"]],
+            **p,
+            "section_locator": json.dumps(p["locator"], ensure_ascii=False),
+            "section_status": "snapshot_only",
+        }
+        for p in dataset["pages"]
+    ]
+    ids = [site.get("page_id") for site in sites]
     urls = [site.get("url") for site in sites]
     if not sites or len(ids) != len(set(ids)) or len(urls) != len(set(urls)):
-        raise ValueError("В dataset.json должны быть непустые уникальные site_id и URL.")
+        raise ValueError("В dataset.json должны быть непустые уникальные page_id и URL.")
     if any(site.get("split") not in {"train", "holdout"} for site in sites):
         raise ValueError("Для каждого сайта split должен быть train или holdout.")
     return dataset.get("category", ""), sites
@@ -51,7 +61,8 @@ def connect_db() -> sqlite3.Connection:
     connection.execute(
         """
         CREATE TABLE IF NOT EXISTS archive_state (
-            site_id TEXT PRIMARY KEY,
+            page_id TEXT PRIMARY KEY,
+            site_id TEXT NOT NULL,
             split TEXT NOT NULL,
             url TEXT NOT NULL,
             status TEXT NOT NULL,
@@ -98,9 +109,10 @@ def rows_for_manifest(
 ) -> list[dict[str, Any]]:
     rows = []
     for site in sites:
-        saved = state.get(site["site_id"], {})
+        saved = state.get(site["page_id"], {})
         rows.append(
             {
+                "page_id": site["page_id"],
                 "site_id": site["site_id"],
                 "split": site["split"],
                 "url": site["url"],
@@ -130,11 +142,29 @@ def rows_for_manifest(
 
 def write_sources_csv(rows: list[dict[str, Any]]) -> None:
     fields = [
-        "site_id", "split", "url", "title", "status", "http_status", "tables", "rows_tr",
-        "json_ld", "bytes", "collected_at", "owner_group", "owner_review_status",
-        "ownership_verified", "section_name", "section_locator",
-        "section_status", "archive_path", "final_url", "content_type",
-        "error", "notes",
+        "page_id",
+        "site_id",
+        "split",
+        "url",
+        "title",
+        "status",
+        "http_status",
+        "tables",
+        "rows_tr",
+        "json_ld",
+        "bytes",
+        "collected_at",
+        "owner_group",
+        "owner_review_status",
+        "ownership_verified",
+        "section_name",
+        "section_locator",
+        "section_status",
+        "archive_path",
+        "final_url",
+        "content_type",
+        "error",
+        "notes",
     ]
     temp_path = SOURCES_CSV.with_suffix(".csv.tmp")
     with temp_path.open("w", encoding="utf-8-sig", newline="") as file:
@@ -150,7 +180,7 @@ def read_state(connection: sqlite3.Connection) -> dict[str, dict[str, Any]]:
     for row in connection.execute("SELECT * FROM archive_state"):
         item = dict(row)
         item["ownership_verified"] = False
-        result[item["site_id"]] = item
+        result[item["page_id"]] = item
     return result
 
 
@@ -160,10 +190,11 @@ def update_state(
     **values: Any,
 ) -> None:
     current = connection.execute(
-        "SELECT attempts FROM archive_state WHERE site_id = ?", (site["site_id"],)
+        "SELECT attempts FROM archive_state WHERE page_id = ?", (site["page_id"],)
     ).fetchone()
     attempts = (current[0] if current else 0) + 1
     fields = {
+        "page_id": site["page_id"],
         "site_id": site["site_id"],
         "split": site["split"],
         "url": site["url"],
@@ -172,12 +203,10 @@ def update_state(
     }
     columns = list(fields)
     placeholders = ", ".join("?" for _ in columns)
-    updates = ", ".join(
-        f"{column}=excluded.{column}" for column in columns if column != "site_id"
-    )
+    updates = ", ".join(f"{column}=excluded.{column}" for column in columns if column != "page_id")
     connection.execute(
         f"INSERT INTO archive_state ({', '.join(columns)}) VALUES ({placeholders}) "
-        f"ON CONFLICT(site_id) DO UPDATE SET {updates}",
+        f"ON CONFLICT(page_id) DO UPDATE SET {updates}",
         [fields[column] for column in columns],
     )
     connection.commit()
@@ -190,22 +219,36 @@ def download_site(
     refresh: bool,
 ) -> bool:
     previous = connection.execute(
-        "SELECT status, archive_path, url, split, bytes FROM archive_state WHERE site_id = ?",
-        (site["site_id"],),
+        "SELECT status, archive_path, url, split, bytes FROM archive_state WHERE page_id = ?",
+        (site["page_id"],),
     ).fetchone()
-    if (previous and previous[0] == "downloaded" and not refresh
-            and previous[2] == site["url"] and previous[3] == site["split"]):
+    if (
+        previous
+        and previous[0] == "downloaded"
+        and not refresh
+        and previous[2] == site["url"]
+        and previous[3] == site["split"]
+    ):
         existing_path = PROJECT_ROOT / previous[1] if previous[1] else None
-        if (existing_path and existing_path.is_file()
-                and existing_path.stat().st_size == previous[4] and previous[4] > 0):
+        if (
+            existing_path
+            and existing_path.is_file()
+            and existing_path.stat().st_size == previous[4]
+            and previous[4] > 0
+        ):
             print(f"Пропуск, уже сохранено: {site['site_id']}")
             return True
 
-    target = HTML_DIR / site["split"] / site["site_id"] / "index.html"
+    target = HTML_DIR / site["split"] / site["site_id"] / (site["page_id"] + ".html")
     relative_target = target.relative_to(PROJECT_ROOT).as_posix()
     try:
         response = session.get(site["url"], timeout=REQUEST_TIMEOUT)
         response.raise_for_status()
+        if (
+            not response.content.strip()
+            or "html" not in response.headers.get("Content-Type", "").lower()
+        ):
+            raise requests.RequestException("Ответ пуст или не является HTML")
         target.parent.mkdir(parents=True, exist_ok=True)
         temporary_target = target.with_suffix(".html.tmp")
         temporary_target.write_bytes(response.content)
@@ -215,8 +258,7 @@ def download_site(
         tables = soup.find_all("table")
         rows_tr = sum(len(table.find_all("tr")) for table in tables)
         json_ld = any(
-            "ld+json" in script.get("type", "").lower()
-            for script in soup.find_all("script")
+            "ld+json" in script.get("type", "").lower() for script in soup.find_all("script")
         )
         update_state(
             connection,
@@ -241,9 +283,11 @@ def download_site(
             connection,
             site,
             status="error",
-            status_code=(error.response.status_code
-                         if isinstance(error, requests.HTTPError)
-                         and error.response is not None else None),
+            status_code=(
+                error.response.status_code
+                if isinstance(error, requests.HTTPError) and error.response is not None
+                else None
+            ),
             error=f"{type(error).__name__}: {error}",
             collected_at=now_utc(),
         )
@@ -255,9 +299,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Архивирование HTML источников проекта.")
     parser.add_argument("--split", choices=("all", "train", "holdout"), default="all")
     parser.add_argument("--only", help="Список site_id через запятую.")
-    parser.add_argument("--refresh", action="store_true", help="Повторно скачать успешные страницы.")
-    parser.add_argument("--delay", type=float, default=2.0, help="Пауза между запросами в секундах.")
+    parser.add_argument(
+        "--refresh", action="store_true", help="Повторно скачать успешные страницы."
+    )
+    parser.add_argument(
+        "--delay", type=float, default=2.0, help="Пауза между запросами в секундах."
+    )
+    parser.add_argument("--limit", type=int, default=3, help="Предел страниц на сайт")
     args = parser.parse_args()
+    if args.delay < 0 or args.limit < 1:
+        parser.error("Проверьте limit и delay")
 
     try:
         category, sites = load_sites()
@@ -271,9 +322,20 @@ def main() -> int:
         wanted = {value.strip() for value in args.only.split(",") if value.strip()}
         unknown = wanted - {site["site_id"] for site in sites}
         if unknown:
-            raise SystemExit(f"Неизвестные site_id для выбранной выборки: {', '.join(sorted(unknown))}")
+            raise SystemExit(
+                f"Неизвестные site_id для выбранной выборки: {', '.join(sorted(unknown))}"
+            )
         sites = [site for site in sites if site["site_id"] in wanted]
 
+    from collections import Counter
+
+    counts = Counter()
+    selected = []
+    for site in sites:
+        if counts[site["site_id"]] < args.limit:
+            selected.append(site)
+            counts[site["site_id"]] += 1
+    sites = selected
     if not sites:
         raise SystemExit("Для выбранных фильтров источников нет.")
 
@@ -297,7 +359,7 @@ def main() -> int:
         connection.close()
 
     print(f"\nКатегория: {category}")
-    print(f"Сайтов обработано: {len(sites)}, успешно/пропущено: {successes}, ошибок: {failures}")
+    print(f"Страниц обработано: {len(sites)}, успешно/пропущено: {successes}, ошибок: {failures}")
     print(f"Реестр: {SOURCES_CSV}")
     return 1 if failures else 0
 
