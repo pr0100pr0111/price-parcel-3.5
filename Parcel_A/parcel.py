@@ -8,13 +8,15 @@ from urllib.parse import urldefrag, urlsplit
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 if __package__:
-    from .normalization import CURRENCY, MISSING, clean_text, currency_code, find_prices, normalize_price
+    from .normalization import DASHES, DASH_CLASS, CURRENCY, MISSING, clean_text, currency_code, find_prices, normalize_price
 else:
-    from normalization import CURRENCY, MISSING, clean_text, currency_code, find_prices, normalize_price
+    from normalization import DASHES, DASH_CLASS, CURRENCY, MISSING, clean_text, currency_code, find_prices, normalize_price
 
-VERSION = "1.2.0"
-FIELDS = "site_id split url section_name row_order service_name price_type amount currency unit condition amount_max".split()
-EXTRA = "raw_text raw_price warnings parser_version method collected_at".split()
+VERSION = "1.3.1"
+# Колонки строго по контракту v1.0 (раздел 2), в его порядке
+FIELDS = "site_id split url section_name row_order service_name price_type amount amount_max currency unit condition".split()
+CONTRACT = FIELDS + ["raw_text", "parser_version"]
+EXTRA = "raw_price warnings method collected_at".split()  # только в *_audit.csv
 # Общие границы текстовых блоков, а не селекторы конкретных сайтов
 BLOCKS = set("div p li article section main dt dd ul ol table tbody thead tfoot br".split())
 SERVICE = re.compile(r"^(?:ремонт|замена|диагностика|настройка|установка|чистка|очистка|восстановление|обслуживание|прошивка|разборка|сборка|пайка|проверка|разблокировка|переклейка|профилактика|дисплей|экран|аккумулятор|батарея|камера|разъ[её]м|динамик|микрофон|кнопка|корпус|стекло)\b", re.I)
@@ -24,6 +26,21 @@ MODEL = re.compile(r"\b(?:iPhone|iPad|Samsung|Galaxy|Xiaomi|Redmi|POCO|Honor|Hua
 VARIANT = re.compile(r"(?:без|с) разборк(?:и|ой)|(?:без|с) запчаст(?:ей|ями)|оригинал(?:ьный)?|аналог|при отказе(?: от ремонта)?|при ремонте", re.I)
 FOOTNOTE = re.compile(r"^(?:\*+|\[\d+\])\s*\S")
 OLD_CLASS = re.compile(r"(?:^|[-_])(?:old[-_]?price|price[-_]?old|oldprice)(?:$|[-_])", re.I)
+
+
+SLASH = re.compile(r"^\s*(\d[\d ]*)\*?((?:\s*/\s*\d[\d ]*\*?)+)\s*(?:р\.?|руб\.?|₽)\s*(?:\((.+)\))?\s*$", re.I)
+
+
+def expand_slash(cell):
+    """"500/700 р. (а/б)" -> [("а", "500 р."), ("б", "700 р.")]; без подписей - "вариант 1/2"."""
+    m = SLASH.match(cell)
+    if not m:
+        return None
+    nums = [m.group(1).strip()] + [x.strip(" *") for x in m.group(2).split("/") if x.strip(" *")]
+    labels = [x.strip() for x in (m.group(3) or "").split("/")]
+    if len(labels) != len(nums) or not all(labels):
+        labels = [f"вариант {i}" for i in range(1, len(nums) + 1)]
+    return [(label, f"{num} р.") for label, num in zip(labels, nums)]
 
 
 def is_old_price(tag):
@@ -104,6 +121,10 @@ def extract_rows(html, section_selector=None):
             if pairs:
                 kind = "header" if all(c.name == "th" for c in cells) else "row"
                 rows.append((kind, " | ".join(clean_text(p[0]) for p in pairs), [clean_text(p[1]) for p in pairs]))
+            # в реальном HTML <tr> бывает не закрыт - следующие строки оказываются вложенными
+            for child in node.children:
+                if isinstance(child, Tag) and child.name == "tr":
+                    walk(child)
             return
         if re.fullmatch(r"h[1-6]", node.name or ""):
             flush()
@@ -131,13 +152,15 @@ def extract_rows(html, section_selector=None):
 
 
 def clean_name(text):
-    return clean_text(text).strip(" :;|---/,.")
+    return clean_text(text).strip(" :;|" + DASHES + "/,.")
 
 
 def text_prices(text, default_currency="", bare=False):
     text = clean_text(text)
-    for separator in re.finditer(r"\s+[---]\s+|:\s+", text):
+    for separator in re.finditer(rf"\s+{DASH_CLASS}\s+|:\s+", text):
         left, right = text[:separator.start()], text[separator.end():]
+        if re.search(r"(?<![\w.])\d{3,}(?: \d{3})*\s*$", left) and re.match(r"\d", right) and not MODEL.search(left[-25:]):
+            continue  # "1500 - 3000 ₽": диапазон, а не "название - цена" ("iPhone 15 - 3000 ₽" остаётся названием)
         if left and not find_prices(left):
             matches = find_prices(right, default_currency, bare)
             if matches and matches[0].start() == 0:
@@ -169,7 +192,7 @@ def make_offers(name, text, matches, currency=""):
                 if label.group().lower() != "при ремонте" or label.start() > 0 and len(labels) > 1:
                     variants[i + 1] = label.group()
                     suffix = suffix[:label.start()]
-        suffix = clean_text(suffix).strip(" :;|---,.")
+        suffix = clean_text(suffix).strip(" :;|" + DASHES + ",.")
         if i + 1 < len(matches):
             suffix = suffix.rstrip(" /,")
         suffixes.append(suffix)
@@ -281,7 +304,7 @@ def parse_html(html, site_id, split, url, section_name, section_selector=None, c
             continue
         if kind == "row" and len(cells) >= 2:
             finish_pending()
-            name = clean_name(cells[0])
+            name = clean_name(cells[0]).rstrip("* ").strip()
             for i, cell in enumerate(cells[1:], 1):
                 header = headers[i] if i < len(headers) else ""
                 if re.search(r"\bмодель\b", header, re.I) and not re.search(r"\b(?:цена|стоимость|тариф)\b", header, re.I) and cell:
@@ -297,6 +320,11 @@ def parse_html(html, site_id, split, url, section_name, section_selector=None, c
                         data["condition"] = clean_text(data["condition"] + " " + cell)
                         if data["price_type"] == "free":
                             data["price_type"] = "cond_free"
+                    continue
+                slash = expand_slash(cell)
+                if slash:
+                    for label, price_text in slash:
+                        offers.extend(make_offers(f"{name} ({label})", price_text, find_prices(price_text), default_currency))
                     continue
                 label, price_text, matches = text_prices(cell, default_currency, bare=True)
                 if matches:
@@ -334,7 +362,7 @@ def parse_html(html, site_id, split, url, section_name, section_selector=None, c
                 emit(make_offers(name, price_text, matches), raw)
         else:
             finish_pending()
-            missing = re.fullmatch(r"(.+?)\s+(?:-|-|:|-)\s*(?:[---]+|нет данных|н/д|не указано)", text, re.I)
+            missing = re.fullmatch(rf"(.+?)\s+[{DASHES}:]\s*(?:{DASH_CLASS}+|нет данных|н/д|не указано)", text, re.I)
             if missing:
                 emit(make_offers(clean_name(missing.group(1)), "", []), raw)
             else:
@@ -353,15 +381,15 @@ def parse_html(html, site_id, split, url, section_name, section_selector=None, c
     return results
 
 
-def write_csv(records, output, template=None):
-    fields = FIELDS + EXTRA
+def write_csv(records, output, template=None, audit=False):
+    """audit=False: 14 колонок контракта; audit=True: те же + служебные поля (warnings, raw_price...)."""
+    fields = CONTRACT + EXTRA if audit else CONTRACT
     if template:
         with open(template, encoding="utf-8-sig", newline="") as file:
             fields = next(csv.reader(file), [])
-        if not set(FIELDS).issubset(fields) or len(fields) != len(set(fields)):
-            raise ValueError("Invalid predictions template: missing or duplicate columns")
-        if set(fields) - set(FIELDS + EXTRA):
-            raise ValueError("Unknown template columns: " + ", ".join(sorted(set(fields) - set(FIELDS + EXTRA))))
+        missing = set(FIELDS) - set(fields)
+        if missing or len(fields) != len(set(fields)):
+            raise ValueError("Invalid predictions template: missing or duplicate columns: " + ", ".join(sorted(missing)))
     with open(output, "w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
@@ -386,9 +414,7 @@ def main():
     try:
         records = parse_html(args.html.read_bytes(), args.site_id, args.split, args.url, args.section_name, args.selector, args.collected_at)
         write_csv(records, args.output, args.template)
-        if args.template:
-            audit = args.output.with_name(args.output.stem + "_audit.csv")
-            write_csv(records, audit)
+        write_csv(records, args.output.with_name(args.output.stem + "_audit.csv"), audit=True)
     except (OSError, ValueError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 1

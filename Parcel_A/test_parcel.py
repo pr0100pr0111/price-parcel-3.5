@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from parcel import FIELDS, EXTRA, parse_html, write_csv
+from parcel import FIELDS, EXTRA, CONTRACT, parse_html, write_csv
 from normalization import normalize_amount
 
 
@@ -159,7 +159,7 @@ class ParserTests(unittest.TestCase):
             write_csv(rows,file)
             with file.open(encoding='utf-8',newline='') as f:
                 reader=csv.DictReader(f)
-                self.assertEqual(reader.fieldnames,FIELDS+EXTRA)
+                self.assertEqual(reader.fieldnames,CONTRACT)  # ровно колонки контракта v1.0
                 self.assertEqual([r['amount'] for r in reader],['','0'])
 
     def test_template(self):
@@ -204,6 +204,58 @@ class ParserTests(unittest.TestCase):
     def test_collection_date(self):
         rows = parse('<p>Ремонт - 100 ₽</p>', collected_at='2026-12-16')
         self.assertEqual(rows[0]['collected_at'], '2026-12-16')
+
+
+class ContractV1Tests(unittest.TestCase):
+    """Регрессии по контракту v1.0 и по багам, найденным на реальных страницах."""
+
+    def one(self, html):
+        return parse(html)[0]
+
+    def test_en_and_em_dash_range(self):
+        for dash in "-\u2013\u2014":
+            r = self.one(f'<p>Ремонт платы 1500{dash}3000 руб.</p>')
+            self.assertEqual((r['service_name'], r['price_type'], r['amount'], r['amount_max']), ('Ремонт платы', 'range', '1500', '3000'))
+
+    def test_spaced_dash_range(self):
+        r = self.one('<p>Ремонт платы 1500 \u2014 3000 \u20bd</p>')
+        self.assertEqual((r['price_type'], r['amount'], r['amount_max']), ('range', '1500', '3000'))
+
+    def test_case_example_from_task(self):
+        r = self.one('<p>Диагностика \u2014 0 руб. при ремонте</p>')
+        self.assertEqual((r['service_name'], r['price_type'], r['amount'], r['currency'], r['condition']), ('Диагностика', 'cond_free', '0', 'RUB', 'при ремонте'))
+
+    def test_free_has_rub_and_default_unit(self):
+        r = self.one('<p>Диагностика \u2013 бесплатно</p>')
+        self.assertEqual((r['price_type'], r['amount'], r['currency'], r['unit']), ('free', '0', 'RUB', 'услуга'))
+
+    def test_missing_keeps_empty_amount_and_currency(self):
+        r = self.one('<p>Восстановление после залития - по согласованию</p>')
+        self.assertEqual((r['price_type'], r['amount'], r['currency'], r['unit']), ('missing', '', '', 'услуга'))
+        self.assertEqual(r['service_name'], 'Восстановление после залития')
+
+    def test_unclosed_tr_does_not_swallow_table(self):
+        html = ('<table><tr><th>Услуга</th><th>Стоимость</th></tr>'
+                '<tr><td>Диагностика</td><td>бесплатно</td>'
+                '<tr><td>Замена камеры</td><td>от 800 р.</td></tr>'
+                '<tr><td>Замена динамика</td><td>500 р.</td></tr></table>')
+        rows = parse(html)
+        self.assertEqual([r['row_order'] for r in rows], [1, 2, 3])
+        self.assertEqual([r['price_type'] for r in rows], ['free', 'from', 'exact'])
+
+    def test_slash_variants_with_labels(self):
+        html = '<table><tr><td>Замена корпуса*</td><td>1100/1400 р. (без расклейки/с расклейкой)</td></tr></table>'
+        rows = parse(html)
+        self.assertEqual([(r['row_order'], r['service_name'], r['amount']) for r in rows],
+                         [(1, 'Замена корпуса (без расклейки)', '1100'), (1, 'Замена корпуса (с расклейкой)', '1400')])
+
+    def test_slash_variants_without_labels_still_distinguishable(self):
+        rows = parse('<table><tr><td>Замена матрицы</td><td>1400/1800 р.</td></tr></table>')
+        self.assertEqual(len({r['service_name'] for r in rows}), 2)
+
+    def test_iphone_model_is_not_a_range(self):
+        r = self.one('<p>Замена дисплея iPhone 15 - 3000 \u20bd</p>')
+        self.assertEqual((r['service_name'], r['amount'], r['price_type']), ('Замена дисплея iPhone 15', '3000', 'exact'))
 
 
 if __name__ == '__main__':
