@@ -1,0 +1,226 @@
+"""Offline audit; unmodified external branch snapshots, real SIGKILL and replayed HTML.
+Run from repository root with --snapshots ../branch-audit --out reports/archive_restart.
+Requires beautifulsoup4 and requests. Does not download pages or alter snapshots.
+"""
+import argparse
+import csv
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import signal
+import sqlite3
+import subprocess
+import sys
+from collections import Counter
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from priceparcel.evaluation import read_csv, write_csv, REQUIRED
+from priceparcel.restart import compare_runs
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + '.tmp')
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+    tmp.replace(path)
+
+
+def load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def boundary():
+    print('INTERRUPTION_BOUNDARY', flush=True)
+    os.kill(os.getpid(), signal.SIGSTOP)
+
+
+def worker(args):
+    from bs4 import BeautifulSoup
+    snapshots, out = args.snapshots, args.out
+    archive = snapshots / 'u02_archive'
+    sources = read_sources(archive)
+    available = [r for r in sources if r['status'] == 'downloaded']
+    out.mkdir(parents=True, exist_ok=True)
+    if args.worker == 'collector':
+        import requests
+        c = load_module('collector_audit', archive / 'collector/collector.py')
+        c.PROJECT_ROOT = out
+        c.DATA_DIR = out / 'data'
+        c.STATE_DB = c.DATA_DIR / 'archive_state.sqlite3'
+        c.SOURCES_CSV = c.DATA_DIR / 'sources.csv'
+        c.HTML_DIR = c.DATA_DIR / 'html'
+        c.CONFIG_FILE = out / 'config/dataset.json'
+        config = json.loads((archive / 'config/dataset.json').read_text())
+        config['sites'] = [s for s in config['sites'] if s['site_id'] in {r['site_id'] for r in available}]
+        save(c.CONFIG_FILE, config)
+        by_url = {r['url']: r for r in available}
+        class ReplaySession:
+            def get(self, url, **kwargs):
+                row = by_url[url]
+                response = requests.Response()
+                response.status_code = 200
+                response._content = (archive / row['archive_path']).read_bytes()
+                response.url = row['final_url']
+                response.headers['Content-Type'] = row['content_type']
+                return response
+            def close(self):
+                pass
+        c.make_session = ReplaySession
+        original = c.write_sources_csv
+        def write_and_stop(rows):
+            original(rows)
+            if args.stop and sum(r['status'] == 'downloaded' for r in rows) == 5:
+                boundary()
+        c.write_sources_csv = write_and_stop
+        sys.argv = ['collector', '--delay', '0']
+        raise SystemExit(c.main())
+    # Parser checkpointing below belongs to this audit harness, not to the methods.
+    sections = json.loads((ROOT / 'data/pilot/sections_u01.json').read_text())
+    html_file = archive / 'data/html/train/click_s/index.html'
+    html = html_file.read_bytes()
+    assert digest(html_file) == sections['source_sha256']
+    if args.worker == 'a':
+        sys.path.insert(0, str(snapshots / 'parcel_a/Parcel_A'))
+        parser = load_module('parser_a_audit', snapshots / 'parcel_a/Parcel_A/parcel.py')
+    else:
+        parser = load_module('parser_b_audit', snapshots / 'parse_b/parser_B/parse_tables.py')
+    checkpoints = []
+    events = []
+    for i, section in enumerate(sections['sections']):
+        target = out / f'checkpoint_{i}.json'
+        code_file = snapshots / ('parcel_a/Parcel_A/parcel.py' if args.worker == 'a' else 'parse_b/parser_B/parse_tables.py')
+        version_files = [code_file]
+        if args.worker == 'a':
+            version_files.append(snapshots / 'parcel_a/Parcel_A/normalization.py')
+        job = {'source_sha256': digest(html_file), 'code_sha256': [digest(p) for p in version_files], 'section': section}
+        if target.exists():
+            checkpoint = json.loads(target.read_text())
+            assert checkpoint['job'] == job, 'Stale checkpoint'
+            events.append({'section': i, 'action': 'skip_committed'})
+        else:
+            if args.worker == 'a':
+                rows = parser.parse_html(html, 'click_s', 'train', sections['url'], section['section_name'], section['section_locator'])
+            else:
+                soup = BeautifulSoup(html, 'html.parser')
+                tables = soup.select(section['section_locator'])
+                assert len(tables) == 1
+                rows = []
+                for values in parser.parse_prices(str(tables[0]), sections['url']):
+                    row = dict(zip(['url', 'row_order', 'service_name', 'price_type', 'amount', 'currency', 'condition'], values))
+                    # Metadata only: no inferred prices, units, conditions or source text.
+                    row.update(site_id='click_s', split='train', section_name=section['section_name'], amount_max='', unit='', raw_text='')
+                    rows.append(row)
+            save(target, {'job': job, 'rows': rows})
+            events.append({'section': i, 'action': 'parsed', 'rows': len(rows)})
+        checkpoints.append(target)
+        if args.stop and i == 0:
+            boundary()
+    rows = [r for p in checkpoints for r in json.loads(p.read_text())['rows']]
+    write_csv(out / 'predictions.csv', rows, list(dict.fromkeys(REQUIRED + ['amount_max', 'raw_text'])))
+    save(out / 'events.json', events)
+
+
+def read_sources(archive):
+    with (archive / 'data/sources.csv').open(encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def launch(args, kind, folder, stop=False):
+    command = [sys.executable, str(Path(__file__).resolve()), '--snapshots', str(args.snapshots), '--out', str(folder), '--worker', kind]
+    if stop:
+        command.append('--stop')
+    with (folder.parent / (folder.name + ('_interrupted.log' if stop else '_run.log'))).open('w') as log:
+        p = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=log, text=True)
+        interrupted = False
+        for line in p.stdout:
+            log.write(line); log.flush()
+            if 'INTERRUPTION_BOUNDARY' in line:
+                p.kill()
+                interrupted = True
+                break
+        code = p.wait(timeout=45)
+    assert (code == -signal.SIGKILL and interrupted) if stop else code == 0, (kind, code)
+    return code
+
+
+def main(args):
+    from bs4 import BeautifulSoup
+    out = args.out
+    if out.exists():
+        raise SystemExit('Output must be new; choose another --out to retain evidence.')
+    out.mkdir(parents=True)
+    archive = args.snapshots / 'u02_archive'
+    sources = read_sources(archive)
+    db = sqlite3.connect('file:' + str(archive / 'data/archive_state.sqlite3') + '?mode=ro', uri=True)
+    db.row_factory = sqlite3.Row
+    states = {r['site_id']: dict(r) for r in db.execute('select * from archive_state')}
+    db.close()
+    page_audit = []
+    for row in sources:
+        path = archive / row['archive_path'] if row['archive_path'] else None
+        item = {k: row[k] for k in ['site_id', 'split', 'url', 'status', 'archive_path', 'error']}
+        item['issues'] = []
+        if row['status'] == 'downloaded':
+            assert path and path.is_file()
+            payload = path.read_bytes()
+            soup = BeautifulSoup(payload, 'html.parser')
+            item.update(bytes=len(payload), sha256=digest(path), title=soup.title.get_text(' ', strip=True) if soup.title else '', tables=len(soup.select('table')), rows_tr=len(soup.select('tr')))
+            if len(payload) != int(row['bytes']): item['issues'].append('csv_size_mismatch')
+            state = states.get(row['site_id'], {})
+            if any(str(state.get(k)) != row[v] for k,v in [('bytes','bytes'),('status','status'),('url','url'),('archive_path','archive_path')]): item['issues'].append('database_mismatch')
+            if not soup.find('html'): item['issues'].append('no_html_element')
+        else:
+            item['issues'].append('not_downloaded')
+        item['section_locator_present'] = bool(row['section_locator'])
+        item['ownership_verified'] = row['ownership_verified']
+        page_audit.append(item)
+    hashes = Counter(r['sha256'] for r in page_audit if 'sha256' in r)
+    audit = {'configured_pages': len(sources), 'downloaded_pages': len(hashes), 'downloaded_records': sum(hashes.values()), 'distinct_downloaded_urls': len({r['url'] for r in page_audit if 'sha256' in r}), 'downloaded_splits': dict(Counter(r['split'] for r in page_audit if 'sha256' in r)), 'duplicate_payloads': [h for h,n in hashes.items() if n>1], 'missing_pages': [r['site_id'] for r in page_audit if 'sha256' not in r], 'locators_configured': sum(r['section_locator_present'] for r in page_audit), 'owners_confirmed': sum(r['ownership_verified'].lower()=='true' for r in page_audit), 'legacy_files_excluded': len(list((archive/'data/html').glob('page_*.html'))), 'pages': page_audit, 'scope': 'HTML integrity and metadata, not manual price annotation; no holdout parser tuning.'}
+    save(out / 'archive_audit.json', audit)
+    results = {}
+    for kind in ['collector', 'a', 'b']:
+        base, resumed = out / (kind+'_continuous'), out / (kind+'_resumed')
+        launch(args, kind, base)
+        killed = launch(args, kind, resumed, True)
+        launch(args, kind, resumed)
+        if kind == 'collector':
+            a = {str(p.relative_to(base)): digest(p) for p in base.glob('data/html/*/*/index.html')}
+            b = {str(p.relative_to(resumed)): digest(p) for p in resumed.glob('data/html/*/*/index.html')}
+            rows_a, rows_b = read_sources(base), read_sources(resumed)
+            compared = ['site_id','split','url','status','http_status','title','tables','rows_tr','json_ld','bytes','archive_path','final_url','content_type','error']
+            ma = [{k:r[k] for k in compared} for r in rows_a]
+            mb = [{k:r[k] for k in compared} for r in rows_b]
+            conn = sqlite3.connect(resumed/'data/archive_state.sqlite3')
+            attempts = dict(conn.execute('select site_id,attempts from archive_state')); conn.close()
+            results[kind] = {'kill_exit_code': killed, 'pages':len(a), 'same_html':a==b, 'same_stable_metadata':ma==mb, 'all_attempts_one':all(n==1 for n in attempts.values()), 'skips_after_restart':5, 'passed':a==b and ma==mb and all(n==1 for n in attempts.values()), 'scope':'Native collector persistence with archived HTTP payload replay; timestamps excluded; no live-network resilience claim.'}
+        else:
+            results[kind] = compare_runs(read_csv(base/'predictions.csv'), read_csv(resumed/'predictions.csv'))
+            results[kind]['comparison_passed'] = results[kind]['passed']
+            results[kind]['nonempty_output'] = bool(results[kind]['baseline_rows'])
+            results[kind]['passed'] = results[kind]['passed'] and results[kind]['nonempty_output']
+            results[kind].update(kill_exit_code=killed, sections=2, sites=1, split='train', checkpoint_owner='coordinator audit harness; parsers have no native resume', events=json.loads((resumed/'events.json').read_text()))
+    save(out / 'restart_results.json', results)
+    save(out / 'input_hashes.json', {str(p.relative_to(args.snapshots)): digest(p) for p in [archive/'collector/collector.py', args.snapshots/'parcel_a/Parcel_A/parcel.py', args.snapshots/'parcel_a/Parcel_A/normalization.py', args.snapshots/'parse_b/parser_B/parse_tables.py', archive/'config/dataset.json', archive/'data/sources.csv']})
+    print(json.dumps({'archive':{k:v for k,v in audit.items() if k!='pages'}, 'restart':results}, ensure_ascii=False, indent=2))
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--snapshots', type=Path, required=True)
+    p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--worker', choices=['collector','a','b'])
+    p.add_argument('--stop', action='store_true')
+    args = p.parse_args()
+    args.snapshots = args.snapshots.resolve(); args.out = args.out.resolve()
+    if args.worker: worker(args)
+    else: main(args)
