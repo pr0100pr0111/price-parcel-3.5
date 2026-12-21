@@ -1,0 +1,25 @@
+{
+  "collector_sha256": "0850b147e26daa2363983dd73d844ed3fa315b80604afa16e7f4da905249f6b7",
+  "config_sha256": "ea1919759d272eaf4076f536ef727b13b4ab4bc3ecac4725fdede253b18b0188",
+  "mode": "offline HTML replay",
+  "pages": 23,
+  "rows": 290,
+  "checks": [
+    {
+      "saved": 8,
+      "fetched_on_resume": 15,
+      "duplicate_requests": 0,
+      "missing": 0,
+      "identical_html": true,
+      "requests_on_repeat": 0
+    },
+    {
+      "saved": 16,
+      "fetched_on_resume": 7,
+      "duplicate_requests": 0,
+      "missing": 0,
+      "identical_html": true,
+      "requests_on_repeat": 0
+    }
+  ]
+}
