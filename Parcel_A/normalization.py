@@ -1,19 +1,27 @@
 import re
 from decimal import Decimal
 
+# Тире задаём escape-кодами (ASCII): код не ломается, если редактор или чат заменит длинное тире на дефис
+DASHES = "-\u2010\u2011\u2012\u2013\u2014\u2212"
+DASH_CLASS = "[" + DASHES + "]"
+
 NUMBER = r"(?:[0-9]{1,3}(?: [0-9]{3})+|[0-9]+)(?:[.,][0-9]{1,2})?(?![0-9]|[.,][0-9])"
 CURRENCY = r"(?:₽|€|\$|(?:руб(?:лей|ля|ль)?\.?|р\.|RUB|USD|EUR)(?!\w))"
-SPECIAL = r"бесплатно|бесплатн(?:ая|ый|ое|ые)|по запросу|по договор[её]нности|договорная|уточняйте(?: цену)?|(?:цена )?не указан[ао]|нет цены"
+SPECIAL = r"бесплатно|бесплатн(?:ая|ый|ое|ые)|по запросу|по согласованию|по договор[её]нности|договорная|договорная цена|звоните|уточняйте(?: цену)?|(?:цена )?не указан[ао]|нет цены"
 
 PRICE = re.compile(
     rf"(?<![\w.,])(?:(?P<bound>от|до) +)?"
     rf"(?P<prefix>{CURRENCY})? *(?P<amount>-?{NUMBER})"
-    rf"(?: *(?P<first_currency>{CURRENCY})? *(?:[---]|\bдо\b) *(?P<upper>-?{NUMBER}))?"
-    rf" *(?P<currency>{CURRENCY})?"
+    rf"(?: *(?P<first_currency>{CURRENCY})? *(?:{DASH_CLASS}|\bдо\b) *(?P<upper>-?{NUMBER}))?"
+    rf"(?:\*{{1,2}})? *(?P<currency>{CURRENCY})?"
     rf"|(?<!\w)(?P<special>{SPECIAL})(?!\w)", re.I,
 )
 UNIT = re.compile(r"^(?:/\s*|за +(?:1 +)?)(час|минут[ау]|шт\.?|штук[ау]|услуг[ау]|комплект)(?!\w)", re.I)
-MISSING = re.compile(r"^(?:[---]+|нет данных|н/?д|н/?а|не указано|по запросу|договорная)$", re.I)
+MISSING = re.compile(rf"^(?:{DASH_CLASS}+|нет данных|н/?д|н/?а|не указано|по запросу|по согласованию|договорная)$", re.I)
+
+
+DEFAULT_UNIT = "услуга"
+DEFAULT_CURRENCY = "RUB"  # все прайсы категории - российские, рублёвые
 
 
 def clean_text(value):
@@ -51,23 +59,26 @@ def find_prices(text, default_currency="", bare=False):
 
 
 def normalize_price(match, suffix="", default_currency=""):
-    suffix = clean_text(suffix).strip(" ,;:|---.")
+    suffix = clean_text(suffix).strip(" ,;:|" + DASHES + ".")
     unit = ""
     unit_match = UNIT.match(suffix)
     if unit_match:
         unit = unit_match.group(1).lower().rstrip(".")
         unit = {"минуту": "минута", "штуку": "шт", "штука": "шт", "услугу": "услуга"}.get(unit, unit)
-        suffix = suffix[unit_match.end():].strip(" ,;:|---.")
+        suffix = suffix[unit_match.end():].strip(" ,;:|" + DASHES + ".")
     condition = "" if suffix.lower() in ("", ".", "или", "и", "без условий") else suffix
+    unit = unit or DEFAULT_UNIT
     result = dict(price_type="missing", amount="", amount_max="", currency="", unit=unit, condition=condition, warnings=[])
     if match is None:
         return result
     special = match.group("special")
     if special:
         if special.lower().startswith("бесплатн"):
-            result.update(price_type="cond_free" if condition else "free", amount="0", currency=default_currency)
+            result.update(price_type="cond_free" if condition else "free", amount="0", currency=default_currency or DEFAULT_CURRENCY)
         else:
+            # цены нет: сумма и валюта пустые, формулировку сохраняем в условии (docs/labeling_guide.md)
             result["warnings"].append("non_numeric_price")
+            result["condition"] = clean_text(special + " " + condition)
         return result
     amount = normalize_amount(match.group("amount"))
     currencies = [currency_code(match.group(k)) for k in ("prefix", "first_currency", "currency") if match.group(k)]
