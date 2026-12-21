@@ -1,0 +1,17 @@
+{
+  "total_rows": 37,
+  "confirmed_rows": 0,
+  "confirmed_pages": 0,
+  "confirmed_sites": 0,
+  "confirmed_by_split": {},
+  "confirmed_by_labeler": {},
+  "owner_checks_pending": [],
+  "ready": false,
+  "problems": [
+    "Нужно минимум 120 подтверждённых предложений",
+    "Нужно минимум 20 разных страниц с подтверждёнными предложениями",
+    "Нужно минимум 12 сайтов с подтверждёнными предложениями",
+    "Нужны подтверждённые предложения train и holdout"
+  ],
+  "gold_sha256": "53ba1c1bebe248ef084dae72ed986f5e5574b4485d920cf6cff4446434eaa2f1"
+}

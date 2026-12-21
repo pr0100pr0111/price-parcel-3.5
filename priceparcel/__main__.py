@@ -19,7 +19,38 @@ r.add_argument('--out', default='data/review')
 r.add_argument('--seed', type=int, default=20261209)
 c = s.add_parser('compare-reviews')
 c.add_argument('--folder', required=True)
+q = s.add_parser('check-gold')
+q.add_argument('--gold', required=True)
+q.add_argument('--dataset', default='config/dataset.json')
+q.add_argument('--out', required=True)
+v = s.add_parser('compare-runs')
+v.add_argument('--baseline', required=True)
+v.add_argument('--resumed', required=True)
+v.add_argument('--out', required=True)
 a = p.parse_args()
+if a.command in {'check-gold','compare-runs'}:
+    target = Path(a.out)
+    if target.exists():
+        p.error('Выходной файл существует, выберите новый путь')
+    if a.command == 'check-gold':
+        from .quality import gold_readiness
+        result = gold_readiness(read_csv(a.gold),json.loads(Path(a.dataset).read_text()))
+        result['gold_sha256'] = hashlib.sha256(Path(a.gold).read_bytes()).hexdigest()
+        success = result['ready']
+    else:
+        from .restart import compare_runs
+        baseline, resumed = read_csv(a.baseline), read_csv(a.resumed)
+        versions = [{(r.get('method',''),r.get('parser_version','')) for r in rows} for rows in (baseline,resumed)]
+        if versions[0] and versions[1] and versions[0] != versions[1]:
+            p.error('Версии или методы запусков различаются')
+        result = compare_runs(baseline,resumed)
+        result.update(baseline_sha256=hashlib.sha256(Path(a.baseline).read_bytes()).hexdigest(),
+                      resumed_sha256=hashlib.sha256(Path(a.resumed).read_bytes()).hexdigest())
+        success = result['passed']
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_text(json.dumps(result,ensure_ascii=False,indent=2))
+    print(f'Результат сохранён: {target}; статус: {success}')
+    raise SystemExit(0 if success else 1)
 if a.command == 'compare-reviews':
     from .review import compare_reviews
     print(f'Расхождений: {compare_reviews(a.folder)}; решения нужно заполнить вручную.')
@@ -34,7 +65,7 @@ if any((out/name).exists() for name in protected):
 if a.command == 'review-sample':
     sample = random.Random(a.seed).sample(gold, math.ceil(len(gold)*.25))
     # Blind forms do not contain existing field values or labeled_by.
-    rows = [dict(row_key=json.dumps(identity(g),ensure_ascii=False),
+    rows = [dict(row_key=hashlib.sha256(json.dumps(identity(g),ensure_ascii=False).encode()).hexdigest(),
         **{k:g[k] for k in ['site_id','split','url','section_name','row_order','raw_text']},
         **{k:'' for k in FIELDS},reviewer='',checked='') for g in sample]
     columns = list(rows[0])
@@ -64,9 +95,9 @@ else:
     write_csv(out/'excluded_predictions.csv',exclusions,['method',*REQUIRED,'amount_max','raw_text'])
     manifest = dict(gold_sha256=hashlib.sha256(Path(a.gold).read_bytes()).hexdigest(),
         predictions={item.split('=',1)[0]:hashlib.sha256(Path(item.split('=',1)[1]).read_bytes()).hexdigest() for item in a.prediction},
-        matching='same site, URL, section, row_order; service similarity >= 0.6; maximum cardinality; price ignored',
+        matching='same site, URL, section, row_order; lock exact names; remaining similarity >= 0.6 and maximum cardinality; price ignored',
         site_success='recall >= 0.8 and precision >= 0.9 (working criterion, not import approval)',
-        field_denominator='all gold rows; missed fields are wrong',
+        field_denominator='field precision = correct / all predicted rows; field recall = correct / all gold rows; empty valid field values count as values; missed/extra rows reduce recall/precision',
         methods=sorted(methods),gold_rows=len(gold),excluded=len(exclusions),
         warning='One annotated site/section is not a final independent evaluation. Error reasons require human review.')
     (out/'evaluation_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))

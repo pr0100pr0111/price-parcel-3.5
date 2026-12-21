@@ -78,10 +78,13 @@ def validate(row):
         problems.append('range_bounds')
     if p != 'range' and b is not None:
         problems.append('unexpected_amount_max')
-    if a is not None and (a > 150000 or 0 < a <= 50):
+    if any(v is not None and (v > 150000 or 0 < v <= 50) for v in (a, b)):
         problems.append('suspicious_amount')
-    url = urlsplit(row.get('url', ''))
-    if url.scheme not in {'http','https'} or not url.hostname:
+    try:
+        url = urlsplit(row.get('url', ''))
+        if url.scheme not in {'http','https'} or not url.hostname:
+            problems.append('url')
+    except ValueError:
         problems.append('url')
     if not text(row.get('unit')):
         problems.append('unit')
@@ -102,7 +105,7 @@ def check_gold(gold):
         raise ValueError('Эталон пуст')
     seen, splits = set(), {}
     for i, row in enumerate(gold, 2):
-        errors = validate(row)
+        errors = [problem for problem in validate(row) if problem != 'suspicious_amount']
         if not row.get('raw_text') or not row.get('labeled_by'):
             errors.append('raw_text/labeled_by_required')
         if row['split'] not in {'train','holdout'}:
@@ -121,7 +124,7 @@ def check_gold(gold):
 
 
 def match_rows(gold, predictions):
-    """Maximum-cardinality bipartite matching within the same locator.
+    """Exact names first, then maximum-cardinality matching of remaining rows.
 
     Candidate names have similarity >= .6. Augmenting paths ensure one-to-one
     matching even with several services in one source row. Price fields are ignored.
@@ -135,18 +138,27 @@ def match_rows(gold, predictions):
                   for j in by_place[place(g)]]
         candidates[i] = [j for score,j in sorted(scores, key=lambda x:(-x[0],x[1])) if score >= .6]
     owners = {}
+    locked = set()
+    # Prefer identical service names before resolving less certain alternatives.
+    for i, g in enumerate(gold):
+        for j in candidates[i]:
+            if j not in owners and text(g['service_name']) == text(predictions[j]['service_name']):
+                owners[j] = i
+                locked.add(i)
+                break
     def assign(i, visited):
         for j in candidates[i]:
             if j in visited:
                 continue
             visited.add(j)
-            if j not in owners or assign(owners[j], visited):
+            if j not in owners or (owners[j] not in locked and assign(owners[j], visited)):
                 owners[j] = i
                 return True
         return False
     # Process constrained rows first. Ties preserve file order.
     for i in sorted(candidates, key=lambda i:len(candidates[i])):
-        assign(i, set())
+        if i not in locked:
+            assign(i, set())
     return {i:j for j,i in owners.items()}
 
 
@@ -157,9 +169,14 @@ def ratio(a,b):
 def summary(counts):
     tp, ng, np = counts['tp'], counts['gold_count'], counts['pred_count']
     result = dict(counts, precision=ratio(tp,np), recall=ratio(tp,ng),
-                  exact_row_acc=ratio(counts['exact_count'],ng))
+                  exact_row_acc=ratio(counts['exact_count'],ng),
+                  exact_row_precision=ratio(counts['exact_count'],np),
+                  exact_row_recall=ratio(counts['exact_count'],ng))
     for field,metric in METRICS.items():
-        result[metric] = ratio(counts[field+'_correct'],ng)
+        correct = counts[field+'_correct']
+        result[metric] = ratio(correct,ng)
+        result[field+'_precision'] = ratio(correct,np)
+        result[field+'_recall'] = ratio(correct,ng)
     return result
 
 
@@ -202,7 +219,7 @@ def evaluate(gold, predictions, method, version='unversioned'):
                 except ValueError:
                     correct[f] = False
                 counts[f+'_correct'] += int(correct[f])
-            exact = all(correct.values()) and not validate(p)
+            exact = all(correct.values()) and not [problem for problem in validate(p) if problem != 'suspicious_amount']
             counts['exact_count'] += int(exact)
             if not exact:
                 error(g,p,','.join(f for f in FIELDS if not correct[f]) or 'validation')
@@ -222,7 +239,8 @@ def evaluate(gold, predictions, method, version='unversioned'):
         result = summary({k:sum(r[k] for r in rows) for k in keys})
         result.update(method=method,split=split,parser_version=version,sites=len(rows),
                       parsed_sites_share=sum(r['site_success'] for r in rows)/len(rows))
-        for k in ['precision','recall','exact_row_acc',*METRICS.values()]:
+        for k in ['precision','recall','exact_row_acc','exact_row_precision','exact_row_recall',*METRICS.values(),
+                  *(f+'_'+metric for f in FIELDS for metric in ('precision','recall'))]:
             result['macro_'+k] = sum(r[k] for r in rows)/len(rows)
         summaries.append(result)
     return by_site, summaries, errors, excluded

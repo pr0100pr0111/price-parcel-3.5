@@ -1,0 +1,42 @@
+{
+  "status": "contract_compatibility_probe_train_only",
+  "parser_commit": "a14fbbc",
+  "source_sha256": "9b9b65d8ffe7b2ced780145bfb45432bbabaef9aac1f6c2b09a251e7280bc1c6",
+  "sections": [
+    {
+      "section": "Ремонт телефонов / общий прайс",
+      "source_positions": 21,
+      "returned_records": 1,
+      "validation_issues": {
+        "currency": 1,
+        "unit": 1
+      },
+      "first_record": {
+        "row_order": 1,
+        "service_name": "Диагностика",
+        "price_type": "free",
+        "amount": "0",
+        "currency": "",
+        "unit": ""
+      }
+    },
+    {
+      "section": "Ремонт планшетов",
+      "source_positions": 11,
+      "returned_records": 11,
+      "validation_issues": {
+        "currency": 1,
+        "unit": 11
+      },
+      "first_record": {
+        "row_order": 1,
+        "service_name": "Диагностика",
+        "price_type": "free",
+        "amount": "0",
+        "currency": "",
+        "unit": ""
+      }
+    }
+  ],
+  "notes": "Read-only probe using participant A from archived checkout; no holdout used; no final quality metrics."
+}

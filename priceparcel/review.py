@@ -2,7 +2,7 @@
 import csv
 import json
 from pathlib import Path
-from .evaluation import FIELDS, text, number, write_csv
+from .evaluation import FIELDS, text, number, write_csv, validate
 
 
 def compare_reviews(folder):
@@ -19,6 +19,10 @@ def compare_reviews(folder):
         identities={r['reviewer'].strip() for r in rows}
         if len(identities)!=1 or '' in identities or any(text(r['checked']) not in {'true','1','да'} for r in rows):
             raise ValueError(f'{name}: заполните reviewer и checked=true после реальной проверки')
+        for row in rows:
+            problems = [problem for problem in validate(row) if problem != 'suspicious_amount']
+            if problems:
+                raise ValueError(f'{name}: неполная или неверная проверенная строка: {problems}')
         reviewers.append(next(iter(identities)))
         forms.append({r['row_key']:r for r in rows})
     if reviewers[0]==reviewers[1]:

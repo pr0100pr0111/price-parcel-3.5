@@ -457,6 +457,29 @@ with quality_tab: # вторая вкладка: сравнение Метода
         chart_metrics_table = summary_metrics_table.set_index("method")[metric_column_names] # метод станет подписями оси X
         st.bar_chart(chart_metrics_table) # столбчатый график сравнения двух методов
 
+        detail_fields = {
+            "service_name": "Название", "price_type": "Тип цены", "amount": "Сумма",
+            "amount_max": "Верхняя граница", "currency": "Валюта", "unit": "Единица",
+            "condition": "Условие", "exact_row": "Полностью верная строка",
+        }
+        if {"gold_count", "pred_count", "exact_count"}.issubset(filtered_metrics_table.columns):
+            detail_rows = []
+            for method, group in filtered_metrics_table.groupby("method"):
+                gold_count = group["gold_count"].sum()
+                pred_count = group["pred_count"].sum()
+                for field, label in detail_fields.items():
+                    count_column = "exact_count" if field == "exact_row" else field + "_correct"
+                    if count_column not in group.columns:
+                        continue
+                    correct = group[count_column].sum()
+                    detail_rows.append({"Метод": method, "Поле": label,
+                        "Precision micro": correct / pred_count if pred_count else 0,
+                        "Recall micro": correct / gold_count if gold_count else 0})
+            if detail_rows:
+                st.markdown("**Precision и recall по каждому полю и целой строке (micro)**")
+                st.dataframe(pd.DataFrame(detail_rows).round(3), width="stretch", hide_index=True)
+
+
     st.markdown("**Отложенная выборка (Holdout): среднее по сайтам и доля успешно разобранных сайтов**") # блок проверки на закрытых сайтах
     is_holdout_row = metrics_table["split"] == "holdout" # отложенные сайты, независимо от переключателя слева
     is_holdout_method_chosen = metrics_table["method"].isin(selected_method_names) # учитываем выбранные методы

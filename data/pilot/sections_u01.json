@@ -1,0 +1,22 @@
+{
+  "site_id": "click_s",
+  "url": "https://click-s.ru/",
+  "source_sha256": "9b9b65d8ffe7b2ced780145bfb45432bbabaef9aac1f6c2b09a251e7280bc1c6",
+  "archive_path": "data/raw/click_s.html",
+  "status": "proposed_for_team_contract",
+  "sections": [
+    {
+      "section_name": "Ремонт телефонов / общий прайс",
+      "section_locator": ".screen3 .table_wrapper:nth-of-type(1) table.my_table",
+      "source_rows": 21,
+      "footnote": "*Указана стоимость работ без стоимости запчасти."
+    },
+    {
+      "section_name": "Ремонт планшетов",
+      "section_locator": ".screen4 .table_wrapper:nth-of-type(1) table.my_table",
+      "source_rows": 11,
+      "footnote": "*Указана стоимость работ без стоимости запчасти."
+    }
+  ],
+  "excluded": "Вторая таблица моделей iPhone и остальные разделы не входят в эти два размеченных раздела. HTML содержит незакрытый tr в первой таблице; счёт ведётся по исходным позициям с прямыми ячейками td."
+}

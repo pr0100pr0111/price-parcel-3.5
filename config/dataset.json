@@ -1,147 +1,167 @@
 {
   "category": "Ремонт мобильной цифровой техники: смартфоны и планшеты",
-  "status": "proposed_before_parser_development",
-  "note": "Возвращено исходное предложение координатора: 14 train + 6 holdout. split_draft в sources.csv является другим черновиком. Проверить владельцев и подтвердить отсутствие настройки на holdout перед фиксацией.",
+  "status": "category_and_split_agreed_contract_pending",
+  "note": "Команда согласовала категорию и распределение 14/6. Контракт v1.0 находится на утверждении; независимость выборки подтверждается после проверки владельцев и шаблонов.",
   "sites": [
     {
       "site_id": "printservis",
       "url": "https://www.printservis.ru/id/remont_telefonov_planshety/",
       "split": "train",
-      "owner_group": "printservis",
-      "ownership_verified": false
+      "owner_group": "candidate:printservis",
+      "ownership_verified": false,
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "usbshop44",
       "url": "https://usbshop44.ru/remont-telefonov-noutbukov-planshetov",
       "split": "train",
-      "owner_group": "usbshop44",
-      "ownership_verified": false
+      "owner_group": "candidate:usbshop44",
+      "ownership_verified": false,
+      "owner_review_status": "pending_source_capture"
     },
     {
       "site_id": "click_s",
       "url": "https://click-s.ru/",
       "split": "train",
-      "owner_group": "click_s",
-      "ownership_verified": false
+      "owner_group": "inn:6230118576",
+      "ownership_verified": false,
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "remont_telefonov_spb",
       "url": "https://remont-telefonov-spb.ru/prices/",
       "split": "train",
-      "owner_group": "remont_telefonov_spb",
-      "ownership_verified": false
+      "owner_group": "candidate:remont_telefonov_spb",
+      "ownership_verified": false,
+      "owner_review_status": "pending"
     },
     {
       "site_id": "kompyuternaya_spb",
       "url": "https://kompyuternaya.spb.ru/uslugi/remont-telefonov",
       "split": "train",
-      "owner_group": "kompyuternaya_spb",
-      "ownership_verified": false
+      "owner_group": "inn:7838108277",
+      "ownership_verified": false,
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "repairmobile",
       "url": "https://repairmobile.ru/phones/",
       "split": "train",
-      "owner_group": "repairmobile",
-      "ownership_verified": false
+      "owner_group": "candidate:repairmobile",
+      "ownership_verified": false,
+      "owner_review_status": "pending"
     },
     {
       "site_id": "dilaxy",
       "url": "https://www.dilaxy.ru/remont-telefonov/remont-apple-iphone/iphone-13.html",
       "split": "train",
-      "owner_group": "dilaxy",
-      "ownership_verified": false
+      "owner_group": "inn:470310866941",
+      "ownership_verified": false,
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "tvoy_servis",
       "url": "https://tvoy-servis.ru/remont-planshetov/",
       "split": "train",
-      "owner_group": "tvoy_servis",
-      "ownership_verified": false
+      "owner_group": "inn:772084848708",
+      "ownership_verified": false,
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "rabit",
       "url": "https://rabit.ru/tablet/",
       "split": "train",
-      "owner_group": "rabit",
-      "ownership_verified": false
+      "owner_group": "inn:772616657200",
+      "ownership_verified": false,
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "astraservice",
       "url": "https://astraservice.ru/remont-planshetov/",
       "split": "train",
-      "owner_group": "astraservice",
-      "ownership_verified": false
+      "owner_group": "inn:7724492381",
+      "ownership_verified": false,
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "ritmservice",
       "url": "https://www.ritmservice.ru/direction/telefon-remont/",
       "split": "train",
-      "owner_group": "ritmservice",
-      "ownership_verified": false
+      "owner_group": "inn:5503212040",
+      "ownership_verified": false,
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "askon55",
       "url": "https://askon55.ru/price/",
       "split": "train",
-      "owner_group": "askon55",
-      "ownership_verified": false
+      "owner_group": "inn:5509900099",
+      "ownership_verified": false,
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "aiti_nn",
       "url": "https://www.aiti-nn.ru/price.html",
       "split": "train",
-      "owner_group": "aiti_nn",
-      "ownership_verified": false
+      "owner_group": "candidate:aiti_nn",
+      "ownership_verified": false,
+      "owner_review_status": "pending"
     },
     {
       "site_id": "quantumservice",
       "url": "https://quantumservice.ru/pricelist",
       "split": "train",
-      "owner_group": "quantumservice",
-      "ownership_verified": false
+      "owner_group": "candidate:quantumservice",
+      "ownership_verified": false,
+      "owner_review_status": "pending_source_capture"
     },
     {
       "site_id": "helpservis",
       "url": "https://helpservis.ru/prajs-list-na-remont-telefonov-planshetov-i-navigatorov",
       "split": "holdout",
-      "owner_group": "helpservis",
-      "ownership_verified": false
+      "owner_group": "inn:245405622909",
+      "ownership_verified": false,
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "electronik_spb",
       "url": "https://electronik-spb.com/uslugi/remont-telefonov-i-planshetov",
       "split": "holdout",
-      "owner_group": "electronik_spb",
-      "ownership_verified": false
+      "owner_group": "inn:782002764855",
+      "ownership_verified": false,
+      "owner_review_status": "source_captured_pending_crosscheck"
     },
     {
       "site_id": "pedant",
       "url": "https://pedant-novosibirsk.ru/remont-iphone-13-13mini-13pro-13promax/",
       "split": "holdout",
-      "owner_group": "pedant",
-      "ownership_verified": false
+      "owner_group": "candidate:pedant",
+      "ownership_verified": false,
+      "owner_review_status": "pending"
     },
     {
       "site_id": "pioneer_service",
       "url": "https://novosib.pioneer-service.ru/прайс-лист/",
       "split": "holdout",
-      "owner_group": "pioneer_service",
-      "ownership_verified": false
+      "owner_group": "candidate:pioneer_service",
+      "ownership_verified": false,
+      "owner_review_status": "pending"
     },
     {
       "site_id": "gostsc",
       "url": "https://gostsc.ru/tablet/price-repair-tablet.html",
       "split": "holdout",
-      "owner_group": "gostsc",
-      "ownership_verified": false
+      "owner_group": "candidate:gostsc",
+      "ownership_verified": false,
+      "owner_review_status": "pending"
     },
     {
       "site_id": "asc",
       "url": "https://kzn.asc-rem.ru/remont-planshetov",
       "split": "holdout",
-      "owner_group": "asc",
-      "ownership_verified": false
+      "owner_group": "inn:616485835533",
+      "ownership_verified": false,
+      "owner_review_status": "source_captured_pending_crosscheck"
     }
   ]
 }
