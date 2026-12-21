@@ -1,0 +1,224 @@
+{
+  "inputs": {
+    "gold": {
+      "path": "/Users/osama/Documents/Codex/2026-12-06/x20/work/final-branch-audit/u05-dashboard/data/gold_standard.csv",
+      "sha256": "bdbc9cb1d594ebaba3e975d13e5341657a6421458506542d17c12e86d6863518"
+    },
+    "sources": {
+      "path": "/Users/osama/Documents/Codex/2026-12-06/x20/work/final-branch-audit/u02_archive/data/sources.csv",
+      "sha256": "1111c58ab0efcd422bf8a3051d29ea51e2e1a238ff78bb03a5e10b6cd2026513"
+    },
+    "dataset": {
+      "path": "/Users/osama/Documents/Codex/2026-12-06/x20/work/final-branch-audit/u02_archive/config/dataset.json",
+      "sha256": "ea1919759d272eaf4076f536ef727b13b4ab4bc3ecac4725fdede253b18b0188"
+    },
+    "prediction:regex": {
+      "path": "/Users/osama/Documents/Codex/2026-12-06/x20/work/final-branch-audit/u05-dashboard/data/predictions_a.csv",
+      "sha256": "e6dc99d82f12dce507ac4d573d4ddb69c631262f876355c4ae7158af0ebc97dc"
+    },
+    "prediction:html": {
+      "path": "/Users/osama/Documents/Codex/2026-12-06/x20/work/final-branch-audit/u05-dashboard/data/predictions_b.csv",
+      "sha256": "f96fbda27cbe8c562c47c5fc486f5b19e8100ff3114768bdea82ad82e0d340a4"
+    }
+  },
+  "archive": {
+    "downloaded_pages": 23,
+    "site_ids": 19,
+    "integrity_issues": [],
+    "failed_sources": [
+      "https://electronik-spb.com/uslugi/remont-telefonov-i-planshetov"
+    ]
+  },
+  "gold": {
+    "rows": 308,
+    "pages": 12,
+    "contract": "passed",
+    "unconfirmed_rows": 308,
+    "readiness": {
+      "total_rows": 308,
+      "confirmed_rows": 0,
+      "confirmed_pages": 0,
+      "confirmed_sites": 0,
+      "confirmed_by_split": {},
+      "confirmed_by_labeler": {},
+      "owner_checks_pending": [],
+      "ready": false,
+      "problems": [
+        "Нужно минимум 120 подтверждённых предложений",
+        "Нужно минимум 20 разных страниц с подтверждёнными предложениями",
+        "Нужно минимум 12 сайтов с подтверждёнными предложениями",
+        "Нужны подтверждённые предложения train и holdout"
+      ]
+    },
+    "missing_archive_pages": [],
+    "split_mismatches": [],
+    "section_mismatches": [
+      {
+        "site_id": "click_s",
+        "url": "https://click-s.ru/",
+        "gold_section": "Ремонт телефонов / общий прайс",
+        "source_section": "Ремонт планшетов"
+      },
+      {
+        "site_id": "helpservis",
+        "url": "https://helpservis.ru/prajs-list-na-remont-telefonov-planshetov-i-navigatorov",
+        "gold_section": "Ремонт телефонов, планшетов и навигаторов",
+        "source_section": "Восстановление данных с телефона, планшета"
+      },
+      {
+        "site_id": "kompyuternaya_spb",
+        "url": "https://kompyuternaya.spb.ru/uslugi/remont-telefonov",
+        "gold_section": "Сколько в Санкт-Петербурге стоит ремонт телефонов",
+        "source_section": "Ремонт телефонов"
+      },
+      {
+        "site_id": "pedant",
+        "url": "https://pedant-novosibirsk.ru/remont-iphone-13-13mini-13pro-13promax/",
+        "gold_section": "Доступные цены на ремонт iPhone 13, 13 mini, 13 Pro, 13 Pro Max",
+        "source_section": "Стоимость работы • iPhone 13"
+      },
+      {
+        "site_id": "printservis",
+        "url": "https://www.printservis.ru/id/remont_telefonov_planshety/",
+        "gold_section": "Прайс-лист на ремонт смартфонов, планшетов",
+        "source_section": "Ремонт смартфонов и планшетов"
+      },
+      {
+        "site_id": "remont_telefonov_spb",
+        "url": "https://remont-telefonov-spb.ru/prices/",
+        "gold_section": "Ремонт телефонов. Категория 2",
+        "source_section": "Ремонт телефонов. Категория 1"
+      },
+      {
+        "site_id": "remont_telefonov_spb",
+        "url": "https://remont-telefonov-spb.ru/prices/",
+        "gold_section": "Ремонт телефонов. Категория 3",
+        "source_section": "Ремонт телефонов. Категория 1"
+      },
+      {
+        "site_id": "remont_telefonov_spb",
+        "url": "https://remont-telefonov-spb.ru/prices/",
+        "gold_section": "Ремонт телефонов. Категория 4",
+        "source_section": "Ремонт телефонов. Категория 1"
+      },
+      {
+        "site_id": "remont_telefonov_spb",
+        "url": "https://remont-telefonov-spb.ru/prices/",
+        "gold_section": "Ремонт телефонов. Категория 5",
+        "source_section": "Ремонт телефонов. Категория 1"
+      },
+      {
+        "site_id": "repairmobile",
+        "url": "https://repairmobile.ru/phones/",
+        "gold_section": "Цены на ремонт телефонов",
+        "source_section": "Цены на ремонт телефонов • перечень работ"
+      },
+      {
+        "site_id": "ritmservice",
+        "url": "https://www.ritmservice.ru/direction/telefon-remont/",
+        "gold_section": "Цены на ремонт телефонов и планшетов в Омске",
+        "source_section": "Ремонт телефонов и планшетов"
+      },
+      {
+        "site_id": "tvoy_servis",
+        "url": "https://tvoy-servis.ru/remont-planshetov/",
+        "gold_section": "Стоимость ремонта планшетов",
+        "source_section": "Диагностика и обслуживание"
+      },
+      {
+        "site_id": "usbshop44",
+        "url": "https://usbshop44.ru/remont-telefonov-noutbukov-planshetov",
+        "gold_section": "РЕМОНТ ПЛАНШЕТОВ",
+        "source_section": "Ремонт телефонов"
+      },
+      {
+        "site_id": "usbshop44",
+        "url": "https://usbshop44.ru/remont-telefonov-noutbukov-planshetov",
+        "gold_section": "РЕМОНТ ТЕЛЕФОНОВ",
+        "source_section": "Ремонт телефонов"
+      }
+    ]
+  },
+  "predictions": {
+    "regex": {
+      "rows": 338,
+      "contract": "Неверные колонки или их порядок; ожидается ['site_id', 'split', 'url', 'section_name', 'row_order', 'service_name', 'price_type', 'amount', 'amount_max', 'currency', 'unit', 'condition', 'raw_text', 'parser_version']",
+      "versions": [
+        "1.2.0"
+      ],
+      "missing_sections": [],
+      "outside_sections": [],
+      "note": "Missing sections can be a real zero result; this is not an accuracy estimate."
+    },
+    "html": {
+      "rows": 162,
+      "contract": "Неверные колонки или их порядок; ожидается ['site_id', 'split', 'url', 'section_name', 'row_order', 'service_name', 'price_type', 'amount', 'amount_max', 'currency', 'unit', 'condition', 'raw_text', 'parser_version']",
+      "versions": [
+        "parse_tables-v0"
+      ],
+      "missing_sections": [
+        [
+          "click_s",
+          "https://click-s.ru/",
+          "Ремонт планшетов"
+        ],
+        [
+          "click_s",
+          "https://click-s.ru/",
+          "Ремонт телефонов / общий прайс"
+        ],
+        [
+          "gostsc",
+          "https://gostsc.ru/tablet/price-repair-tablet.html",
+          "Цены на ремонт планшетов"
+        ],
+        [
+          "helpservis",
+          "https://helpservis.ru/prajs-list-na-remont-telefonov-planshetov-i-navigatorov",
+          "Ремонт телефонов, планшетов и навигаторов"
+        ],
+        [
+          "kompyuternaya_spb",
+          "https://kompyuternaya.spb.ru/uslugi/remont-telefonov",
+          "Сколько в Санкт-Петербурге стоит ремонт телефонов"
+        ],
+        [
+          "pedant",
+          "https://pedant-novosibirsk.ru/remont-iphone-13-13mini-13pro-13promax/",
+          "Доступные цены на ремонт iPhone 13, 13 mini, 13 Pro, 13 Pro Max"
+        ],
+        [
+          "repairmobile",
+          "https://repairmobile.ru/phones/",
+          "Цены на ремонт телефонов"
+        ],
+        [
+          "tvoy_servis",
+          "https://tvoy-servis.ru/remont-planshetov/",
+          "Стоимость ремонта планшетов"
+        ]
+      ],
+      "outside_sections": [],
+      "note": "Missing sections can be a real zero result; this is not an accuracy estimate."
+    }
+  },
+  "technical_issues": [
+    "section_manifest_not_aligned",
+    "prediction_contract:regex",
+    "prediction_contract:html"
+  ],
+  "warnings": [
+    "human_confirmation_pending",
+    "gold_minimum_or_owners_pending"
+  ],
+  "technical_ready": false,
+  "final_blockers": [
+    "section_manifest_not_aligned",
+    "prediction_contract:regex",
+    "prediction_contract:html",
+    "unconfirmed_gold_rows",
+    "gold_not_ready",
+    "independent_review_and_experiment_provenance_require_coordinator_signoff"
+  ],
+  "note": "No metrics computed, no data changed. Technical readiness is not approval of final research results."
+}

@@ -1,0 +1,52 @@
+/Users/osama/Documents/Codex/2026-12-06/x20/work/price-parcel-3.5/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[1/23] printservis (train)
+Пропуск, уже сохранено: printservis
+[2/23] usbshop44 (train)
+Пропуск, уже сохранено: usbshop44
+[3/23] usbshop44 (train)
+Пропуск, уже сохранено: usbshop44
+[4/23] click_s (train)
+Пропуск, уже сохранено: click_s
+[5/23] remont_telefonov_spb (train)
+Пропуск, уже сохранено: remont_telefonov_spb
+[6/23] kompyuternaya_spb (train)
+Сохранено kompyuternaya_spb: data/html/train/kompyuternaya_spb/kompyuternaya_spb.html (154652 байт)
+[7/23] kompyuternaya_spb (train)
+Сохранено kompyuternaya_spb: data/html/train/kompyuternaya_spb/komp_tab.html (152803 байт)
+[8/23] repairmobile (train)
+Сохранено repairmobile: data/html/train/repairmobile/repairmobile.html (281299 байт)
+[9/23] dilaxy (train)
+Сохранено dilaxy: data/html/train/dilaxy/dilaxy.html (159188 байт)
+[10/23] tvoy_servis (train)
+Сохранено tvoy_servis: data/html/train/tvoy_servis/tvoy_servis.html (112189 байт)
+[11/23] rabit (train)
+Сохранено rabit: data/html/train/rabit/rabit.html (238329 байт)
+[12/23] astraservice (train)
+Сохранено astraservice: data/html/train/astraservice/astraservice.html (79836 байт)
+[13/23] ritmservice (train)
+Сохранено ritmservice: data/html/train/ritmservice/ritmservice.html (70241 байт)
+[14/23] askon55 (train)
+Сохранено askon55: data/html/train/askon55/askon55.html (26969 байт)
+[15/23] aiti_nn (train)
+Сохранено aiti_nn: data/html/train/aiti_nn/aiti_nn.html (85072 байт)
+[16/23] quantumservice (train)
+Сохранено quantumservice: data/html/train/quantumservice/quantumservice.html (156581 байт)
+[17/23] helpservis (holdout)
+Сохранено helpservis: data/html/holdout/helpservis/helpservis.html (477117 байт)
+[18/23] pedant (holdout)
+Сохранено pedant: data/html/holdout/pedant/pedant.html (686339 байт)
+[19/23] pedant (holdout)
+Сохранено pedant: data/html/holdout/pedant/pedant12.html (686956 байт)
+[20/23] pedant (holdout)
+Сохранено pedant: data/html/holdout/pedant/pedant14.html (685586 байт)
+[21/23] pioneer_service (holdout)
+Сохранено pioneer_service: data/html/holdout/pioneer_service/pioneer_service.html (155359 байт)
+[22/23] gostsc (holdout)
+Сохранено gostsc: data/html/holdout/gostsc/gostsc.html (49956 байт)
+[23/23] asc (holdout)
+Сохранено asc: data/html/holdout/asc/asc.html (390445 байт)
+
+Категория: Ремонт мобильной цифровой техники: смартфоны и планшеты
+Страниц обработано: 23, успешно/пропущено: 23, ошибок: 0
+Реестр: /Users/osama/Documents/Codex/2026-12-06/x20/work/restart-current-coordinator/collector_resumed/data/sources.csv

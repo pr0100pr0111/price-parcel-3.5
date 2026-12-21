@@ -27,5 +27,6 @@ def compare_runs(baseline, resumed):
                 lost_rows=sum(missing.values())-changed, added_rows=sum(extra.values())-changed,
                 duplicates_baseline=duplicates_before, duplicates_resumed=duplicates_after,
                 identical_content=before == after,
-                passed=before == after and duplicates_before==duplicates_after==0,
+                nonempty_baseline=bool(baseline),
+                passed=bool(baseline) and before == after and duplicates_before==duplicates_after==0,
                 differences=[dict(kind=kind,record=list(map(str,k)),count=v) for kind,c in [('missing',missing),('extra',extra)] for k,v in c.items()])

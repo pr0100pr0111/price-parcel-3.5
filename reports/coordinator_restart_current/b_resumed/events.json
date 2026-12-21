@@ -1,0 +1,11 @@
+[
+  {
+    "section": 0,
+    "action": "skip_committed"
+  },
+  {
+    "section": 1,
+    "action": "parsed",
+    "rows": 6
+  }
+]

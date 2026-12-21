@@ -1,0 +1,113 @@
+{
+  "job": {
+    "source_sha256": "9b9b65d8ffe7b2ced780145bfb45432bbabaef9aac1f6c2b09a251e7280bc1c6",
+    "code_sha256": [
+      "00a2d2bd18f07e85d2b2cdda22a644d9fdb0aa643015eb2add2d338f1d75f22e",
+      "a63acfc7d7efa2f35369be4bc869a3b9cf97c156ae090349bfc9888df047c6fb"
+    ],
+    "section": {
+      "section_name": "Ремонт планшетов",
+      "section_locator": ".screen4 .table_wrapper:nth-of-type(1) table.my_table",
+      "source_rows": 11,
+      "footnote": "*Указана стоимость работ без стоимости запчасти."
+    }
+  },
+  "rows": [
+    {
+      "site_id": "click_s",
+      "split": "train",
+      "url": "https://click-s.ru/",
+      "section_name": "Ремонт планшетов",
+      "row_order": 1,
+      "service_name": "Диагностика",
+      "price_type": "cond_free",
+      "amount": "0",
+      "amount_max": "",
+      "currency": "RUB",
+      "unit": "услуга",
+      "condition": "от 1 до 2 часов",
+      "raw_text": "Диагностика Бесплатно от 1 до 2 часов",
+      "parser_version": "1.1.0"
+    },
+    {
+      "site_id": "click_s",
+      "split": "train",
+      "url": "https://click-s.ru/",
+      "section_name": "Ремонт планшетов",
+      "row_order": 5,
+      "service_name": "Замена разъема питания*",
+      "price_type": "exact",
+      "amount": "1000",
+      "amount_max": "",
+      "currency": "RUB",
+      "unit": "услуга",
+      "condition": "от 2 до 4 часов",
+      "raw_text": "Замена разъема питания* 1000 р. от 2 до 4 часов",
+      "parser_version": "1.1.0"
+    },
+    {
+      "site_id": "click_s",
+      "split": "train",
+      "url": "https://click-s.ru/",
+      "section_name": "Ремонт планшетов",
+      "row_order": 6,
+      "service_name": "Замена сенсорного стекла iPad*",
+      "price_type": "exact",
+      "amount": "1500",
+      "amount_max": "",
+      "currency": "RUB",
+      "unit": "услуга",
+      "condition": "24 часа",
+      "raw_text": "Замена сенсорного стекла iPad* 1500 р. 24 часа",
+      "parser_version": "1.1.0"
+    },
+    {
+      "site_id": "click_s",
+      "split": "train",
+      "url": "https://click-s.ru/",
+      "section_name": "Ремонт планшетов",
+      "row_order": 7,
+      "service_name": "Замена динамика*",
+      "price_type": "exact",
+      "amount": "500",
+      "amount_max": "",
+      "currency": "RUB",
+      "unit": "услуга",
+      "condition": "от 2 до 4 часов",
+      "raw_text": "Замена динамика* 500 р. от 2 до 4 часов",
+      "parser_version": "1.1.0"
+    },
+    {
+      "site_id": "click_s",
+      "split": "train",
+      "url": "https://click-s.ru/",
+      "section_name": "Ремонт планшетов",
+      "row_order": 9,
+      "service_name": "Замена разъема сим-карты*",
+      "price_type": "exact",
+      "amount": "1300",
+      "amount_max": "",
+      "currency": "RUB",
+      "unit": "услуга",
+      "condition": "24 часа",
+      "raw_text": "Замена разъема сим-карты* 1300 р. 24 часа",
+      "parser_version": "1.1.0"
+    },
+    {
+      "site_id": "click_s",
+      "split": "train",
+      "url": "https://click-s.ru/",
+      "section_name": "Ремонт планшетов",
+      "row_order": 10,
+      "service_name": "Компонентный ремонт платы*",
+      "price_type": "range",
+      "amount": "1000",
+      "amount_max": "4000",
+      "currency": "RUB",
+      "unit": "услуга",
+      "condition": "от 1 до 14 дней",
+      "raw_text": "Компонентный ремонт платы* 1000 - 4000р. от 1 до 14 дней",
+      "parser_version": "1.1.0"
+    }
+  ]
+}

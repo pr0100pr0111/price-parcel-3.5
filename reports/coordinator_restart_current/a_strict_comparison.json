@@ -1,0 +1,17 @@
+{
+  "baseline_rows": 37,
+  "resumed_rows": 37,
+  "missing_rows": 0,
+  "extra_rows": 0,
+  "changed_rows": 0,
+  "lost_rows": 0,
+  "added_rows": 0,
+  "duplicates_baseline": 0,
+  "duplicates_resumed": 0,
+  "identical_content": true,
+  "nonempty_baseline": true,
+  "passed": true,
+  "differences": [],
+  "baseline_sha256": "403def21c877c2a1fa839f13363901144a0a41886fc82b0e77b41e813ddecf74",
+  "resumed_sha256": "403def21c877c2a1fa839f13363901144a0a41886fc82b0e77b41e813ddecf74"
+}

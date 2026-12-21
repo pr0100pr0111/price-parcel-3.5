@@ -28,6 +28,7 @@ v = s.add_parser('compare-runs')
 v.add_argument('--baseline', required=True)
 v.add_argument('--resumed', required=True)
 v.add_argument('--out', required=True)
+v.add_argument('--strict-contract', action='store_true', help='Проверить формат и версии обоих CSV')
 k = s.add_parser('check-contract')
 k.add_argument('--csv', required=True)
 k.add_argument('--kind', required=True, choices=['gold','prediction'])
@@ -64,7 +65,14 @@ if a.command in {'check-gold','compare-runs'}:
         success = result['ready']
     else:
         from .restart import compare_runs
-        baseline, resumed = read_csv(a.baseline), read_csv(a.resumed)
+        if a.strict_contract:
+            from .contract import check_contract
+            try:
+                baseline, resumed = check_contract(a.baseline, 'prediction'), check_contract(a.resumed, 'prediction')
+            except (ValueError, UnicodeError) as error:
+                p.error(str(error))
+        else:
+            baseline, resumed = read_csv(a.baseline), read_csv(a.resumed)
         versions = [{(r.get('method',''),r.get('parser_version','')) for r in rows} for rows in (baseline,resumed)]
         if versions[0] and versions[1] and versions[0] != versions[1]:
             p.error('Версии или методы запусков различаются')

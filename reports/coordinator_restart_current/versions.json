@@ -1,0 +1,14 @@
+{
+  "u01-evaluation": "b2a48acd248ae833fc7e3edf4fb957f2fa3e2d43",
+  "u02_archive": "97d5f732b7f05e45cad7b82e7934b26fb5e4be32",
+  "parcel_a": "21cdfaa3a3c4b23595aad7aa8940d0e53b0c7f3a",
+  "parse_b": "4057404b4e5fe29ddfb80f750fc9898c98feff06",
+  "u05-dashboard": "820a38e2f64ccc633a1f10c0824a04d832c45037",
+  "main": "7a715000d2180a824140cbd5db693532ec9b79a7",
+  "scope": "Last received snapshots, not future fixes; no fetch during this preparation.",
+  "coordinator_working_scripts_sha256": {
+    "scripts/check_archive_restart.py": "39a46f1b7b316db35a59b4b3eeddecec944d5b1e72bafeac2bc72904baebdd58",
+    "scripts/preflight_handover.py": "e73a6b5a2298a967e6f5e4dc442f1a4864a9eb1c5cbf9cd824e51d02e5a37dad",
+    "priceparcel/handover.py": "4b679916564efa6564adde8db645a32222b44d3148bafa210276c8baf23c6bd0"
+  }
+}
