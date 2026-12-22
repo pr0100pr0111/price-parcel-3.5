@@ -59,13 +59,16 @@
 
 ## Что уже применено в data/gold_standard.csv
 
-- click_s заменен на проверенную координатором версию (data/pilot/gold_u01_reviewed.csv, 37 предложений);
-- printservis "Диагностика (в случае ремонта бесплатно) от 500 руб." разложена на два предложения: `cond_free` 0 с условием "при ремонте" и `from` 500 с условием "без ремонта";
-- итог: 308 строк, 12 страниц, 12 сайтов (train 254, holdout 54), черновик u05, `needs_human_review`.
+- click_s заменен на подтвержденную координатором версию из коммита 4bf2fe3 (data/pilot/gold_u01_standard.csv): 35 предложений confirmed, labeled_by=u01; два варианта 1400/1800 оставлены needs_human_review.
+- printservis "Диагностика (в случае ремонта бесплатно) от 500 руб." разложена на два предложения: cond_free 0 с условием "при ремонте" и from 500 с условием "без ремонта".
+- убран дубль usbshop44: планшетная таблица с основной страницы больше не входит, планшеты остались только с отдельной страницы /remont-planshetov (удалено 11 строк).
+- итог: 438 строк, 21 страница, 17 сайтов; подтверждено 436, needs_human_review 2 (варианты 1400/1800); train 351, holdout 85; 28 разделов.
+- манифест разделов эталона: data/sections.csv.
 
-## Чего не хватает до 20 страниц и 12 сайтов
+## Чего не хватает до готовности
 
-- В архиве 19 страниц по категории; в эталоне 12.
-- Не размечены: aiti_nn, astraservice, dilaxy, quantumservice, rabit (train), asc, pioneer_service (holdout).
-- Нет HTML для electronik_spb (holdout) - нужен участник 2.
-- Контрольные (holdout) сайты: helpservis, electronik_spb, pedant, pioneer_service, gostsc, asc. В эталоне пока helpservis, pedant, gostsc.
+- Владельцы сайтов: ownership_verified в config/dataset.json не подтвержден ни у одного сайта (это проверка координатора).
+- Два варианта 1400/1800: нужно решение команды, пока needs_human_review.
+- Независимая сверка 25% еще не проводилась: сначала снимок review-source-v1 и review-sample.
+- Финальные метрики и ошибки: нужны новые выгрузки методов на всем эталоне в строгом формате.
+- Контрольные (holdout) сайты: helpservis, electronik_spb, pedant, pioneer_service, gostsc, asc; в эталоне helpservis, pedant, gostsc, asc (electronik_spb без HTML, pioneer_service не размечен).
