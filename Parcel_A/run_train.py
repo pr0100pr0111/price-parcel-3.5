@@ -10,33 +10,59 @@ from bs4 import __version__ as bs4_version
 from soupsieve import __version__ as soupsieve_version
 
 if __package__:
-    from .parcel import VERSION, parse_html, write_csv
+    from .parcel import VERSION, write_csv
+    from .adapter import parse_section
 else:
-    from parcel import VERSION, parse_html, write_csv
+    from parcel import VERSION, write_csv
+    from adapter import parse_section
 
 
-def source_sections(sources):
-    """Читаем таблицу сборщика и отбираем нужные разделы."""
-    root = sources.resolve().parent.parent
+def sha256_file(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def source_sections(sources, split="train", root=None):
+    """Читаем универсальный манифест, сохраняя его порядок и границы."""
+    if split not in ("train", "holdout", "all"):
+        raise ValueError("Неверный split")
+    sources = Path(sources).resolve()
+    root = Path(root).resolve() if root is not None else sources.parent.parent
     sections = []
+    seen = set()
     with sources.open(encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
-        required = {
-            "archive_path", "url", "site_id", "split", "status", "sha256",
-            "section_name", "section_locator", "section_status",
-        }
+        required = {"archive_path", "url", "site_id", "split", "sha256",
+                    "section_name", "section_locator"}
         if not required.issubset(reader.fieldnames or []):
-            raise ValueError("Манифест не содержит согласованных разделов")
+            raise ValueError("В манифесте отсутствуют обязательные колонки")
 
         for row in reader:
-            if row["split"] != "train" or row["section_status"] != "frozen_v1":
+            if row["split"] not in ("train", "holdout"):
+                if row["split"] == "unassigned":
+                    continue
+                raise ValueError(f"Неизвестный split: {row['split']}")
+            if split != "all" and row["split"] != split:
                 continue
+            # Старые манифесты могли содержать несогласованные черновики.
+            if row.get("section_status") in ("draft", "unassigned"):
+                continue
+            key = (row["site_id"], row["split"], row["url"], row["section_name"])
+            if key in seen:
+                raise ValueError(f"Повтор раздела в манифесте: {key}")
+            seen.add(key)
+
             error = ""
             locator = None
-            if row["status"] != "downloaded":
-                error = "Замороженный train-раздел не скачан"
-            elif not row["archive_path"] or not row["sha256"]:
-                error = "Нет архива или SHA-256"
+            expected = row["sha256"].lower()
+            relative = Path(row["archive_path"])
+            path = (root / relative).resolve()
+            if relative.is_absolute() or not path.is_relative_to(root):
+                error = "archive_path должен находиться внутри корня архива"
+            elif not row["archive_path"] or len(expected) != 64 or any(
+                    c not in "0123456789abcdef" for c in expected):
+                error = "Нет корректного архива или SHA-256"
+            elif row.get("status") and row["status"] != "downloaded":
+                error = "Раздел не скачан"
             else:
                 try:
                     locator = json.loads(row["section_locator"])
@@ -47,11 +73,13 @@ def source_sections(sources):
 
             sections.append({
                 "site_id": row["site_id"],
+                "split": row["split"],
                 "url": row["url"],
                 "section_name": row["section_name"],
-                "path": root / (row["archive_path"] or ""),
-                "sha256": row["sha256"],
+                "path": path,
+                "sha256": expected,
                 "locator": locator,
+                "explicit_note": row.get("explicit_note") or row.get("footnote", ""),
                 "collected_at": row.get("collected_at", ""),
                 "validation_error": error,
             })
@@ -69,6 +97,7 @@ def pilot_sections(manifest):
     for section in spec["sections"]:
         sections.append({
             "site_id": spec["site_id"],
+            "split": "train",
             "url": spec["url"],
             "section_name": section["section_name"],
             "path": root / spec["archive_path"],
@@ -79,47 +108,64 @@ def pilot_sections(manifest):
     return sections
 
 
-def collect_sections(sources, pilot):
+def collect_sections(sources, pilot, split="train", root=None):
     all_sections = []
     if sources:
-        all_sections.extend(source_sections(sources))
+        all_sections.extend(source_sections(sources, split, root))
+    if pilot and split == "holdout":
+        raise ValueError("Пилот относится только к train")
     if pilot:
         all_sections.extend(pilot_sections(pilot))
 
     # Одинаковые сайт, адрес и раздел обрабатываем один раз.
     sections = {}
     for section in all_sections:
-        key = (section["site_id"], section["url"], section["section_name"])
+        key = (section["site_id"], section["split"], section["url"], section["section_name"])
         if key in sections and sections[key]["sha256"] != section["sha256"]:
             raise ValueError(f"Разные версии HTML одного раздела: {key}")
         sections[key] = section
     if not sections:
-        raise ValueError("Нет согласованных train-разделов")
+        raise ValueError("Нет согласованных разделов")
     return list(sections.values())
 
 
-def run_signature(sections):
+def code_hashes():
+    return {name: sha256_file(Path(__file__).with_name(name))
+            for name in ("parcel.py", "normalization.py", "html_reader.py",
+                         "adapter.py", "run_train.py")}
+
+
+def run_signature(sections, split, sources, pilot):
     """Не смешиваем результаты разных версий кода, HTML и манифестов."""
-    code = {}
-    for name in ("parcel.py", "normalization.py", "html_reader.py", "run_train.py"):
-        path = Path(__file__).with_name(name)
-        code[name] = hashlib.sha256(path.read_bytes()).hexdigest()
     inputs = {
         "parser_version": VERSION,
         "beautifulsoup4": bs4_version,
         "soupsieve": soupsieve_version,
         "python": sys.version,
-        "code": code,
+        "code": code_hashes(),
+        "split": split,
+        "sources_sha256": sha256_file(sources) if sources else None,
+        "pilot_sha256": sha256_file(pilot) if pilot else None,
         "sections": sections,
     }
     serialized = json.dumps(inputs, ensure_ascii=False, sort_keys=True, default=str)
     return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
 
 
+def checked_html(section):
+    if section.get("validation_error"):
+        raise ValueError(section["validation_error"])
+    content = section["path"].read_bytes()
+    if hashlib.sha256(content).hexdigest() != section["sha256"]:
+        raise ValueError(f"SHA-256 не совпадает: {section['path']}")
+    return content
+
+
 def process_section(section):
     """Одна секция - одна независимая операция."""
     log = {
         "site_id": section["site_id"],
+        "split": section["split"],
         "url": section["url"],
         "section_name": section["section_name"],
         "sha256": section["sha256"],
@@ -128,15 +174,9 @@ def process_section(section):
         "positions": 0,
     }
     try:
-        if section.get("validation_error"):
-            raise ValueError(section["validation_error"])
-        if not section["locator"]:
-            raise ValueError("Не задан локатор раздела")
-        content = section["path"].read_bytes()
-        if hashlib.sha256(content).hexdigest() != section["sha256"]:
-            raise ValueError(f"SHA-256 не совпадает: {section['path']}")
-        rows = parse_html(
-            content, section["site_id"], "train", section["url"], section["section_name"],
+        content = checked_html(section)
+        rows = parse_section(
+            content, section["site_id"], section["split"], section["url"], section["section_name"],
             locator=section["locator"],
             explicit_note=section.get("explicit_note", ""),
             collected_at=section.get("collected_at", ""),
@@ -201,7 +241,8 @@ def save_results(output, state):
     errors = sum(entry["status"] == "error" for entry in log)
     report = {
         "parser_version": VERSION,
-        "split": "train",
+        "split": state["split"],
+        "code_sha256": code_hashes(),
         "signature": state["signature"],
         "total_sections": state["total_sections"],
         "completed_sections": len(log) - errors,
@@ -213,12 +254,14 @@ def save_results(output, state):
     atomic_json(side_file(output, "_run.json"), report)
 
 
-def run(sources=None, pilot=None, output=None, resume=False, restart=False):
-    sections = collect_sections(sources, pilot)
-    signature = run_signature(sections)
+def run(sources=None, pilot=None, output=None, resume=False, restart=False,
+        split="train", root=None):
+    sections = collect_sections(sources, pilot, split, root)
+    signature = run_signature(sections, split, sources, pilot)
     state = {
         "parser_version": VERSION,
         "signature": signature,
+        "split": split,
         "total_sections": len(sections),
         "results": {},
     }
@@ -233,6 +276,15 @@ def run(sources=None, pilot=None, output=None, resume=False, restart=False):
             state = json.loads(checkpoint.read_text(encoding="utf-8"))
             if state["signature"] != signature or state["total_sections"] != len(sections):
                 raise ValueError("Изменились входные данные или код. Требуется --restart")
+            # Уже сохранённый успех допустим только для неизменившегося HTML.
+            # Ошибочные страницы проверяются повторно и могут быть восстановлены.
+            for index, section in enumerate(sections):
+                previous = state["results"].get(str(index))
+                if previous and previous["log"]["status"] == "ok":
+                    try:
+                        checked_html(section)
+                    except (OSError, ValueError) as error:
+                        raise ValueError(f"Сохранённый HTML изменился. Требуется --restart: {error}") from error
         elif checkpoint.exists() and not restart:
             raise ValueError("Checkpoint уже есть. Используйте --resume или --restart")
         # При восстановлении обновляем CSV, даже если прошлый процесс
@@ -259,6 +311,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sources", type=Path)
     parser.add_argument("--pilot", type=Path)
+    parser.add_argument("--split", choices=("train", "holdout", "all"), default="train")
+    parser.add_argument("--root", type=Path, help="Корень распакованного архива")
     parser.add_argument("--output", type=Path, required=True)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--resume", action="store_true", help="Продолжить незавершённый запуск")
@@ -266,14 +320,14 @@ def main():
     args = parser.parse_args()
 
     try:
-        rows, log = run(args.sources, args.pilot, args.output, args.resume, args.restart)
+        rows, log = run(args.sources, args.pilot, args.output, args.resume, args.restart, args.split, args.root)
     except KeyboardInterrupt:
         parser.exit(130, "\nОстановлено. Для продолжения используйте --resume.\n")
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"Ошибка: {error}\n")
 
     errors = sum(entry["status"] == "error" for entry in log)
-    print(f"{len(log) - errors}/{len(log)} train-разделов, {len(rows)} предложений, ошибок: {errors}")
+    print(f"{len(log) - errors}/{len(log)} разделов ({args.split}), {len(rows)} предложений, ошибок: {errors}")
     return 1 if errors else 0
 
 

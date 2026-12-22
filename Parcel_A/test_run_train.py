@@ -6,7 +6,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from run_train import run, process_section
+from run_train import run, process_section, source_sections
+from adapter import parse_section
 
 
 class TrainRunnerTests(unittest.TestCase):
@@ -106,6 +107,75 @@ class TrainRunnerTests(unittest.TestCase):
         self.assertEqual([r["status"] for r in log], ["error", "error", "ok"])
         self.assertIn("локатора", log[0]["error"])
         self.assertIn("не найдено", log[1]["error"])
+
+
+class FinalInputsTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.manifest = self.root / "evaluation_sources.csv"
+        self.output = self.root / "predictions.csv"
+        self.html = b"<table><tr><td>Repair</td><td>100 RUB</td></tr></table>"
+        (self.root / "a.html").write_bytes(self.html)
+        self.rows = []
+        for split, section in (("train", "First"), ("train", "Second"), ("holdout", "Third  ")):
+            self.rows.append(dict(site_id="site", split=split, url="https://example.org/",
+                                  section_name=section, section_locator='{"root":"table"}',
+                                  archive_path="a.html", sha256=hashlib.sha256(self.html).hexdigest()))
+        self.save()
+
+    def save(self):
+        with self.manifest.open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(self.rows[0]))
+            w.writeheader()
+            w.writerows(self.rows)
+
+    def test_split_and_same_url(self):
+        train, _ = run(self.manifest, root=self.root)
+        holdout, _ = run(self.manifest, split="holdout", root=self.root)
+        all_rows, _ = run(self.manifest, split="all", root=self.root)
+        self.assertEqual(len(train), 2)
+        self.assertEqual(len(holdout), 1)
+        self.assertEqual(all_rows, train + holdout)
+        self.assertEqual(holdout[0]["section_name"], "Third  ")
+        self.assertEqual(holdout[0]["split"], "holdout")
+
+    def test_reject_duplicate_section(self):
+        self.rows.append(self.rows[0].copy())
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Повтор"):
+            source_sections(self.manifest, root=self.root)
+
+    def test_changed_html_after_success(self):
+        run(self.manifest, output=self.output, root=self.root)
+        before = self.output.read_bytes()
+        (self.root / "a.html").write_bytes(self.html + b" ")
+        with self.assertRaisesRegex(ValueError, "--restart"):
+            run(self.manifest, output=self.output, root=self.root, resume=True)
+        self.assertEqual(before, self.output.read_bytes())
+
+    def test_changed_locator_after_success(self):
+        run(self.manifest, output=self.output, root=self.root)
+        self.rows[0]["section_locator"] = json.dumps({"root": "div"})
+        self.save()
+        with self.assertRaisesRegex(ValueError, "--restart"):
+            run(self.manifest, output=self.output, root=self.root, resume=True)
+
+    def test_service_column(self):
+        html = """<table><tr><th>Симптом</th><th>Что проверяем</th><th>Вид работы</th><th>Цена</th></tr>
+        <tr><td>Телефон греется</td><td>Разъём</td><td>Замена контроллера</td><td>1000 руб.</td></tr></table>"""
+        rows = parse_section(html.encode(), "test", "train", "https://example.org/", "Price", {"root": "table", "start": 1})
+        self.assertEqual(rows[0]["service_name"], "Замена контроллера")
+        self.assertEqual(rows[0]["amount"], "1000")
+
+    def test_card_parts_condition_without_duration(self):
+        html = """<div><article><b>Замена камеры</b><span>30 мин</span><span>1500 руб.</span>
+        <span>Запчасти оплачиваются отдельно</span><span>Уточнить цену</span></article></div>"""
+        rows = parse_section(html.encode(), "test", "train", "https://example.org/", "Price",
+                             {"root": "div", "rows": "article"})
+        self.assertEqual(rows[0]["condition"], "Запчасти оплачиваются отдельно")
+        self.assertEqual(rows[0]["amount"], "1500")
 
 
 if __name__ == "__main__":

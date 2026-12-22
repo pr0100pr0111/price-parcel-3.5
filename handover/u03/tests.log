@@ -1,0 +1,93 @@
+test_case_example_from_task (test_parcel.ContractV1Tests.test_case_example_from_task) ... ok
+test_en_and_em_dash_range (test_parcel.ContractV1Tests.test_en_and_em_dash_range) ... ok
+test_free_has_rub_and_default_unit (test_parcel.ContractV1Tests.test_free_has_rub_and_default_unit) ... ok
+test_iphone_model_is_not_a_range (test_parcel.ContractV1Tests.test_iphone_model_is_not_a_range) ... ok
+test_missing_keeps_empty_amount_and_currency (test_parcel.ContractV1Tests.test_missing_keeps_empty_amount_and_currency) ... ok
+test_slash_variants_with_labels (test_parcel.ContractV1Tests.test_slash_variants_with_labels) ... ok
+test_slash_variants_without_labels_still_distinguishable (test_parcel.ContractV1Tests.test_slash_variants_without_labels_still_distinguishable) ... ok
+test_spaced_dash_range (test_parcel.ContractV1Tests.test_spaced_dash_range) ... ok
+test_unclosed_tr_does_not_swallow_table (test_parcel.ContractV1Tests.test_unclosed_tr_does_not_swallow_table) ... ok
+test_adjacent (test_parcel.ParserTests.test_adjacent) ... ok
+test_bad_selector (test_parcel.ParserTests.test_bad_selector) ... ok
+test_card_keeps_work_only_condition (test_parcel.ParserTests.test_card_keeps_work_only_condition) ... ok
+test_cell_variants (test_parcel.ParserTests.test_cell_variants) ... ok
+test_collection_date (test_parcel.ParserTests.test_collection_date) ... ok
+test_conditional_zero (test_parcel.ParserTests.test_conditional_zero) ... ok
+test_csv (test_parcel.ParserTests.test_csv) ... ok
+test_currency_does_not_leak (test_parcel.ParserTests.test_currency_does_not_leak) ... ok
+test_decimal (test_parcel.ParserTests.test_decimal) ... ok
+test_duplicate_between_rows (test_parcel.ParserTests.test_duplicate_between_rows) ... ok
+test_duplicate_in_row (test_parcel.ParserTests.test_duplicate_in_row) ... ok
+test_encoding (test_parcel.ParserTests.test_encoding) ... ok
+test_exact (test_parcel.ParserTests.test_exact) ... ok
+test_footnote (test_parcel.ParserTests.test_footnote) ... ok
+test_footnote_markers (test_parcel.ParserTests.test_footnote_markers) ... ok
+test_free (test_parcel.ParserTests.test_free) ... ok
+test_from (test_parcel.ParserTests.test_from) ... ok
+test_frozen_cards_inline_and_split_currency (test_parcel.ParserTests.test_frozen_cards_inline_and_split_currency) ... ok
+test_header_currency (test_parcel.ParserTests.test_header_currency) ... ok
+test_header_variants (test_parcel.ParserTests.test_header_variants) ... ok
+test_inline_fragments (test_parcel.ParserTests.test_inline_fragments) ... ok
+test_invalid_split (test_parcel.ParserTests.test_invalid_split) ... ok
+test_invalid_url_warning (test_parcel.ParserTests.test_invalid_url_warning) ... ok
+test_metadata (test_parcel.ParserTests.test_metadata) ... ok
+test_model_after_price (test_parcel.ParserTests.test_model_after_price) ... ok
+test_model_heading (test_parcel.ParserTests.test_model_heading) ... ok
+test_model_number (test_parcel.ParserTests.test_model_number) ... ok
+test_negative (test_parcel.ParserTests.test_negative) ... ok
+test_noise (test_parcel.ParserTests.test_noise) ... ok
+test_old_class (test_parcel.ParserTests.test_old_class) ... ok
+test_old_price (test_parcel.ParserTests.test_old_price) ... ok
+test_on_request (test_parcel.ParserTests.test_on_request) ... ok
+test_paid_alternative (test_parcel.ParserTests.test_paid_alternative) ... ok
+test_range (test_parcel.ParserTests.test_range) ... ok
+test_range_with_currency (test_parcel.ParserTests.test_range_with_currency) ... ok
+test_repeated_rows_not_deleted (test_parcel.ParserTests.test_repeated_rows_not_deleted) ... ok
+test_reversed_range (test_parcel.ParserTests.test_reversed_range) ... ok
+test_row_order (test_parcel.ParserTests.test_row_order) ... ok
+test_selected_table_row (test_parcel.ParserTests.test_selected_table_row) ... ok
+test_selector (test_parcel.ParserTests.test_selector) ... ok
+test_template (test_parcel.ParserTests.test_template) ... ok
+test_unit (test_parcel.ParserTests.test_unit) ... ok
+test_upper_bound_not_exact (test_parcel.ParserTests.test_upper_bound_not_exact) ... ok
+test_variants (test_parcel.ParserTests.test_variants) ... ok
+test_condition_column_for_all_variants_before_price (test_parcel.TeamStandardTests.test_condition_column_for_all_variants_before_price) ... ok
+test_conditional_free_in_name_and_price (test_parcel.TeamStandardTests.test_conditional_free_in_name_and_price) ... ok
+test_frozen_slice_and_bare_prices (test_parcel.TeamStandardTests.test_frozen_slice_and_bare_prices) ... ok
+test_marked_note_containing_price (test_parcel.TeamStandardTests.test_marked_note_containing_price) ... ok
+test_scoped_marked_and_unmarked_notes (test_parcel.TeamStandardTests.test_scoped_marked_and_unmarked_notes) ... ok
+test_unresolved_marker (test_parcel.TeamStandardTests.test_unresolved_marker) ... ok
+test_variant_labels_and_shared_note (test_parcel.TeamStandardTests.test_variant_labels_and_shared_note) ... ok
+test_card_parts_condition_without_duration (test_run_train.FinalInputsTests.test_card_parts_condition_without_duration) ... ok
+test_changed_html_after_success (test_run_train.FinalInputsTests.test_changed_html_after_success) ... [1/2] site: ok - 1 предложений
+[2/2] site: ok - 1 предложений
+ok
+test_changed_locator_after_success (test_run_train.FinalInputsTests.test_changed_locator_after_success) ... [1/2] site: ok - 1 предложений
+[2/2] site: ok - 1 предложений
+ok
+test_reject_duplicate_section (test_run_train.FinalInputsTests.test_reject_duplicate_section) ... ok
+test_service_column (test_run_train.FinalInputsTests.test_service_column) ... ok
+test_split_and_same_url (test_run_train.FinalInputsTests.test_split_and_same_url) ... ok
+test_bad_locator_and_empty_section_do_not_stop_run (test_run_train.TrainRunnerTests.test_bad_locator_and_empty_section_do_not_stop_run) ... ok
+test_changed_manifest_requires_restart (test_run_train.TrainRunnerTests.test_changed_manifest_requires_restart) ... [1/3] site0: ok - 1 предложений
+[2/3] site1: ok - 1 предложений
+[3/3] site2: ok - 1 предложений
+[1/3] site0: ok - 1 предложений
+[2/3] site1: ok - 1 предложений
+[3/3] site2: ok - 1 предложений
+ok
+test_resume_after_interrupt_and_rebuild_csv (test_run_train.TrainRunnerTests.test_resume_after_interrupt_and_rebuild_csv) ... [1/3] site0: ok - 1 предложений
+[2/3] site1: ok - 1 предложений
+[3/3] site2: ok - 1 предложений
+ok
+test_resume_retries_only_failed_section (test_run_train.TrainRunnerTests.test_resume_retries_only_failed_section) ... [1/3] site0: ok - 1 предложений
+[2/3] site1: error - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp7f9k3x4q/data/site1.html'
+[3/3] site2: ok - 1 предложений
+[2/3] site1: ok - 1 предложений
+ok
+test_train_only_and_hash_error (test_run_train.TrainRunnerTests.test_train_only_and_hash_error) ... ok
+
+----------------------------------------------------------------------
+Ran 71 tests in 0.098s
+
+OK

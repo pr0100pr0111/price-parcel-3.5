@@ -1,0 +1,173 @@
+=== Actual restart checks on U02 quality manifest ===
+
+=== baseline.log ===
+[1/22] printservis: ok - 54 предложений
+[2/22] tvoy_servis: ok - 29 предложений
+[3/22] kompyuternaya_spb: ok - 15 предложений
+[4/22] remont_telefonov_spb: ok - 14 предложений
+[5/22] remont_telefonov_spb: ok - 14 предложений
+[6/22] remont_telefonov_spb: ok - 14 предложений
+[7/22] remont_telefonov_spb: ok - 14 предложений
+[8/22] remont_telefonov_spb: ok - 14 предложений
+[9/22] usbshop44: ok - 12 предложений
+[10/22] usbshop44: ok - 11 предложений
+[11/22] ritmservice: ok - 13 предложений
+[12/22] askon55: ok - 5 предложений
+[13/22] repairmobile: ok - 8 предложений
+[14/22] click_s: ok - 21 предложений
+[15/22] click_s: ok - 16 предложений
+[16/22] kompyuternaya_spb: ok - 7 предложений
+[17/22] aiti_nn: ok - 12 предложений
+[18/22] aiti_nn: ok - 12 предложений
+[19/22] aiti_nn: ok - 16 предложений
+[20/22] astraservice: ok - 11 предложений
+[21/22] dilaxy: ok - 17 предложений
+[22/22] rabit: ok - 24 предложений
+22/22 разделов (train), 353 предложений, ошибок: 0
+
+=== stopped.log ===
+[1/22] printservis: ok - 54 предложений
+[2/22] tvoy_servis: ok - 29 предложений
+
+=== stopped_resume.log ===
+[4/22] remont_telefonov_spb: ok - 14 предложений
+[5/22] remont_telefonov_spb: ok - 14 предложений
+[6/22] remont_telefonov_spb: ok - 14 предложений
+[7/22] remont_telefonov_spb: ok - 14 предложений
+[8/22] remont_telefonov_spb: ok - 14 предложений
+[9/22] usbshop44: ok - 12 предложений
+[10/22] usbshop44: ok - 11 предложений
+[11/22] ritmservice: ok - 13 предложений
+[12/22] askon55: ok - 5 предложений
+[13/22] repairmobile: ok - 8 предложений
+[14/22] click_s: ok - 21 предложений
+[15/22] click_s: ok - 16 предложений
+[16/22] kompyuternaya_spb: ok - 7 предложений
+[17/22] aiti_nn: ok - 12 предложений
+[18/22] aiti_nn: ok - 12 предложений
+[19/22] aiti_nn: ok - 16 предложений
+[20/22] astraservice: ok - 11 предложений
+[21/22] dilaxy: ok - 17 предложений
+[22/22] rabit: ok - 24 предложений
+22/22 разделов (train), 353 предложений, ошибок: 0
+
+=== page_error.log ===
+[1/22] printservis: ok - 54 предложений
+[2/22] tvoy_servis: error - FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/b8d89399486f/final-inputs-a/compact-restart/train_copy/data/html/train/tvoy_servis/index.html'
+[3/22] kompyuternaya_spb: ok - 15 предложений
+[4/22] remont_telefonov_spb: ok - 14 предложений
+[5/22] remont_telefonov_spb: ok - 14 предложений
+[6/22] remont_telefonov_spb: ok - 14 предложений
+[7/22] remont_telefonov_spb: ok - 14 предложений
+[8/22] remont_telefonov_spb: ok - 14 предложений
+[9/22] usbshop44: ok - 12 предложений
+[10/22] usbshop44: ok - 11 предложений
+[11/22] ritmservice: ok - 13 предложений
+[12/22] askon55: ok - 5 предложений
+[13/22] repairmobile: ok - 8 предложений
+[14/22] click_s: ok - 21 предложений
+[15/22] click_s: ok - 16 предложений
+[16/22] kompyuternaya_spb: ok - 7 предложений
+[17/22] aiti_nn: ok - 12 предложений
+[18/22] aiti_nn: ok - 12 предложений
+[19/22] aiti_nn: ok - 16 предложений
+[20/22] astraservice: ok - 11 предложений
+[21/22] dilaxy: ok - 17 предложений
+[22/22] rabit: ok - 24 предложений
+21/22 разделов (train), 324 предложений, ошибок: 1
+
+=== page_error_resume.log ===
+[2/22] tvoy_servis: ok - 29 предложений
+22/22 разделов (train), 353 предложений, ошибок: 0
+
+=== repeat.log ===
+22/22 разделов (train), 353 предложений, ошибок: 0
+
+=== stale_html.log ===
+Ошибка: Сохранённый HTML изменился. Требуется --restart: SHA-256 не совпадает: /workspace/scratch/b8d89399486f/final-inputs-a/compact-restart/train_copy/data/html/train/tvoy_servis/index.html
+
+=== stale_locator.log ===
+Ошибка: Изменились входные данные или код. Требуется --restart
+
+=== stale_code.log ===
+Ошибка: Изменились входные данные или код. Требуется --restart
+
+=== verification.json ===
+{
+  "real_stop": {
+    "exit_code": -9,
+    "saved_sections": 3,
+    "saved_offers": 98,
+    "rows": 353,
+    "duplicates": 0,
+    "byte_identical": true
+  },
+  "page_error": {
+    "rows": 353,
+    "duplicates": 0,
+    "byte_identical": true,
+    "exit_code_before_resume": 1,
+    "completed_before_resume": 21,
+    "failed_before_resume": 1,
+    "offers_before_resume": 324
+  },
+  "repeat": {
+    "rows": 353,
+    "duplicates": 0,
+    "byte_identical": true
+  },
+  "stale_html": {
+    "exit_code": 1,
+    "rejected": true,
+    "unchanged": true
+  },
+  "stale_locator": {
+    "exit_code": 1,
+    "rejected": true,
+    "unchanged": true
+  },
+  "stale_code": {
+    "exit_code": 1,
+    "rejected": true,
+    "unchanged": true
+  },
+  "audit_byte_identical": true,
+  "csv_sha256": "1f73881431b5b0130d1c3c21729360a9e8ba8be9ded6fea0c84525524a9b68c0"
+}
+
+=== stopped_compare.json ===
+{
+  "baseline_rows": 353,
+  "resumed_rows": 353,
+  "missing_rows": 0,
+  "extra_rows": 0,
+  "changed_rows": 0,
+  "lost_rows": 0,
+  "added_rows": 0,
+  "duplicates_baseline": 0,
+  "duplicates_resumed": 0,
+  "identical_content": true,
+  "nonempty_baseline": true,
+  "passed": true,
+  "differences": [],
+  "baseline_sha256": "1f73881431b5b0130d1c3c21729360a9e8ba8be9ded6fea0c84525524a9b68c0",
+  "resumed_sha256": "1f73881431b5b0130d1c3c21729360a9e8ba8be9ded6fea0c84525524a9b68c0"
+}
+=== page_error_compare.json ===
+{
+  "baseline_rows": 353,
+  "resumed_rows": 353,
+  "missing_rows": 0,
+  "extra_rows": 0,
+  "changed_rows": 0,
+  "lost_rows": 0,
+  "added_rows": 0,
+  "duplicates_baseline": 0,
+  "duplicates_resumed": 0,
+  "identical_content": true,
+  "nonempty_baseline": true,
+  "passed": true,
+  "differences": [],
+  "baseline_sha256": "1f73881431b5b0130d1c3c21729360a9e8ba8be9ded6fea0c84525524a9b68c0",
+  "resumed_sha256": "1f73881431b5b0130d1c3c21729360a9e8ba8be9ded6fea0c84525524a9b68c0"
+}

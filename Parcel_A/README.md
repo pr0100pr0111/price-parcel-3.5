@@ -1,75 +1,61 @@
-# Парсер A - 1.4.2
+# Парсер A 1.4.3
 
 
 
-Извлекает услуги, цены и условия ремонта из сохранённых HTML. Работает с таблицами, списками и карточками. Результат - CSV по стандарту команды.
+Из сохранённого HTML извлекает услуги, цены и условия. Не использует сеть и gold.
 
 
 
-## Файлы
+## Установка и проверка
 
 
 
-- parcel.py - основной алгоритм.
-
-- html_reader.py - чтение HTML.
-
-- normalization.py - нормализация цен.
-
-- run_train.py - запуск и восстановление.
-
-- verify_restart.py - проверка остановки.
-
-- benchmark_a.py - замер времени и памяти.
-
-- compare_train.py - сравнение состава train.
-
-- test_*.py - тесты.
-
-
-
-## Установка и запуск
-
-
-
-Из корня проекта:
-
-
+```bash
 
 python3 -m pip install -r Parcel_A/requirements.txt
 
 python3 -m unittest discover -s Parcel_A -v
 
-
-
-Подготовьте архив и пилот по [инструкции](reports/report.md). Затем:
-
-
-
-python3 -m Parcel_A.run_train --sources "$archive_dir/data/sources.csv" --pilot "$pilot_dir/data/pilot/sections_u01.json" --output /tmp/predictions_a.csv
+```
 
 
 
-При остановке повторите команду с --resume. Для нового запуска с тем же путём используйте --restart.
+BeautifulSoup читает HTML, Soup Sieve поддерживает CSS-локаторы. Остальные импорты - стандартная библиотека Python. Корневой requirements.txt предназначен для дашборда, для A не нужен.
 
 
 
-## Результаты
+## Обычный запуск
 
 
 
-- 247 предложений, 17 общих с B train-разделов.
+```bash
 
-- Пилот 37/37, тесты 65/65.
+python3 -m Parcel_A.run_train --sources handover/u03/evaluation_sources.csv --root /path/to/unpacked/archive --split train --output /tmp/a.csv
 
-- Новый эталон: 79/79 совпадений на 6 одинаковых разделах; не оценка всего train.
-
-- После перезапуска CSV идентичен непрерывному запуску.
-
-- Holdout не запускался; окончательный общий манифест ждёт согласования.
+```
 
 
 
-[CSV](../data/predictions_a.csv) · [Отчёт](reports/report.md) · [Перезапуск](reports/restart.log) · [Тесты](reports/tests.log)
+`--split`: train по умолчанию, holdout или all. Для восстановления повторить команду с `--resume`. Новый прогон - новый выходной путь.
+
+
+
+- parcel.py - извлечение;
+
+- html_reader.py - чтение HTML;
+
+- normalization.py - цены;
+
+- run_train.py - пакетный запуск;
+
+- adapter.py - разбор одного раздела;
+
+- run_final.py - итоговый прогон с фиксацией хэшей;
+
+- verify_restart.py и test_*.py - проверки.
+
+
+
+[Итоговая сдача: команды, CSV, проверки](../handover/u03/README.md). Старые CSV и отчёты 1.4.2 сохранены для истории.
 
 

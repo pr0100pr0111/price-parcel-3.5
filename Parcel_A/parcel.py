@@ -12,7 +12,7 @@ else:
     from html_reader import extract_rows, FOOTNOTE, HEADER_NAME
     from normalization import DASHES, DASH_CLASS, CURRENCY, MISSING, clean_text, currency_code, find_prices, normalize_price
 
-VERSION = "1.4.2"
+VERSION = "1.4.3"
 
 # Обычная выгрузка (14 колонок) и дополнительные поля для проверки.
 FIELDS = "site_id split url section_name row_order service_name price_type amount amount_max currency unit condition".split()
@@ -219,8 +219,15 @@ def paid_and_free(name, cell, currency):
 
 def parse_table_row(cells, headers, currency):
     """Извлекаем предложения из одной строки таблицы."""
-    name = clean_name(cells[0]).rstrip("* ").strip()
+    name_index = 0
+    for i, header in enumerate(headers[:len(cells)]):
+        if re.fullmatch(r"(?:возможная работа|вид работы|наименование услуги|услуга)", header, re.I):
+            name_index = i
+            break
+    name = clean_name(cells[name_index]).rstrip("* ").strip()
     for i in range(1, len(cells)):
+        if i == name_index:
+            continue
         header = column_name(headers, i)
         if re.search(r"\bмодель\b", header, re.I) and not PRICE_HEADER.search(header) and cells[i]:
             name = clean_text(name + " " + cells[i])
@@ -238,9 +245,13 @@ def parse_table_row(cells, headers, currency):
         name = clean_name(FREE_REPAIR.sub("", name))
 
     for i in range(1, len(cells)):
+        if i == name_index:
+            continue
         cell = cells[i]
         header = column_name(headers, i)
         is_price = PRICE_HEADER.search(header)
+        if name_index and i < name_index and not is_price and not CONDITION_HEADER.search(header):
+            continue
 
         if CONDITION_HEADER.search(header) and not is_price:
             if cell:
@@ -343,7 +354,7 @@ def parse_block(cells):
     offers = make_offers(name, cells[i], matches, "RUB")
     conditions = []
     for text in cells[i + 1:]:
-        if re.match(r"^(?:при|без|с учетом|только|если|уточняется|состав услуги|за работу)\b", text, re.I):
+        if re.match(r"^(?:при|без|с учетом|только|если|уточняется|состав услуги|за работу|детал[ьи]|запчаст[ьи]|работа с)\b", text, re.I):
             conditions.append(text)
     for text in cells[first:i]:
         if re.search(r"\+\s*\d", text) and find_prices(text):

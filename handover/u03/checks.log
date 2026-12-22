@@ -1,0 +1,57 @@
+All 28 sections identical including order, locator, path, metadata and HTML hash.
+Coordinator lock: gold and sections SHA-256 match.
+Coordinator evaluation_sources SHA: fa25aa69dc09f4a5dcc85ca0dbddf904ba66e88c2f40cbe2375448e6a60d1e73
+U02 evaluation_sources SHA: 46c90681aca29bbbc17c8a14630532f24ce571bc308994039dc8d1d3a8c733f6
+Prior fallback SHA: dab87cd957f963b517754338e457215785d82361e257dfee76509923c89bb56a
+Benchmark queue fields: ['position', 'page_id', 'site_id', 'split', 'url', 'section_name', 'section_locator', 'archive_path', 'bytes', 'sha256', 'rows', 'first', 'last', 'stage', 'encoding', 'text_sha256']
+Corrected coordinator benchmark order verified (320 sections).
+All six frozen parser/runner files unchanged: 81d37243cb876e099573a3ac3c1aedefed1f8b5d6c1b2d41a853486c8e331e6b
+Заморозка записана и проверена: 81d37243cb876e099573a3ac3c1aedefed1f8b5d6c1b2d41a853486c8e331e6b
+[1/28] printservis: ok - 54 предложений
+[2/28] tvoy_servis: ok - 29 предложений
+[3/28] kompyuternaya_spb: ok - 15 предложений
+[4/28] remont_telefonov_spb: ok - 14 предложений
+[5/28] remont_telefonov_spb: ok - 14 предложений
+[6/28] remont_telefonov_spb: ok - 14 предложений
+[7/28] remont_telefonov_spb: ok - 14 предложений
+[8/28] remont_telefonov_spb: ok - 14 предложений
+[9/28] usbshop44: ok - 12 предложений
+[10/28] usbshop44: ok - 11 предложений
+[11/28] gostsc: ok - 18 предложений
+[12/28] ritmservice: ok - 13 предложений
+[13/28] askon55: ok - 5 предложений
+[14/28] repairmobile: ok - 8 предложений
+[15/28] helpservis: ok - 30 предложений
+[16/28] pedant: ok - 3 предложений
+[17/28] click_s: ok - 21 предложений
+[18/28] click_s: ok - 16 предложений
+[19/28] pedant: ok - 3 предложений
+[20/28] pedant: ok - 3 предложений
+[21/28] kompyuternaya_spb: ok - 7 предложений
+[22/28] aiti_nn: ok - 12 предложений
+[23/28] aiti_nn: ok - 12 предложений
+[24/28] aiti_nn: ok - 16 предложений
+[25/28] astraservice: ok - 11 предложений
+[26/28] asc: ok - 25 предложений
+[27/28] dilaxy: ok - 17 предложений
+[28/28] rabit: ok - 24 предложений
+predictions_a.csv: byte-identical to first frozen run
+predictions_a_train.csv: byte-identical to first frozen run
+predictions_a_holdout.csv: byte-identical to first frozen run
+predictions_a_audit.csv: byte-identical to first frozen run
+audit_train.csv: byte-identical to first frozen run
+audit_holdout.csv: byte-identical to first frozen run
+Формат корректен: 435 строк; это не подтверждение ручной проверки.
+Формат корректен: 353 строк; это не подтверждение ручной проверки.
+Формат корректен: 82 строк; это не подтверждение ручной проверки.
+All 320 corrected benchmark HTML section SHA-256 verified.
+Real benchmark prefix 40: sequential and 2 processes equal; offers = 689
+Errors: 0
+Заморозка записана и проверена: 81d37243cb876e099573a3ac3c1aedefed1f8b5d6c1b2d41a853486c8e331e6b
+Repeat all: all result CSV and audit identical.
+=== Actual environment ===
+beautifulsoup4==4.15.0
+soupsieve==4.1.6
+typing_extensions==4.16.0
+3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]
+Linux-6.18.64-x86_64-with-glibc2.41
