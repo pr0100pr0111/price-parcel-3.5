@@ -1,13 +1,13 @@
 import csv,json,hashlib,copy
 from pathlib import Path
 R=Path(__file__).resolve().parents[1];O=R/'reports/source_review';O.mkdir(exist_ok=True)
-if hashlib.sha256((R/'data/gold_standard.csv').read_bytes()).hexdigest()!='63d7fdef95d488d74c6288021a158353c3e0e66d179f30522e31c9a0577aa422':
+if hashlib.sha256((R/'reports/coordinator_delivery/baseline_438.csv').read_bytes()).hexdigest()!='63d7fdef95d488d74c6288021a158353c3e0e66d179f30522e31c9a0577aa422':
  raise ValueError('These source-review decisions apply only to the frozen 438-row input')
 def read(p):return list(csv.DictReader(p.open(encoding='utf-8')))
 def write(p,rows,fields=None):
  with p.open('w',encoding='utf-8',newline='') as f:
   w=csv.DictWriter(f,fieldnames=fields or list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
-gold=read(R/'data/gold_standard.csv'); candidate=copy.deepcopy(gold);changes=[];additions=[]
+gold=read(R/'reports/coordinator_delivery/baseline_438.csv'); candidate=copy.deepcopy(gold);changes=[];additions=[]
 komp='Цены — за работу. Деталь оплачивается отдельно, её стоимость согласуем до начала ремонта.'
 ritm='Цены за работы без стоимости запчастей. Итоговая сумма - после диагностики и согласования. Без НДС (УСН). Прайс актуален с 01.06.2026.'
 usb='Стоимость ремонта указана без учета запчастей. Итоговая стоимость будет зависеть от цены на запчасть'

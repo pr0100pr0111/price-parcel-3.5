@@ -31,7 +31,7 @@ def main():
     p.add_argument('--benchmarks',type=Path)
     p.add_argument('--restart',type=Path)
     p.add_argument('--gold',type=Path,default=ROOT/'data/gold_standard.csv')
-    p.add_argument('--sources',type=Path,default=ROOT/'handover/u03_coordinator/evaluation_sources.csv')
+    p.add_argument('--sources',type=Path,default=ROOT/'data/evaluation_sources.csv')
     p.add_argument('--sections',type=Path,default=ROOT/'data/sections.csv')
     a=p.parse_args()
     if a.workers<1:p.error('workers must be positive')

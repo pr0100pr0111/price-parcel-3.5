@@ -4,7 +4,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('--gold',type=Path,default=ROOT/'data/gold_standard.csv')
+p.add_argument('--gold',type=Path,default=ROOT/'reports/coordinator_delivery/baseline_438.csv')
 p.add_argument('--sources',type=Path,default=ROOT/'handover/u03_coordinator/evaluation_sources.csv')
 p.add_argument('--out',type=Path,default=ROOT/'reports/source_review')
 a=p.parse_args()

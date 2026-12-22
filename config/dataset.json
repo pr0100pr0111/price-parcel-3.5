@@ -1,15 +1,15 @@
 {
   "category": "Ремонт мобильной цифровой техники: смартфоны и планшеты",
-  "status": "coordinator_primary_inputs_frozen_review_and_owner_evidence_pending",
-  "note": "Split preserved. Current evaluation: 438 primary-confirmed offers, 28 sections on 21 URLs. Independent review incomplete; owner groups are not certified. Benchmark uses separate fixed 320-section queue; unassigned excluded.",
+  "status": "reviewed_gold_owner_evidence_pending",
+  "note": "454 confirmed; 114 independently reviewed per coordinator statement. Published operator identity verified for 8 sites; affiliation and remaining identities remain unverified. Holdout was previously viewed.",
   "sites": [
     {
       "site_id": "printservis",
       "url": "https://www.printservis.ru/id/remont_telefonov_planshety/",
       "split": "train",
-      "owner_group": "candidate:printservis",
-      "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck"
+      "owner_group": "inn:5262094485",
+      "ownership_verified": true,
+      "owner_review_status": "published_name_and_directory_crosscheck_affiliation_not_excluded"
     },
     {
       "site_id": "usbshop44",
@@ -24,8 +24,8 @@
       "url": "https://click-s.ru/",
       "split": "train",
       "owner_group": "inn:6230118576",
-      "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck"
+      "ownership_verified": true,
+      "owner_review_status": "published_identity_verified_affiliation_not_excluded"
     },
     {
       "site_id": "remont_telefonov_spb",
@@ -72,32 +72,32 @@
       "url": "https://rabit.ru/tablet/",
       "split": "train",
       "owner_group": "inn:772616657200",
-      "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck"
+      "ownership_verified": true,
+      "owner_review_status": "published_identity_verified_affiliation_not_excluded"
     },
     {
       "site_id": "astraservice",
       "url": "https://astraservice.ru/remont-planshetov/",
       "split": "train",
       "owner_group": "inn:7724492381",
-      "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck"
+      "ownership_verified": true,
+      "owner_review_status": "published_identity_verified_affiliation_not_excluded"
     },
     {
       "site_id": "ritmservice",
       "url": "https://www.ritmservice.ru/direction/telefon-remont/",
       "split": "train",
       "owner_group": "inn:5503212040",
-      "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck"
+      "ownership_verified": true,
+      "owner_review_status": "published_identity_verified_affiliation_not_excluded"
     },
     {
       "site_id": "askon55",
       "url": "https://askon55.ru/price/",
       "split": "train",
       "owner_group": "inn:5509900099",
-      "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck"
+      "ownership_verified": true,
+      "owner_review_status": "published_identity_verified_affiliation_not_excluded"
     },
     {
       "site_id": "aiti_nn",
@@ -120,8 +120,8 @@
       "url": "https://helpservis.ru/prajs-list-na-remont-telefonov-planshetov-i-navigatorov",
       "split": "holdout",
       "owner_group": "inn:245405622909",
-      "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck"
+      "ownership_verified": true,
+      "owner_review_status": "published_identity_verified_affiliation_not_excluded"
     },
     {
       "site_id": "electronik_spb",
@@ -160,8 +160,8 @@
       "url": "https://kzn.asc-rem.ru/remont-planshetov",
       "split": "holdout",
       "owner_group": "inn:616485835533",
-      "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck"
+      "ownership_verified": true,
+      "owner_review_status": "published_identity_verified_affiliation_not_excluded"
     }
   ]
 }
