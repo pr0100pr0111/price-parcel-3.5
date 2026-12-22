@@ -1,0 +1,3 @@
+﻿method,issue,site_id,split,url,section_name,row_order,service_name,price_type,amount,amount_max,currency,unit,condition,raw_text,parser_version
+A,suspicious_amount,pioneer_service,holdout,https://novosib.pioneer-service.ru/прайс-лист/,Ремонт мобильных телефонов и планшетов,14,Хранение техники,exact,50,,RUB,сутки,,Хранение техники | 50 руб/сут | 50 руб/сут | 50 руб/сут,A-2.0.0
+B,suspicious_amount,pioneer_service,holdout,https://novosib.pioneer-service.ru/прайс-лист/,Ремонт мобильных телефонов и планшетов,14,Хранение техники,exact,50,,RUB,сутки,,Хранение техники | 50 руб/сут | 50 руб/сут | 50 руб/сут,B-2.0.0

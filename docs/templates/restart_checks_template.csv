@@ -1,1 +1,1 @@
-mode,volume_pages,stopped_at_share,duplicates,losses,seconds_total,resumed_ok,notes
+mode,volume_pages,stopped_at_share,completed,method,duplicates,losses,rows,identical,continuous_sha256,resumed_sha256

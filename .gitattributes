@@ -1,2 +1,5 @@
 # Preserve the original HTTP response bytes in the HTML archive.
 data/html/** -text
+*.csv -text whitespace=cr-at-eol
+*.pdf -text
+*.py text eol=lf

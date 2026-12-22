@@ -1,0 +1,21 @@
+{
+  "gold_sha256": "34b7686f18263585a26462b0d9b26a959cf3aeb85763cdc9cc1be783786a9bd2",
+  "predictions": {
+    "A": "9f73c15f44600074a57651bb8b6f403549327d852540c4f7c1a30cff7ab21277",
+    "B": "de1db03e9ac83128e4ebcc744e6ce61515d40647d45aaa50ffa63c029c8910c9"
+  },
+  "matching": "same site, URL, section, row_order; service similarity >= 0.6; maximum cardinality; price ignored",
+  "site_success": "recall >= 0.8 and precision >= 0.9 (working criterion, not import approval)",
+  "field_denominator": "precision uses predictions, recall uses reference rows, missed fields are wrong",
+  "methods": [
+    "A",
+    "B"
+  ],
+  "gold_rows": 297,
+  "excluded": 0,
+  "warning": "Не использовать как подтверждённый результат",
+  "status": "AI_DRAFT_ONLY",
+  "pages": 23,
+  "sites": 19,
+  "fields": "All matched equal values (including equal empty fields) / total predictions or reference rows."
+}

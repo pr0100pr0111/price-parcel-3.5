@@ -1,0 +1,106 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Price Parcel · Проверка прайсов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f38;background:#f3f6f5;font:15px/1.48 system-ui,sans-serif}
+header{background:#123943;color:white;padding:18px 4vw;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:21px;margin:0 auto 0 0;letter-spacing:-.4px}small{font-size:12px;display:block;color:#567179}header small{color:#8edfc6;letter-spacing:2px;font-weight:bold}
+main{width:min(1050px,93%);margin:22px auto 60px}input,button,select{color:inherit;min-width:0;font:inherit;border:1px solid #bfd0d0;border-radius:7px;padding:10px;background:white;max-width:100%}header input{color:#163d45;max-width:185px}
+input:focus,select:focus{outline:2px solid #209478}button{cursor:pointer;font-weight:600;color:#17424a}button:hover{background:#edf5f2}
+button.go{background:#12735c;color:white;border:1px solid #12735c}button.go:hover{background:#075544}header .go{background:#a1e7c8!important;color:#083b35}
+nav,footer,.line{display:flex;flex-wrap:wrap;gap:10px;align-items:center}nav select{flex:auto}
+.card{margin-top:16px;border:1px solid #d5e0dc;border-radius:14px;background:white;padding:24px;box-shadow:0 6px 12px #16393406}
+h2{font-size:22px;margin:6px 0 12px}a{color:#146357}.pill{font-size:12px;color:#085446;background:#ddf6ee;border-radius:8px;padding:5px 9px;font-weight:700}
+blockquote{border-left:4px solid #eca951;background:#fff7e7;margin:12px 0 8px;padding:16px;font-size:17px}
+label{display:flex;flex-direction:column;gap:4px;color:#41646b;font-size:13px;font-weight:600}label input,label select{color:#112f36;font-size:15px;font-weight:400;width:100%}
+.grid{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr 1fr;gap:12px;margin:12px 0}.wide{grid-column:span 5}.four{grid-column:span 4}
+footer{padding-top:15px;border-top:1px solid #e6eceb;margin-top:18px}.flex{flex:1}
+progress{width:100%;height:10px;accent-color:#148469}#hint{color:#8c4817;font-size:14px}#msg{color:#aa381f;font-weight:600}details{margin:12px 0;color:#36535a}
+@media(max-width:720px){.grid{grid-template-columns:1fr 1fr}.wide,.four{grid-column:span 2}.card{padding:14px}nav select{width:100%}h1{width:100%}header input{max-width:100%}}
+</style>
+<header><h1><small>PRICE PARCEL　/　1.0</small>Проверка прайсов</h1><input id="author" placeholder="Твой логин" aria-label="Автор"><button class="go" id="download">Скачать CSV</button></header>
+<main><nav><select id="group" aria-label="Участник"></select><select id="pages" aria-label="Страница"></select></nav>
+<p id="info"></p><progress id="progress"></progress>
+<section class="card">
+<div class="line"><span class="pill" id="which"></span><a id="url" target="_blank" rel="noopener"></a><span class="flex"></span><span id="status"></span></div>
+<h2 id="title"></h2>
+<small>Текст сохранённой строки · сверяй с копией из архива, цены на сайте могут измениться</small><blockquote id="source"></blockquote>
+<div id="hint"></div><small id="path"></small>
+<div id="fields"></div><div class="line"><button id="add">+ Вариант</button><button id="remove">Убрать вариант</button><small>Любое изменение снимает подтверждение этой строки.</small></div>
+<p id="msg" role="status"></p><footer>
+<button id="prev">← Назад</button><button id="next">Пропустить →</button><span class="flex"></span><button class="go" id="confirm">Проверил по источнику ✓</button></footer></section>
+<details open><summary>Как проверить свою часть</summary>
+<p>Выбери назначенную группу и впиши свой логин. ИИ заполнил черновик. Сверяй название, суммы и условия, в том числе сноски. Исправляй ошибки до подтверждения. Варианты с разными суммами должны различаться названиями. Проверь каждую строку выбранной страницы. Кнопка экспорта выгружает только целые разделы текущей группы.</p>
+<p>Сохраняй порядок вариантов слева направо, сверху вниз. Для цены missing оставь суммы и валюту пустыми. Для бесплатной услуги укажи 0 RUB, для условно бесплатной добавь условие. Для диапазона нужны обе границы. Не включай срок и гарантию в цену.</p>
+<p id="save">Данные сохраняются только в этом браузере на этом устройстве. После завершения скачай CSV. Сложи CSV разных участников в review/inbox/ из архива проекта.</p></details>
+</main><script type="application/json" id="payload">PAYLOAD_HERE</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('payload').textContent), cols=data.cols, entries=data.entries;
+const store='pp-review-'+data.hash;
+let state={changes:{},ok:{},author:'',group:'all'}, pos=0, indices=[];
+try{Object.assign(state,JSON.parse(localStorage.getItem(store)||'{}'))}catch{}
+function save(){try{localStorage.setItem(store,JSON.stringify(state))}catch{$('save').textContent='Локальное сохранение отключено. Скачай CSV, прежде чем закрыть страницу.'}}
+function opt(sel,value,title){sel.add(new Option(title,value))}
+function el(tag,cl,txt){let e=document.createElement(tag);e.className=cl;e.textContent=txt;return e}
+function rows(i){return state.changes[i]||entries[i].rows}
+function selected(){return entries.map((e,i)=>i).filter(i=>state.group==='all'||entries[i].group===state.group)}
+function pages(){return [...new Set(indices.map(i=>entries[i].page))]}
+function full(p){return indices.filter(i=>entries[i].page===p).every(i=>state.ok[i])}
+function progress(){
+ const ok=indices.filter(i=>state.ok[i]), done=pages().filter(full)
+ $('info').textContent='Проверено строк '+ok.length+' из '+indices.length+'　·　Готово страниц '+done.length+' из '+pages().length+'　·　Предложений в группе '+indices.reduce((s,i)=>s+rows(i).length,0)
+ $('progress').value=ok.length/indices.length
+ $('status').textContent=state.ok[pos]?'✓ '+state.ok[pos]:'Нужно проверить'
+ $('pages').replaceChildren()
+ for(const p of pages()){const e=entries[indices.find(i=>entries[i].page===p)];opt($('pages'),p,(full(p)?'✓ ':'')+e.page+' · '+e.total+' строк')}
+ $('pages').value=entries[pos].page
+}
+function edit(){delete state.ok[pos];save();progress()}
+function draw(){
+ const e=entries[pos], r=e.rows[0]; $('msg').textContent='';progress()
+ $('source').textContent=r.raw_text;$('title').textContent=r.section_name;$('hint').textContent=e.hint||'';$('path').textContent=e.path
+ $('url').href=r.url;$('url').textContent=new URL(r.url).hostname
+ $('which').textContent=r.split+'　/　строка '+r.row_order+' из '+e.total
+ $('fields').replaceChildren()
+ const list=state.changes[pos]??=structuredClone(e.rows);
+ list.forEach((v,n)=>{
+ const grid=el('div','grid','');$('fields').append(grid)
+ for(const [k,text,c] of [['service_name','Услуга'+(list.length>1?' · вариант '+(n+1):''),'wide'],['price_type','Тип'],['amount','Цена / от'],['amount_max','До'],['currency','Валюта'],['unit','Единица'],['condition','Условие','wide']]){
+ const label=el('label',c||'',text),f=document.createElement(k==='price_type'?'select':'input');label.append(f);grid.append(label)
+ if(k==='price_type')for(let t of ['exact','from','range','free','cond_free','missing'])opt(f,t,t)
+ f.value=v[k];f.oninput=()=>{v[k]=f.value.trim();if(k==='price_type'){if(v[k]!=='range')v.amount_max='';v.currency=v[k]==='missing'?'':'RUB';if(v[k]==='missing')v.amount='';if(v[k].includes('free'))v.amount='0';draw()}edit()}
+ }
+ })
+ $('remove').disabled=list.length===1
+}
+function move(step){pos=indices[(indices.indexOf(pos)+step+indices.length)%indices.length];draw()}
+function start(){indices=selected();pos=indices.find(i=>!state.ok[i])??indices[0];draw()}
+opt($('group'),'all','Все разделы')
+for(let j=1;j<=5;j++)opt($('group'),'u0'+j,'Группа u0'+j)
+$('group').value=state.group;$('group').onchange=()=>{state.group=$('group').value;save();start()}
+$('pages').onchange=()=>{const sub=indices.filter(i=>entries[i].page===$('pages').value);pos=sub.find(i=>!state.ok[i])??sub[0];draw()}
+$('author').value=state.author;$('author').oninput=()=>{state.author=$('author').value.trim();save()}
+$('add').onclick=()=>{state.changes[pos].push({...rows(pos)[0],service_name:''});edit();draw()}
+$('remove').onclick=()=>{if(rows(pos).length>1&&confirm('Убрать последний вариант?')){state.changes[pos].pop();edit();draw()}}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1)
+$('confirm').onclick=()=>{
+ if(!/^[a-zа-яё0-9._ -]{1,48}$/i.test(state.author)||/draft|черновик|assistant/i.test(state.author)){ $('msg').textContent='Укажи свой логин вверху.';return }
+ const names=new Set()
+ for(const v of rows(pos)){
+ const t=v.price_type,num=s=>/^\d+([.,]\d+)?$/.test(s), val=s=>Number(s.replace(',','.'))
+ if(v.service_name.length<3||!v.unit||names.has(v.service_name.toLowerCase())||(t==='missing'?(v.amount||v.currency):(!num(v.amount)||v.currency!=='RUB'))||(t==='range'?(!num(v.amount_max)||val(v.amount_max)<val(v.amount)):v.amount_max)||(t.includes('free')&&val(v.amount)!==0)||(t==='cond_free'&&!v.condition)){
+ $('msg').textContent='Проверь названия вариантов, тип, сумму, единицу, валюту и условия.';return}
+ names.add(v.service_name.toLowerCase())
+ }
+ state.ok[pos]=state.author;save()
+ if(indices.every(i=>state.ok[i])){progress();$('msg').textContent='Все строки группы проверены. Скачай CSV.';return}
+ let pick=indices.slice(indices.indexOf(pos)+1).concat(indices).find(i=>!state.ok[i]);pos=pick;draw()
+}
+$('download').onclick=()=>{
+ const done=new Set(pages().filter(full))
+ if(!done.size){$('msg').textContent='Сначала проверь хотя бы один раздел полностью.';return}
+ const q=x=>'"'+String(x??'').replaceAll('"','""')+'"', lines=[cols.join(',')]
+ for(const i of indices)if(done.has(entries[i].page))for(const r of rows(i))lines.push(cols.map(k=>q(k==='labeled_by'?state.ok[i]:r[k])).join(','))
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));a.download='review_'+state.group+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ $('msg').textContent='В CSV вошло '+(lines.length-1)+' предложений из '+done.size+' полных разделов.'
+}
+start()
+</script></html>

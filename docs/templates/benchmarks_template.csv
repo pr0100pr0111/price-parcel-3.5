@@ -1,1 +1,1 @@
-volume_pages,mode,workers,seconds,peak_ram_mb,pages_per_sec,parser_version,run_date
+volume_pages,mode,seconds,peak_ram_mb,pages_per_sec

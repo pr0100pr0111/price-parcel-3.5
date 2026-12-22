@@ -1,1 +1,1 @@
-error_id,site_id,url,row_order,method,error_type,raw_text,gold_answer,method_answer,root_cause,import_impact,review_status
+error_id,site_id,url,row_order,method,error_type,raw_text,gold_answer,method_answer,root_cause,import_impact,review_status,parser_version
