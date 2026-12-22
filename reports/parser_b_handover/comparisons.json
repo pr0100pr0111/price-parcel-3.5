@@ -1,0 +1,67 @@
+{
+  "environment": {
+    "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.1",
+    "logical_cpu": 8,
+    "physical_cpu": 8,
+    "ram_bytes": 8589934592,
+    "memory_method": "peak sampled sum of RSS of parent and descendants, 10 ms interval"
+  },
+  "sources_sha256": "1111c58ab0efcd422bf8a3051d29ea51e2e1a238ff78bb03a5e10b6cd2026513",
+  "actual_train_pages": 16,
+  "synthetic_volumes": [
+    50,
+    150,
+    300
+  ],
+  "sequential_vs_parallel": {
+    "16": {
+      "identical": true,
+      "rows": 224,
+      "duplicates": 0,
+      "missing_rows": 0,
+      "sha256": "b5ee5105a08b0b17228e1cd9eea5f16054418ed85e75f49343352f724f86adcf"
+    },
+    "50": {
+      "identical": true,
+      "rows": 737,
+      "duplicates": 0,
+      "missing_rows": 0,
+      "sha256": "be6483614ade343210cbdc283bd2091de53c79373463f25985fe60ac17bde915"
+    },
+    "150": {
+      "identical": true,
+      "rows": 2142,
+      "duplicates": 0,
+      "missing_rows": 0,
+      "sha256": "76a8a0aaea3f859d8aaa29f155a25490333477e774f8a4d30922d497c4ffd53c"
+    },
+    "300": {
+      "identical": true,
+      "rows": 4219,
+      "duplicates": 0,
+      "missing_rows": 0,
+      "sha256": "1be2a310bf84c04c151dd5125c7117124548102cbe3df29325755671aedf112c"
+    }
+  },
+  "restart_checks": {
+    "signal": "SIGKILL",
+    "saved_before_restart": 1,
+    "stop_and_resume": {
+      "identical": true,
+      "rows": 224,
+      "duplicates": 0,
+      "missing_rows": 0,
+      "sha256": "b5ee5105a08b0b17228e1cd9eea5f16054418ed85e75f49343352f724f86adcf"
+    },
+    "page_error_exit_code": 2,
+    "saved_with_page_error": 15,
+    "page_error_and_retry": {
+      "identical": true,
+      "rows": 224,
+      "duplicates": 0,
+      "missing_rows": 0,
+      "sha256": "b5ee5105a08b0b17228e1cd9eea5f16054418ed85e75f49343352f724f86adcf"
+    }
+  }
+}

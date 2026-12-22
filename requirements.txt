@@ -3,3 +3,4 @@ streamlit>=1.50.0 # нужен параметр width="stretch" у таблиц,
 pandas>=2.0.0
 
 beautifulsoup4>=4.12
+psutil>=5.9

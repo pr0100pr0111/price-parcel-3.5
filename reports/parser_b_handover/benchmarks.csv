@@ -1,0 +1,9 @@
+volume_pages,mode,workers,seconds,peak_ram_mb,pages_per_sec,peak_processes,dataset
+16,sequential,1,0.717,49.17,22.31,1,real_train
+16,multiprocess,2,0.578,130.75,27.7,4,real_train
+50,sequential,1,1.756,58.78,28.47,1,synthetic_repeats
+50,multiprocess,2,1.198,153.14,41.72,4,synthetic_repeats
+150,sequential,1,5.003,60.45,29.98,1,synthetic_repeats
+150,multiprocess,2,3.083,147.27,48.65,4,synthetic_repeats
+300,sequential,1,10.126,62.64,29.63,1,synthetic_repeats
+300,multiprocess,2,6.25,157.39,48.0,4,synthetic_repeats

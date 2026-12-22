@@ -167,6 +167,8 @@ def main():
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--volumes", type=int, nargs="+", default=[50, 150, 300])
     args = parser.parse_args()
+    if args.workers < 2 or any(volume < 1 for volume in args.volumes):
+        parser.error("Нужны минимум два рабочих процесса и положительные объёмы")
     args.out.mkdir(parents=True)
     source = args.sources.resolve()
     actual_pages = sum(row["split"] == "train" and row["section_status"] == "frozen_v1"
@@ -178,8 +180,10 @@ def main():
             source, args.out / f"input-{pages}" / "sources.csv", pages,
         )[0]
         sequential, measurement = timed_run(current, args.out, f"sequential-{pages}", 1, pages)
+        measurement["dataset"] = "real_train" if pages == actual_pages else "synthetic_repeats"
         measurements.append(measurement)
         parallel, measurement = timed_run(current, args.out, f"parallel-{pages}", args.workers, pages)
+        measurement["dataset"] = "real_train" if pages == actual_pages else "synthetic_repeats"
         measurements.append(measurement)
         same = compare(sequential, parallel)
         assert same["identical"] and same["duplicates"] == 0

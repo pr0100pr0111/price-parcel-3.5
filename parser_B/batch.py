@@ -110,6 +110,18 @@ def initialize(checkpoint, pages):
 
 def run(args, parser):
     pages = list(parse_tables.archive_pages(args, parser))
+    if args.pilot:
+        # A и Б используют одинаковый ключ. Пилот уточняет локатор для того же HTML.
+        sections = {(page[2], page[1], page[4]): page for page in pages}
+        if len(sections) != len(pages):
+            raise ValueError("Манифест содержит дубли по сайту, URL и разделу")
+        for page in parse_tables.pilot_pages(args.pilot):
+            key = page[2], page[1], page[4]
+            previous = sections.get(key)
+            if previous is not None and previous[-1] != page[-1]:
+                raise ValueError(f"Разные версии HTML одного раздела: {key}")
+            sections[key] = page
+        pages = list(sections.values())
     if not pages:
         raise ValueError("Манифест не содержит согласованных train-разделов")
     keys = [(site, url, section) for _, url, site, _, section, *_ in pages]
@@ -141,11 +153,14 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--sources", type=Path)
     source.add_argument("--manifest", type=Path)
+    parser.add_argument("--pilot", type=Path, help="Дополнительные train-разделы click_s")
     parser.add_argument("--state", required=True, type=Path, help="SQLite-файл контрольных точек")
     parser.add_argument("--output", type=Path, default=Path("predictions_b.csv"))
     parser.add_argument("--workers", type=int, default=1)
-    parser.set_defaults(split="train", pilot=None, html_file=None, url=None, site_id=None, section_name="")
+    parser.set_defaults(split="train", html_file=None, url=None, site_id=None, section_name="")
     args = parser.parse_args()
+    if args.pilot and not args.sources:
+        parser.error("--pilot используется вместе с --sources")
     if args.workers < 1:
         parser.error("--workers должен быть положительным")
     if args.output.resolve() == args.state.resolve():

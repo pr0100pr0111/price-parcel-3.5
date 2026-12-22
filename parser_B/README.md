@@ -31,12 +31,26 @@ python3 -m parser_B.batch --sources "$archive_dir/data/sources.csv" \
 При остановке контрольные точки остаются на диске. При завершении CSV
 собирается в порядке манифеста и заменяется целиком.
 
+## Общий рабочий набор A и Б
+
+Для воспроизведения текущего сравнения A и Б добавьте пилотные разделы
+координатора. При совпадении сайта, URL, раздела и SHA-256 берётся локатор
+из пилота. Для этой выборки укажите отдельный файл состояния.
+
+```bash
+pilot_dir="$(mktemp -d)"
+git archive origin/u01-evaluation data/pilot/sections_u01.json data/raw/click_s.html |
+  tar -xf - -C "$pilot_dir"
+python3 -m parser_B.batch --sources "$archive_dir/data/sources.csv" \
+  --pilot "$pilot_dir/data/pilot/sections_u01.json" --workers 2 \
+  --state common-train.sqlite3 --output predictions_b.csv 2>common-train.jsonl
+```
+
 ## Замеры и проверка возобновления
 
 ```bash
-python3 -m pip install psutil
 python3 -m parser_B.benchmark --sources "$archive_dir/data/sources.csv" \
-  --out measurements --workers 4 --volumes 50 150 300
+  --out measurements --workers 2 --volumes 50 150 300
 ```
 
 Используйте новую папку `--out`. Замер сравнивает два режима на реальном
@@ -47,7 +61,15 @@ train и на увеличенных манифестах. Для увеличе
 учитываться в нескольких RSS. Замер включает запуск Python, запись
 контрольных точек и выгрузку CSV.
 
+Пакетный запуск использует блокировку `fcntl.flock`, а проверка остановки —
+`SIGKILL` для группы процессов. Эти команды рассчитаны на macOS и Linux.
+На Windows используйте WSL. Обычный разбор через `parse_tables.py`
+блокировку `fcntl` не использует.
+
 Сценарии восстановления используют реальный train. Один прогон
 прерывается SIGKILL после сохранения раздела. В другом один HTML временно
 отсутствует. После восстановления входа неполный прогон продолжается с
 тем же состоянием. Итоги сравниваются с непрерывным запуском.
+
+Проверенный прогон с двумя рабочими процессами и журналы сохранены в
+[reports/parser_b_handover](../reports/parser_b_handover/README.md).
