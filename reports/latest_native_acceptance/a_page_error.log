@@ -1,0 +1,18 @@
+[1/17] printservis: ok - 54 предложений
+[2/17] usbshop44: error - FileNotFoundError: [Errno 2] No such file or directory: '/Users/osama/Documents/Codex/2026-12-06/x20/work/audit-a142-restart/train_copy/data/html/train/usbshop44/index.html'
+[3/17] click_s: ok - 16 предложений
+[4/17] remont_telefonov_spb: ok - 14 предложений
+[5/17] kompyuternaya_spb: ok - 15 предложений
+[6/17] repairmobile: ok - 16 предложений
+[7/17] dilaxy: ok - 3 предложений
+[8/17] tvoy_servis: ok - 5 предложений
+[9/17] rabit: ok - 25 предложений
+[10/17] astraservice: ok - 11 предложений
+[11/17] ritmservice: ok - 13 предложений
+[12/17] askon55: ok - 5 предложений
+[13/17] aiti_nn: ok - 12 предложений
+[14/17] quantumservice: ok - 7 предложений
+[15/17] usbshop44: ok - 11 предложений
+[16/17] kompyuternaya_spb: ok - 7 предложений
+[17/17] click_s: ok - 21 предложений
+16/17 train-разделов, 235 предложений, ошибок: 1
