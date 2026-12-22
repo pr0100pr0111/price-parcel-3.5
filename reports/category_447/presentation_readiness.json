@@ -1,0 +1,56 @@
+{
+  "files": {
+    "gold": {
+      "path": "reports/category_447/gold_447.csv",
+      "sha256": "e16a1f0160032b7484d7ca37edbf71bee0af64065a8e6402d4e500aecc2656b9"
+    },
+    "pred_a": {
+      "path": "reports/category_447/predictions_a.csv",
+      "sha256": "810e67eb5a2cc052a9ecb06b2d8cc750f4b614c3beba929df61b19813fbb879e"
+    },
+    "pred_b": {
+      "path": "reports/category_447/predictions_b.csv",
+      "sha256": "bda060ce7190020c8b4fe9a9acd2bbecd284f9952064c378739942efbad3bc7c"
+    },
+    "review": {
+      "path": "reports/category_447/review_verification.json",
+      "sha256": "0ad6a0a20312bb8b8a942d8ff388c98e0b518dda0804f8721fde7359c2ac36e5"
+    },
+    "sources": {
+      "path": "reports/category_447/evaluation_sources_447.csv",
+      "sha256": "097caaeb778e6440172404175eafb75563db789ea1510675a7ad7a3963d6e9bf"
+    },
+    "big_archive": {
+      "path": "data/archive_320.zip",
+      "sha256": "2416b133f82eadde41e115c62bede76cfb734d18311b1724c66e6a41e4960b33"
+    },
+    "report_md": {
+      "path": "reports/final_report.md",
+      "sha256": "d007b4c291de301acff9b810905726a9547e24327259fc4abc23f1fbb4ecede8"
+    },
+    "report_pdf": {
+      "path": "Price_Parcel_отчет.pdf",
+      "sha256": "3e555eb87eb36e9783d3395c14bf864681c603785ef64ce12c347d03b72d2ed5"
+    },
+    "slides_pdf": {
+      "path": "Price_Parcel_защита.pdf",
+      "sha256": "a24a6275290338af0f566fdac1f2ed909198583c6cb73f08f5fc1a7d4449eb07"
+    }
+  },
+  "category_offer_count": 447,
+  "reviewed_category_count": 113,
+  "methods": "A1.4.3/B1.2.0",
+  "core_tests": 56,
+  "A_tests": 71,
+  "B_tests": 3,
+  "dashboard_smoke": 4,
+  "category_dashboard_test": true,
+  "collector_offline_restart_pages": 326,
+  "formal_final_ready": false,
+  "remaining": [
+    "owner identity / affiliation",
+    "formal final projection support",
+    "open PR with reviewer"
+  ],
+  "slides_pushed": false
+}
