@@ -1,0 +1,20 @@
+{
+  "gold_sha256": "63d7fdef95d488d74c6288021a158353c3e0e66d179f30522e31c9a0577aa422",
+  "predictions": {
+    "regex": "fd668ca19e3e542065cd5db5718ba17a81b9f0ef485309d79b4dd394599f35df",
+    "html": "bda060ce7190020c8b4fe9a9acd2bbecd284f9952064c378739942efbad3bc7c"
+  },
+  "matching": "same site, URL, section, row_order; lock exact names; remaining similarity >= 0.6 and maximum cardinality; price ignored",
+  "site_success": "recall >= 0.8 and precision >= 0.9 (working criterion, not import approval)",
+  "field_denominator": "field precision = correct / all predicted rows; field recall = correct / all gold rows; empty valid field values count as values; missed/extra rows reduce recall/precision",
+  "final_evaluation": false,
+  "final_evidence": null,
+  "strict_contract": true,
+  "methods": [
+    "html",
+    "regex"
+  ],
+  "gold_rows": 438,
+  "excluded": 0,
+  "warning": "One annotated site/section is not a final independent evaluation. Error reasons require human review."
+}

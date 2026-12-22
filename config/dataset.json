@@ -1,7 +1,7 @@
 {
   "category": "Ремонт мобильной цифровой техники: смартфоны и планшеты",
-  "status": "category_and_split_agreed_contract_pending",
-  "note": "Команда согласовала категорию и распределение 14/6. Контракт v1.0 находится на утверждении; независимость выборки подтверждается после проверки владельцев и шаблонов.",
+  "status": "coordinator_primary_inputs_frozen_review_and_owner_evidence_pending",
+  "note": "Split preserved. Current evaluation: 438 primary-confirmed offers, 28 sections on 21 URLs. Independent review incomplete; owner groups are not certified. Benchmark uses separate fixed 320-section queue; unassigned excluded.",
   "sites": [
     {
       "site_id": "printservis",

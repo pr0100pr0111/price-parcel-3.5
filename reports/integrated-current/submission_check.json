@@ -1,0 +1,36 @@
+{
+  "automated_checks_passed": false,
+  "issues": [
+    "missing_or_empty:review_source",
+    "missing_or_empty:review_manifest",
+    "missing_or_empty:review_coord",
+    "missing_or_empty:review_u05",
+    "missing_or_empty:evaluation_manifest",
+    "missing_or_empty:metrics_by_site",
+    "missing_or_empty:metrics_summary",
+    "missing_or_empty:errors_catalog",
+    "missing_or_empty:slides"
+  ],
+  "file_sha256": {
+    "gold": "63d7fdef95d488d74c6288021a158353c3e0e66d179f30522e31c9a0577aa422",
+    "dataset": "a6c97b2b09d377d8caf5eddfffcb4345598acc934279069734fd474524719c10",
+    "sources": "1d0351ba0a22725e97d88d841a779122cacb54e7d17edfd6786dcba3d785ac44",
+    "sections": "9ef5aa0776e8c2187c3cc69f94d14de059040ab863f123766da990f88612a685",
+    "prediction_a": "fd668ca19e3e542065cd5db5718ba17a81b9f0ef485309d79b4dd394599f35df",
+    "prediction_b": "bda060ce7190020c8b4fe9a9acd2bbecd284f9952064c378739942efbad3bc7c",
+    "benchmarks": "71947eabe410aec2c0d2de3923083baeb10838f36d180a85d9ea42b296d655de",
+    "restart": "e31753615706aba6dd1787e6fc9117481c685c016f71789bb9a6b33c4352bd27",
+    "report": "acc0edf4fec952a8f48abe3de858ae5bbc16f2dd54504308ba6d995acd4f2d3c",
+    "dashboard": "0147c26cb68b6fc8e59f63004d3220c585d94577081c398a999a5df96d9997c7",
+    "requirements": "467e28e80e0b5350bb7a3152546c88b800afb6f0b230b07b77cf1298ea85f0db",
+    "readme": "908926fc79e4c28059818756d0229182b4fa887968e549de133e3bec78e64656"
+  },
+  "required_manual_checks": [
+    "Big Data: реальные объёмы, одинаковое окружение, память всех процессов, объяснение замеров",
+    "Минимум 15 актуальных ошибок: достоверные причины и последствия",
+    "Доказательства владельцев и история использования holdout",
+    "Чистая установка всего проекта, дашборд, содержательный отчёт и готовые слайды",
+    "Открытый PR в main, biqiboqi с write и назначением ревьюером"
+  ],
+  "note": "Pass is not approval of scientific conclusions or human participation. Nothing deleted or changed."
+}

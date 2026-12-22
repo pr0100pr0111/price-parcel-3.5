@@ -1,0 +1,83 @@
+{
+  "input_lock_sha256": "be35289e8831be5b58bb4175b31e4e1718ccddb2687f92e5562fc403fcc0fb0e",
+  "reference_queue_sha256": "6bf055f88661ae0031f0a40434539f508d0df86b552bdb712b2bd2462fb6707c",
+  "snapshot_commits": {
+    "u01-evaluation": "4bf2fe3640ccb51ebf1fc601e27f9fadc86e1bbe",
+    "u02_archive": "84abd4bd8f6d9f4e247c03f70275bd070eeb93bc",
+    "parcel_a": "a8bf35da62db6a122baa10c51410214f8d08ec89",
+    "parse_b": "81e9e139f92d813d379c44b1a39015fe85719ac7",
+    "u05-dashboard": "a1b744b7c06ced396c02a859e4f37c7dd8d4e607"
+  },
+  "input_files": {
+    "data/benchmark_sources.csv": {
+      "expected": "d07691613aab4b0f2bff6a960a66bf22488becb9a9ba007a2a38edfbe63a84f2",
+      "actual": "977652076541f0f0d196f626319c5344d5c8e76e6a1eca30fd3457c0b5daf6ae"
+    },
+    "data/benchmark_queue.csv": {
+      "expected": "6bf055f88661ae0031f0a40434539f508d0df86b552bdb712b2bd2462fb6707c",
+      "actual": "ea38a130a804ee6a264f4246bf07235c9422ddd4fc4bb6b12a1dc68db5cb101e"
+    },
+    "data/sections.csv": {
+      "expected": "9ef5aa0776e8c2187c3cc69f94d14de059040ab863f123766da990f88612a685",
+      "actual": "9ef5aa0776e8c2187c3cc69f94d14de059040ab863f123766da990f88612a685"
+    },
+    "data/gold_standard.csv": {
+      "expected": "9a966ea0ec95e332edaad4975f783b016708bdf15439f3b628e2ba2f7ee111bb",
+      "actual": "9a966ea0ec95e332edaad4975f783b016708bdf15439f3b628e2ba2f7ee111bb"
+    },
+    "data/evaluation_sources.csv": {
+      "expected": "fa25aa69dc09f4a5dcc85ca0dbddf904ba66e88c2f40cbe2375448e6a60d1e73",
+      "actual": "46c90681aca29bbbc17c8a14630532f24ce571bc308994039dc8d1d3a8c733f6"
+    }
+  },
+  "html_hashes_verified": 320,
+  "evaluation": {
+    "sections": 28,
+    "urls": 21,
+    "splits": {
+      "train": 22,
+      "holdout": 6
+    }
+  },
+  "benchmark": {
+    "sections": 320,
+    "splits": {
+      "holdout": 138,
+      "train": 182
+    }
+  },
+  "parser_versions": {
+    "A": "1.4.3",
+    "B": "1.2.0"
+  },
+  "code_b": {
+    "parser_B/batch.py": "b108ba7afda800e41a7a5e03ae1a9aefe8d4d6091addf81142ca1f6a03f33139",
+    "parser_B/benchmark.py": "b3ce10a084c3166c29e07ae1a482b903183a03e10bf14ca5bc7da8ec48557b57",
+    "parser_B/canonical.py": "ea834f42f1d8943b17c2b5adb00cd047ad9844e6ab2d84afeb7f4f48ca523199",
+    "parser_B/final_benchmark.py": "5101672f396b1a9c88283e73900ab3114e2f141e8cc769d6afda45ca1798bfdf",
+    "parser_B/final_verify.py": "0f39a94ff00b52d6213c7828928018510ced563969ce64c784ca380898f4d66f",
+    "parser_B/parse_tables.py": "2d0c9164de594d19cfec6867f78aecdcb1690f04cd7a55f48304567b5867af54",
+    "parser_B/test_parse_tables.py": "53944bbde3d268f8580091f0c24d4977538fe59db5fd7580787e73f3ea6d8bf5",
+    "Parcel_A/normalization.py": "92347eb89e0a4cdb4cc3d2842eae37c06affe9f0170ab01838d5faee1f8fb5cb"
+  },
+  "code_a": {
+    "Parcel_A/adapter.py": "c36c0d0e2514fd4f36db0343114645a926dc2adbeb9a38571a9f6dceb855f857",
+    "Parcel_A/html_reader.py": "eee771dc23fe0af8daa9b09e9b0d857fbda9ca6f5fbaabeee369f03917abb7b8",
+    "Parcel_A/normalization.py": "92347eb89e0a4cdb4cc3d2842eae37c06affe9f0170ab01838d5faee1f8fb5cb",
+    "Parcel_A/parcel.py": "2c09efd7ca5370a3d5329cf505818630d9b7387549a6481030af6fcabbbdd30d",
+    "Parcel_A/run_final.py": "13e0070c331b8b470dcc495f56dc68ec337514c1a6e7cb921368ac59f40ae428",
+    "Parcel_A/run_train.py": "94ca800b87ec934a80d769803402ae5be51e3e6d2669d301b0052abf6613a240",
+    "Parcel_A/test_parcel.py": "ab8a6656e7c340d92baafd9864ffe49a5301580c5a01fa63c698984e49a802e3",
+    "Parcel_A/test_run_train.py": "f7420eb63dcdd6a365697c5f5a4795c2a1a030dd8365a00c08b35be08a06ee42",
+    "Parcel_A/verify_restart.py": "82dd837522618586c17c7b890facefddf25e3e3cedf890d5fc1f68678f5d1cca"
+  },
+  "environment": {
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.16",
+    "packages": {
+      "beautifulsoup4": "4.15.0",
+      "soupsieve": "4.1.6",
+      "psutil": "7.2.2"
+    }
+  }
+}

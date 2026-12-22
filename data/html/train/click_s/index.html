@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<!--[if lt IE 7 ]><html class="ie ie6" lang="en"> <![endif]-->
+<!--[if IE 7 ]><html class="ie ie7" lang="en"> <![endif]-->
+<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!-->
+<html lang="ru">
+<!--<![endif]-->
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- <meta name="viewport" content="width=980"> -->
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="Клик сервис предоставляет услуги по ремонту любой компьютерной техники в городе Рязани и Рязанской области">
+    <meta name="keywords" content="Ремонт компьютеров в Рязани, ремонт ноутбуков Рязань, ремонт планшетов Рязань, ремонт телефонов Рязань, замена экрана Рязань, заправка картриджей Рязань">
+<meta name="yandex-verification" content="b5f98506cc0fa1d5" />
+    <link rel="shortcut icon" href="img/ico/fav.png" type="image/x-icon">
+    <!-- fansybox -->
+    <link rel="stylesheet" href="libs/fancybox/jquery.fancybox.css" type="text/css" media="screen" />
+    <!-- /fansybox -->
+    <title>Клик-сервис</title>
+    <!-- Bootstrap -->
+    <link href="css/bootstrap.css" rel="stylesheet">
+    <!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.1/css/font-awesome.min.css"> -->
+    <link rel="stylesheet" href="css/screen.css">
+<link rel="image_src" href="https://click-s.ru/img/images/Click-logo.svg" />
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+</head>
+
+<body>
+    <!-- modal thanks -->
+    <div class="my-modal-thanks" id="myThanks">
+        <h3 class="modal-thanks-h3">Спасибо за заявку!</h3>
+        <p class="modal-thanks-p">Мы вскоре свяжемся с Вами!</p>
+    </div>
+    <!-- /modal thanks -->
+    <!-- modal -->
+    <div class="my_modal_window" id="myModal">
+        <form action="mail.php" method="post" class="modal_form my_form  transition">
+            <input type="hidden" name="project_name" value="Клик-сервис">
+            <input type="hidden" name="form_subject" value="Письмо с сайта Клик-сервис (заказ обратного звонка)">
+            <h1 class="header_form_h1">Для обратной связи <span>заполните форму</span></h1>
+            <p class="btn-center">
+                <input type="text" name="Имя" placeholder="Ваше имя" class="form_input form_input_name" required>
+            </p>
+            <p class="btn-center">
+                <input type="tel" name="Телефон" placeholder="Ваш телефон" class="form_input form_input_phone" required>
+            </p>
+            <!-- <p class="btn-center">
+                <input type="email" name="E-mail" placeholder="Ваш-email " class="form_input form_input_mail">
+            </p> -->
+            <p class="btn-center">
+                <textarea name="Описание проблемы" placeholder="Описание проблемы"></textarea>
+            </p>
+            <p class="btn-center">
+                <button type="submit" class="submit_btn scr1_order_btn transition">Заказать сейчас</button>
+            </p>
+        </form>
+    </div>
+    <!-- /modal -->
+    <!-- modal -->
+    <div class="my_modal_window" id="myModal2">
+        <form action="mail.php" method="post" class="modal_form my_form  transition">
+            <input type="hidden" name="project_name" value="Клик-сервис">
+            <input type="hidden" name="form_subject" value="Письмо с сайта Клик-сервис (кнопка - Оставить заявку)">
+            <h1 class="header_form_h1">Для заявки <span>заполните форму</span></h1>
+            <p class="btn-center">
+                <input type="text" name="Имя" placeholder="Ваше имя" class="form_input form_input_name" required>
+            </p>
+            <p class="btn-center">
+                <input type="tel" name="Телефон" placeholder="Ваш телефон" class="form_input form_input_phone" required>
+            </p>
+            <p class="btn-center">
+                <input type="email" name="E-mail" placeholder="Ваш-email " class="form_input form_input_mail">
+            </p>
+            <p class="btn-center">
+                <input type="text" name="Дата" placeholder="Дата" class="form_input form_input_time">
+            </p>
+            <p class="btn-center">
+                <input type="text" name="Время" placeholder="Удобное время" class="form_input form_input_time">
+            </p>
+            <p class="btn-center">
+                <textarea name="Описание проблемы" placeholder="Описание проблемы"></textarea>
+            </p>
+            <p class="master_quote">*Вызов мастера возможен не позднее, чем за 3 часа</p>
+            <p class="btn-center">
+                <button type="submit" class="submit_btn scr1_order_btn transition">Оставить</button>
+            </p>
+        </form>
+    </div>
+    <!-- /modal -->
+    <!-- container-fluid -->
+    <div class="container-fluid" id="top" data-top="0">
+        <a href="#top" class="scroll_btn scroll_top_btn fixed transition">
+            <span class="transition"></span>
+        </a>
+        <!-- top line -->
+        <div class="row top_line">
+            <div class="container">
+                <div class="row">
+                    <div class="top_line_wrapper">
+                        <div class="top_line_content">
+                            <div class="logo transition">
+                                <div class="hidden_phone transition">
+                                    <p><a href="tel:+74912513282">(4912) 51 32 82</a></p>
+                                </div>
+                                <div class="logo_inner transition">
+                                    <a href="#top" class="scroll_btn"></a>
+                                    <p><img src="img/images/Click-logo.svg" alt="logo"></p>
+                                </div>
+                            </div>
+                            <!-- /logo -->
+                            <a href="javascript:void(0)" class="transition hidden_trigger"></a>
+                            <div class="logo_descr">
+                                <p><span>Ремонт компьютерной</span> техники</p>
+                            </div>
+                            <!-- /descr -->
+                            <div class="top_location">
+                                <img src="img/ico/top_pin.png" alt="pin">
+                                <p><span>ул. Первомайский проспект, 37</span> (цокольный этаж)</p>
+                            </div>
+                            <!-- /location -->
+                            <div class="top_phones">
+                                <img src="img/ico/top_phone.png" alt="ico">
+                                <p>Единый номер</p>
+                                <p>(4912) <b>51 32 82</b></p>
+                            </div>
+                            <!-- /top phones -->
+                            <a href="#myModal" class="transition top_callback fancybox">Обратный звонок</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- navigation -->
+            <div class="nav_list_wrapper transitions fixed">
+                <div class="container">
+                    <div class="row">
+                        <ul class="nav_list" id="navigation">
+                            <li>
+                                <a href="#repair" class="transition">Ремонт & цены</a>
+                            </li>
+                            <li>
+                                <a href="#phones" class="transition">Телефоны</a>
+                            </li>
+                            <li>
+                                <a href="#pads" class="transition">Планшеты</a>
+                            </li>
+                            <li>
+                                <a href="#psandlaptops" class="transition">Компьютеры и ноутбуки</a>
+                            </li>
+                            <li>
+                                <a href="#printers" class="transition">Принтеры и картриджи</a>
+                            </li>
+                            <li>
+                                <a href="#screentwo" class="transition">Вызов мастера</a>
+                            </li>
+                            <li>
+                                <a href="#contacts" class="transition">Контакты</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- /navigation -->
+        </div>
+        <!-- /top line -->
+        <!-- screen1 -->
+        <div class="row screen1">
+            <div class="container">
+                <div class="row">
+                    <h1 class="scr1_h1">Рязань, Первомайский проспект, 37 51-32-82</h1>
+                    <div class="scr1_blocks">
+                        <!-- block -->
+                        <div class="scr1_block">
+                            <div class="scr1_block_inner">
+                                <img src="img/scr1/1.png" alt="ico">
+                                <p>80% заказов мы выполняем <span>в течение 1 дня</span></p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="scr1_block">
+                            <div class="scr1_block_inner">
+                                <img src="img/scr1/2.png" alt="ico">
+                                <p>Наши мастера приедут <span>в удобное для Вас время</span></p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="scr1_block">
+                            <div class="scr1_block_inner">
+                                <img src="img/scr1/3.png" alt="ico">
+                                <p>Мы бесплатно предоставим <span>замену вашему телефону</span> на время ремонта</p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="scr1_block">
+                            <div class="scr1_block_inner">
+                                <img src="img/scr1/4.png" alt="ico">
+                                <p>Мы не берем деньги <span>за скорость</span></p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="scr1_block">
+                            <div class="scr1_block_inner">
+                                <img src="img/scr1/5.png" alt="ico">
+                                <p>Виртуальные мастера решат <span>проблемы с компьютером</span> удаленно</p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="scr1_block">
+                            <div class="scr1_block_inner">
+                                <img src="img/scr1/6.png" alt="ico">
+                                <p>Дружелюбные мастера <span>отличаются умом</span> и сообразительностью</p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                    </div>
+                    <!-- /blocks -->
+                    <h2 class="scr1_h2">Мы чиним, а не просто меняем запчасти</h2>
+                    <a href="#myModal2" class="transition scr1_order_btn fancybox"> Оставить заявку</a>
+                    <a href="#repair" class="scroll_btn scr1_scroll transition">
+                        <span class="down_link transition down_link1"></span>
+                        <span class="down_link transition down_link2"></span>
+                        <span class="down_link transition down_link3"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- /screen2 -->
+        <!-- servises_block -->
+        <div class="row servises_block">
+            <div class="container">
+                <div class="row">
+                    <h2 class="main_title" id="repair" data-top="80">Ремонт & цены</h2>
+                    <div class="s_blocks">
+                        <!-- block -->
+                        <a href="#phones" class="s_block transition scroll_btn">
+                            <div class="s_block_ico">
+                                <p><img src="img/sblocks/1.png" alt="img"></p>
+                            </div>
+                            <div class="s_block_title transition">
+                                <p>Телефоны</p>
+                            </div>
+                        </a>
+                        <!-- /block -->
+                        <!-- block -->
+                        <a href="#pads" class="s_block transition scroll_btn">
+                            <div class="s_block_ico">
+                                <p><img src="img/sblocks/2.png" alt="img"></p>
+                            </div>
+                            <div class="s_block_title transition">
+                                <p>Планшеты</p>
+                            </div>
+                        </a>
+                        <!-- /block -->
+                        <!-- block -->
+                        <a href="#psandlaptops" class="s_block transition scroll_btn">
+                            <div class="s_block_ico">
+                                <p><img src="img/sblocks/3.png" alt="img"></p>
+                            </div>
+                            <div class="s_block_title transition">
+                                <p>Ноутбуки</p>
+                            </div>
+                        </a>
+                        <!-- /block -->
+                        <!-- block -->
+                        <a href="#psandlaptops" class="s_block transition scroll_btn">
+                            <div class="s_block_ico">
+                                <p><img src="img/sblocks/6.png" alt="img"></p>
+                            </div>
+                            <div class="s_block_title transition">
+                                <p>Компьютеры</p>
+                            </div>
+                        </a>
+                        <!-- /block -->
+                        <!-- block -->
+                        <a href="#printers" class="s_block transition scroll_btn">
+                            <div class="s_block_ico">
+                                <p><img src="img/sblocks/4.png" alt="img"></p>
+                            </div>
+                            <div class="s_block_title transition">
+                                <p>Картриджи</p>
+                            </div>
+                        </a>
+                        <!-- /block -->
+                        <!-- block -->
+                        <a href="#printers" class="s_block transition scroll_btn">
+                            <div class="s_block_ico">
+                                <p><img src="img/sblocks/5.png" alt="img"></p>
+                            </div>
+                            <div class="s_block_title transition">
+                                <p>Принтеры</p>
+                            </div>
+                        </a>
+                        <!-- /block -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /servises_block -->
+        <!-- screen3 -->
+        <div class="row screen3">
+            <div class="container">
+                <div class="row">
+                    <h2 class="main_title" id="phones" data-top="80">Ремонт телефонов</h2>
+                    <div class="hover_blocks">
+                        <!-- block -->
+                        <div class="hover_block">
+                            <div class="hover_block_table transition">
+                                <img src="img/scr3/1.png" alt="img">
+                                <p>Ремонт телефона от двух часов</p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="hover_block">
+                            <div class="hover_block_table transition">
+                                <img src="img/scr3/2.png" alt="img">
+                                <p>Мы не берем деньги за скорость
+                                </p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="hover_block">
+                            <div class="hover_block_table transition">
+                                <img src="img/scr3/3.png" alt="img">
+                                <p>Мы не нарушаем обещанных сроков ремонта, если дело долгое — мы сразу вам об этом сообщим
+                                </p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="hover_block">
+                            <div class="hover_block_table transition">
+                                <img src="img/scr3/4.png" alt="img">
+                                <p>Мы бесплатно предоставим замену вашему телефону на время ремонта </p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="hover_block">
+                            <div class="hover_block_table transition">
+                                <img src="img/scr3/5.png" alt="img">
+                                <p>Мы даем гарантию на наши работы</p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="hover_block">
+                            <div class="hover_block_table transition">
+                                <img src="img/scr3/6.png" alt="img">
+                                <p>В нашем договоре есть пункт о конфиденциальности ваших данных</p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="hover_block">
+                            <div class="hover_block_table transition">
+                                <img src="img/scr3/7.png" alt="img">
+                                <p>Работаем на оборудовании, которое делает ремонт «кнопочных» телефонов дешевым</p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="hover_block">
+                            <div class="hover_block_table transition">
+                                <img src="img/scr3/8.png" alt="img">
+                                <p>Мы чиним даже «китайцев» и реплики</p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                    </div>
+                    <!-- /hover blocks -->
+                    <div class="scr3_service_container clearfix">
+                        <div class="scr3_service_img_wrapper">
+                            <div class="scr3_service_img"><img src="img/scr3/smart.png" alt="img"></div>
+                        </div>
+                        <div class="scr3_service_blocks_wrapper">
+                            <div class="scr3_service_blocks_title">
+                                <p>Спектр услуг:</p>
+                            </div>
+                            <div class="scr3_service_blocks">
+                                <!-- block -->
+                                <div class="scr3_service_block">
+                                    <div class="scr3_sb_text_container">
+                                        <div class="scr3_sb_text_title">
+                                            <p>Перепрошивка</p>
+                                        </div>
+                                        <div class="scr3_sb_text">
+                                            <p>
+                                                <!-- содержимое энергонезависимой памяти компьютера или цифрового вычислительного  -->
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- /block -->
+                                <!-- block -->
+                                <div class="scr3_service_block">
+                                    <div class="scr3_sb_text_container">
+                                        <div class="scr3_sb_text_title">
+                                            <p>Замена запчастей</p>
+                                        </div>
+                                        <div class="scr3_sb_text">
+                                            <p>
+                                                <!-- содержимое энергонезависимой памяти компьютера или цифрового вычислительного  -->
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- /block -->
+                                <!-- block -->
+                                <div class="scr3_service_block">
+                                    <div class="scr3_sb_text_container">
+                                        <div class="scr3_sb_text_title">
+                                            <p>Перепайка запчастей</p>
+                                        </div>
+                                        <div class="scr3_sb_text">
+                                            <p>
+                                                <!-- содержимое энергонезависимой памяти компьютера или цифрового вычислительного  -->
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- /block -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /blocks -->
+                    <div class="table_block_container">
+                        <div class="hidden_tables">
+                            <!-- table -->
+                            <div class="table_wrapper">
+                                <table class="table my_table ">
+                                    <thead>
+                                        <tr>
+                                            <th>Услуга</th>
+                                            <th>Стоимость</th>
+                                            <th>Приблизительное время</th>
+                                           
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+	                                    <tr>
+		                                    <td>Диагностика</td>
+		                                    <td>бесплатно</td>
+		                                    <td>от 1 до 2 часов</td>
+                                        <tr>
+                                            <td>Замена дисплейного модуля</td>
+                                            <td>1100* р.</td>
+                                            <td>от 1 часа</td>
+                                            
+                                        </tr>
+                                        <tr>
+                                            <td>Замена тачскрина</td>
+                                            <td>1100* р.</td>
+                                            <td>от 1 часа</td>
+                                        
+                                        </tr>
+                                        <tr>
+                                            <td>Замена матрицы</td>
+                                            <td>1500* р.</td>
+                                            <td>от 2 часов</td>
+                                        </tr>
+                                        
+                                        <tr>
+                                            <td>Замена стекла дисплея (переклейка)</td>
+                                            <td>от 1500 р.</td>
+                                            <td>от 3 часов</td>
+                                        </tr>
+                                       
+                                        <tr>
+                                            <td>Замена разъема питания</td>
+                                            <td>1000* р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена разъема сим-карты</td>
+                                            <td>1300* р.</td>
+                                            <td>от 2 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена аккумулятора</td>
+                                            <td>от 500 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена динамика</td>
+                                            <td>от 500 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена микрофона</td>
+                                            <td>от 500 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена разъема наушников</td>
+                                            <td>от 500 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена камеры</td>
+                                            <td>от 800 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена корпуса</td>
+                                            <td>от 1100 р.</td>
+                                            <td>от 2 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена шлейфов</td>
+                                            <td>от 600 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Ремонт кнопок</td>
+                                            <td>от 500 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Чистка динамика/микрофона/разъема наушников</td>
+                                            <td>от 300 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Чистка от влаги</td>
+                                            <td>от 500 р.</td>
+                                            <td>от 3 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Пайка элементов на плате</td>
+                                            <td>от 500 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Компонентный ремонт платы</td>
+                                            <td>от 1500 р.</td>
+                                            <td>от 3 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Сброс пароля/графического ключа</td>
+                                            <td>от 800 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Прошивка ОС</td>
+                                            <td>от 1000 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- /table -->
+                            <div class="apple_ico">
+                                <img src="img/images/apple.png" alt="img">
+                            </div>
+                            <!-- table -->
+                            <div class="table_wrapper">
+                                <table class="table my_table ">
+                                    <tbody>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 4/4s (копия)</td>
+                                            <td>1400 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 5/5s/5c/SE (копия)</td>
+                                            <td>1700 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 5/5s/5c/SE (оригинал)</td>
+                                            <td>2400 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 6 (копия)</td>
+                                            <td>1900 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 6 (оригинал)</td>
+                                            <td>2900 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 6 Plus (копия)</td>
+                                            <td>2300 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 6 Plus (оригинал)</td>
+                                            <td>4900 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 6s (копия)</td>
+                                            <td>2300 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 6s (оригинал)</td>
+                                            <td>3100 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 6s Plus (копия)</td>
+                                            <td>2600 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 6s Plus (оригинал)</td>
+                                            <td>4700 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 7 (копия)</td>
+                                            <td>2300 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 7 (оригинал)</td>
+                                            <td>4500 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 7 Plus (копия)</td>
+                                            <td>2600 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 7 Plus (оригинал)</td>
+                                            <td>5700 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 8 (копия)</td>
+                                            <td>2500 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 8 (оригинал)</td>
+                                            <td>4900 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 8 Plus (копия)</td>
+                                            <td>2900 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone 8 Plus (оригинал)</td>
+                                            <td>5500 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone X (tft-копия)</td>
+                                            <td>4900 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone X (oled)</td>
+                                            <td>6500 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                         <tr>
+                                            <td>Замена дисплейного модуля Iphone X (High quality)</td>
+                                            <td>10500 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone X (ориг ref)</td>
+                                            <td>15500 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone X (оригинал)</td>
+                                            <td>19800 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone XR (копия)</td>
+                                            <td>7000 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone XR (оригинал)</td>
+                                            <td>10600 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone Xs (копия)</td>
+                                            <td>14000 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone Xs (oled-копия)</td>
+                                            <td>15000 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone Xs (оригинал)</td>
+                                            <td>28000 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone Xs Max (oled)</td>
+                                            <td>15000 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>                                   
+                                        <tr>
+                                            <td>Замена дисплейного модуля Iphone Xs Max (ориг ref)</td>
+                                            <td>20900 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена стекла дисплея (переклейка)</td>
+                                            <td>от 1000 р. </td>
+                                            <td>от 3 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена аккумулятора</td>
+                                            <td>от 800 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена разъема питания</td>
+                                            <td>от 800 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена динамика</td>
+                                            <td>от 800 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена микрофона</td>
+                                            <td>от 800 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена камеры</td>
+                                            <td>от 800 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена разъема наушников</td>
+                                            <td>от 800 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена корпуса</td>
+                                            <td>от 1100 р. </td>
+                                            <td>от 2 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена шлейфов</td>
+                                            <td>от 800 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Ремонт кнопок</td>
+                                            <td>от 500 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Чистка динамика/микрофона/разъема наушников</td>
+                                            <td>от 300 р. </td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Чистка от влаги</td>
+                                            <td>от 500 р.</td>
+                                            <td>от 3 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Пайка элементов на плате</td>
+                                            <td>от 500 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Компонентный ремонт платы</td>
+                                            <td>от 1500 р.</td>
+                                            <td>от 3 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Ремонт модема</td>
+                                            <td>от 3000 р.</td>
+                                            <td>от 1 дня</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Сброс пароля</td>
+                                            <td>от 800 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Прошивка ОС</td>
+                                            <td>от 1000 р.</td>
+                                            <td>от 1 часа</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- /table -->
+                            <div class="scr3_table_descr">
+                                <p>*Указана стоимость работ без стоимости запчасти.</p>
+                            </div>
+                            <p>
+                            </p>
+                            <div class="scr7_top_block_text">
+	                            <center><p><a href="phones.html"><b>Подробнее</b></a></p></center>
+                        </div>
+                        </div>
+                        
+                        <a href="javascript:void(0)" class="scr4_btn table_btn under_servise_btn transition"><span>Прайс-лист на ремонт телефонов</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /screen3 -->
+        <!-- screen4 -->
+        <div class="row screen4">
+            <div class="container">
+                <div class="row">
+                    <h2 class="main_title" id="pads" data-top="80">Ремонт планшетов</h2>
+                    <div class="hover_blocks">
+                        <!-- block -->
+                        <div class="hover_block">
+                            <div class="hover_block_table transition">
+                                <img src="img/scr4/1.png" alt="img">
+                                <p>Ремонт планшета от двух часов</p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="hover_block">
+                            <div class="hover_block_table transition">
+                                <img src="img/scr4/2.png" alt="img">
+                                <p>Мы не берем деньги за скорость
+                                </p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="hover_block">
+                            <div class="hover_block_table transition">
+                                <img src="img/scr4/3.png" alt="img">
+                                <p>Мы не нарушаем обещанных сроков ремонта, если дело долгое — мы сразу вам об этом сообщим
+                                </p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="hover_block">
+                            <div class="hover_block_table transition">
+                                <img src="img/scr4/4.png" alt="img">
+                                <p>В нашем договоре есть пункт о конфиденциальности ваших данных</p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="hover_block">
+                            <div class="hover_block_table transition">
+                                <img src="img/scr4/5.png" alt="img">
+                                <p>Мы даем гарантию на наши работы</p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="hover_block">
+                            <div class="hover_block_table transition">
+                                <img src="img/scr4/6.png" alt="img">
+                                <p>Мы чиним даже «китайцев» и реплики</p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                    </div>
+                    <!-- /hover blocks -->
+                    <div class="scr4_servise_block">
+                        <div class="scr4_sb_img_wrapper">
+                            <div class="scr4_sb_img"><img src="img/scr4/img.png" alt="img"></div>
+                        </div>
+                        <div class="scr4_sb_container">
+                            <div class="scr4_sb_title">
+                                <p>Спектр услуг:</p>
+                            </div>
+                            <div class="scr4_sb_blocks">
+                                <!-- block -->
+                                <div class="scr4_sb_block">
+                                    <div class="scr3_sb_text_container">
+                                        <div class="scr3_sb_text_title">
+                                            <p>Перепрошивка</p>
+                                        </div>
+                                        <div class="scr3_sb_text">
+                                            <p>
+                                                <!-- содержимое энергонезависимой памяти компьютера или цифрового вычислительного  -->
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- /block -->
+                                <!-- block -->
+                                <div class="scr4_sb_block">
+                                    <div class="scr3_sb_text_container">
+                                        <div class="scr3_sb_text_title">
+                                            <p>Замена запчастей</p>
+                                        </div>
+                                        <div class="scr3_sb_text">
+                                            <p>
+                                                <!-- содержимое энергонезависимой памяти компьютера или цифрового вычислительного  -->
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- /block -->
+                                <!-- block -->
+                                <div class="scr4_sb_block">
+                                    <div class="scr3_sb_text_container">
+                                        <div class="scr3_sb_text_title">
+                                            <p>Перепайка запчастей</p>
+                                        </div>
+                                        <div class="scr3_sb_text">
+                                            <p>
+                                                <!-- содержимое энергонезависимой памяти компьютера или цифрового вычислительного  -->
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- /block -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /block -->
+                    <div class="table_block_container">
+                        <div class="hidden_tables">
+                            <div class="table_wrapper">
+                                <table class="table my_table ">
+                                    <thead>
+                                        <tr>
+                                            <th>Услуга</th>
+                                            <th>Стоимость</th>
+                                            <th>Приблизительное время</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+	                                    <tr>
+		                                    <td>Диагностика</td>
+		                                    <td>Бесплатно</td>
+		                                    <td>от 1 до 2 часов</td>
+	                                    </tr>
+                                        <tr>
+                                            <td>Замена аккумулятора*</td>
+                                            <td>500/700 р.
+	                                            <div class="scr2_table_desct2"><p>                      (с применением спец. инструмента/с полной разборкой устройства)</p></div>
+                                            </td>
+                                            <td>от 1 до 2 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена тачскрина*</td>
+                                            <td>1400/1800 р.
+	                                                                  <div class="scr2_table_desct2">
+	                                            <p>(без расклейки дисплея/с расклейкой)</p></div>
+                                            </td>
+                                            <td>от 3 до 24 часов</td>
+                                        </tr>
+                                         <tr>
+                                            <td>Замена дисплейного модуля/матрицы*</td>
+                                            <td>1400/1800 р.
+	                                     
+                                            </td>
+                                            <td>от 3 до 24 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена разъема питания*</td>
+                                            <td>1000 р.</td>
+                                            <td>от 2 до 4 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена сенсорного стекла iPad*</td>
+                                            <td>1500 р.</td>
+                                            <td>24 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена динамика*</td>
+                                            <td>500 р.</td>
+                                            <td>от 2 до 4 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена корпуса*</td>
+                                            <td>1100/1400 р.
+	                                            <div class="scr2_table_desct2">
+	                                            <p>(без расклейки/с расклейкой)</p></div>
+                                            </td>
+                                            <td>от 2 до 4 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Замена разъема сим-карты*</td>
+                                            <td>1300 р.</td>
+                                            <td>24 часа</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Компонентный ремонт платы*</td>
+                                            <td>1000 - 4000р. </td>
+                                            <td>от 1 до 14 дней</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Перепрошивка</td>
+                                            <td>800/1000 р.
+	                                            <div class="scr2_table_desct2">
+	                                            <p>(простая/сложная)</p> </div>                                           </td>
+                                            <td>24 часа</td>
+                                        </tr>
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="scr3_table_descr">
+                                <p>*Указана стоимость работ без стоимости запчасти.</p>
+                            </div>
+                            <p>
+                            </p>
+                            <div class="scr7_top_block_text">
+	                            <center><p><a href="notes.html"><b>Подробнее</b></a></p></center>
+                        </div>
+                        </div>
+                        <a href="javascript:void(0)" class="scr4_btn table_btn transition"><span>Прайс-лист на ремонт планшетов</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /screen4 -->
+        <!-- screen5 -->
+        <div class="row screen5">
+            <div class="container">
+                <div class="row">
+                    <h2 class="main_title" id="psandlaptops" data-top="80">Ремонт компьютеров и ноутбуков</h2>
+                    <div class="scr5_top_block">
+                        <div class="scr5_top_side">
+                            <!-- block -->
+                            <div class="scr5_tb_block">
+                                <img src="img/scr5/1.png" alt="ico">
+                                <p>Ремонт материнской платы и другие аппаратные работы</p>
+                            </div>
+                            <!-- /block -->
+                            <!-- block -->
+                            <div class="scr5_tb_block">
+                                <img src="img/scr5/2.png" alt="ico">
+                                <p>Установка операционной системы</p>
+                            </div>
+                            <!-- /block -->
+                            <!-- block -->
+                            <div class="scr5_tb_block">
+                                <img src="img/scr5/3.png" alt="ico">
+                                <p>Программный ремонт</p>
+                            </div>
+                            <!-- /block -->
+                            <!-- block -->
+                            <div class="scr5_tb_block">
+                                <img src="img/scr5/4.png" alt="ico">
+                                <p>Удаление вирусов, рекламных баннеров, блокировщиков</p>
+                            </div>
+                            <!-- /block -->
+                            <!-- block -->
+                            <div class="scr5_tb_block">
+                                <img src="img/scr5/5.png" alt="ico">
+                                <p>Апгрейд вашего компьютера или ноутбука </p>
+                            </div>
+                            <!-- /block -->
+                        </div>
+                        <div class="scr5_top_side">
+                            <div class="scr5_img_wrapper">
+                                <div class="scr5_img"><img src="img/scr5/laptop.png" alt="img"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /scr5_top_block -->
+                    <!-- scr5_block -->
+                    <div class="scr5_block_wrapper clearfix">
+                        <div class="scr5_block_img">
+                            <img src="img/scr5/pc.png" alt="img">
+                        </div>
+                        <div class="scr5_block">
+                            <div class="scr5_block_title">
+                                <p>Виртуальный мастер</p>
+                            </div>
+                            <div class="scr5_block_inners">
+                                <!-- block -->
+                                <div class="scr5_block_inner">
+                                    <p>Удалить вирусы</p>
+                                </div>
+                                <!-- /block -->
+                                <!-- block -->
+                                <div class="scr5_block_inner">
+                                    <p>Рекламные баннеры <span>(если компьютер</span> не заблокирован)</p>
+                                </div>
+                                <!-- /block -->
+                                <!-- block -->
+                                <div class="scr5_block_inner">
+                                    <p><span>Установить и</span> настроить программы</p>
+                                </div>
+                                <!-- /block -->
+                            </div>
+                        </div>
+                        <div class="scr5_block scr5_block_right">
+                            <div class="scr5_block_title">
+                                <p>Решим проблемы удаленно* </p>
+                            </div>
+                            <div class="scr5_block_inners">
+                                <!-- block -->
+                                <div class="scr5_block_inner">
+                                    <p>Поможем установить <span>программу удаленного</span> доступа по телефону</p>
+                                </div>
+                                <!-- /block -->
+                                <!-- block -->
+                                <div class="scr5_block_inner">
+                                    <p>Разберемся с любым <span>вирусом на вашем</span> компьютере </p>
+                                </div>
+                                <!-- /block -->
+                                <!-- block -->
+                                <div class="scr5_block_inner">
+                                    <p>Проведем программный <span>ремонт, установку</span> и настройку программ</p>
+                                </div>
+                                <!-- /block -->
+                            </div>
+                            <div class="scr5_block_descr">
+                                <p>*Оказание услуги возможно только при загруженной операционной системе и наличии доступа к интернету.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /scr5_block -->
+                    <div class="table_block_container">
+                        <div class="hidden_tables">
+                            <div class="my_tabs_wrapper">
+                                <ul class="nav nav-tabs inner-nav-tabs my_tabs" id="myTabInner">
+                                    <li class="active">
+                                        <a href="#in1" data-toggle="tab" class="transition">
+                                            <p>Компьютеры</p>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#in2" data-toggle="tab" class="transition">
+                                            <p>Ноутбуки</p>
+                                        </a>
+                                    </li>
+                                </ul>
+                                <div class="tab-content inner-tab-content">
+                                    <div class="tab-pane fade in active" id="in1">
+                                        <div class="table_wrapper">
+                                            <table class="table my_table ">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Услуга</th>
+                                                        <th>Стоимость</th>
+                                                        <th>Приблизительное время</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+	                                                <tr>
+		                                                <td>Первичная диагностика</td>
+		                                                <td>бесплатно</td>
+		                                                <td>до 10 минут</td>
+	                                                </tr>
+			                                                
+                                                    <tr>
+                                                        <td>Диагностика комплектующих (за штуку)</td>
+                                                        <td>200 р.</td>
+                                                        <td>от 10 до 40 мин.</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Комплексная диагностика компьютера</td>
+                                                        <td>400 р.</td>
+                                                        <td>от 1 до 2 часов</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Профилактика системного блока (удаление загрязнений, замена термопасты)</td>
+                                                        <td>1500 р.</td>
+                                                        <td>от 20 до 40 мин.</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Замена комплектующих с последующей диагностикой*</td>
+                                                        <td>500 р.</td>
+                                                        <td>от 20 мин. до 2 часов </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Ремонт мониторов*</td>
+                                                        <td>1500 — 2200 р.</td>
+                                                        <td>от 1 до 2 дней</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Установка операционной системы**</td>
+                                                        <td>700 р.</td>
+                                                        <td>от 1 до 3 часов</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Установка антивируса**</td>
+                                                        <td>300 р.</td>
+                                                        <td>30 мин.</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Установка пакета вспомогательных программ**</td>
+                                                        <td>400 р.</td>
+                                                        <td>30 мин.</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Проверка на вирусы</td>
+                                                        <td>600р. </td>
+                                                        <td>от 1 до 2 часов</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Сохранение данных (1 Гб) </td>
+                                                        <td>40 р.</td>
+                                                        <td>от 1 до 3 часов</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Удаление вируса "вымогателя"- блокировщика системы</td>
+                                                        <td>500/800 р.
+	                                                        <div class="scr2_table_desct2"><p>(до Windows 7/Windows 8 и выше)</p></div>
+                                                        </td>
+                                                        <td>От 10 мин. до 1 часа</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="in2">
+                                        <div class="table_wrapper">
+                                            <table class="table my_table ">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Услуга</th>
+                                                        <th>Стоимость</th>
+                                                        <th>Приблизительное время</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Замена разбитого экрана (матрицы)*</td>
+                                                        <td>1200 р.</td>
+                                                        <td>от 20 мин. до 3 часов </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Ремонт материнской платы ноутбука на компонентном уровне</td>
+                                                        <td>2000 - 7000 р.</td>
+                                                        <td>от 1 до 14 дней </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Профилактика, чистка ноутбука от пыли, замена термопасты </td>
+                                                        <td>1500 р.</td>
+                                                        <td>от 1 до 3 часов</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Замена клавиатуры*</td>
+                                                        <td>300/600/900 р.
+	                                                        <div class="scr2_table_desct2"><p>(без разборки/с частичной разборкой/с полной разборкой)</p></div>
+                                                        </td>
+                                                        <td>от 1 до 3 часов</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>
+                                                            Замена разъема питания*</td>
+                                                        <td>1400 р.</td>
+                                                        <td>от 1 до 3 часов</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Замена системы охлаждения *</td>
+                                                        <td>1000 р.</td>
+                                                        <td>24 часа</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Ремонт разъемов USB*</td>
+                                                        <td>1300 р.</td>
+                                                        <td>от 1 до 2 дней </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Ремонт корпуса*</td>
+                                                        <td>1000 - 2000 р.</td>
+                                                        <td>от 1 до 14 дней </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Замена петель крышки экрана (матрицы)*</td>
+                                                        <td>1000/1500 р.
+	                                                       <div class="scr2_table_desct2"> <p>(замена 1-ой петли/замена 2-х петель)</p></div>
+	                                                        </td>
+                                                        <td>24 часа</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Ремонт шлейфа экрана (матрицы)*</td>
+                                                        <td>1000 - 1500 р.</td>
+                                                        <td>от 1 до 2 дней </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Замена жесткого диска (HDD)*</td>
+                                                        <td>300/1300 р.
+	                           <div class="scr2_table_desct2">                             <p>(без разборки/с разборкой)</p></div>
+                                                        </td>
+                                                        <td>24 часа</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Замена дисковода (ODD)*</td>
+                                                        <td>400 р.</td>
+                                                        <td>24 часа</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Установка операционной системы**</td>
+                                                        <td>700 р. </td>
+                                                        <td>от 1 до 3 часов</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Установка антивируса** </td>
+                                                        <td>300 р.</td>
+                                                        <td>30 мин.</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Установка пакета вспомогательных программ**</td>
+                                                        <td>400р.</td>
+                                                        <td>30 мин.</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Проверка на вирусы</td>
+                                                        <td>600р.</td>
+                                                        <td>от 1 до 2 часов</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Сохранение данных (1 Гб) </td>
+                                                        <td>40р.</td>
+                                                        <td></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Удаление вируса "вымогателя"- блокировщика системы</td>
+                                                        <td>500/800 р.
+	                                                        <div class="scr2_table_desct2"><p>(до Windows 7/Windows 8 и выше)</p></div>
+                                                        </td>
+                                                        <td>От 10 мин. до 1 часа</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- / -->
+                            <div class="scr3_table_descr mb20">
+                                <p>*Указана стоимость работ без стоимости запчасти.</p>
+                                <p>**Мастера Клик сервиса работают с программами, распространяемыми бесплатно, либо с лицензионных носителей клиента.</p>
+                            </div>
+                            <p>
+                            </p>
+                            <div class="scr7_top_block_text">
+	                            <center><p><a href="computers.html"><b>Подробнее</b></a></p></center>
+                        </div>
+                        </div>
+                        <a href="javascript:void(0)" class="scr4_btn table_btn scr5_btn   transition"><span>Прайс-лист на ремонт компьютеров и ноутбуков</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /screen5 -->
+        <!-- screen6 -->
+        <div class="row screen6">
+            <div class="container">
+                <div class="row">
+                    <h2 class="scr6_title">Вызов мастера:</h2>
+                    <ul class="scr6_list">
+                        <li><span>1.</span> <b>Оставьте заявку</b> с адресом по телефону <b><i>(4912) 51 32 82</i></b></li>
+                        <li><span>2.</span> Ждите — скоро у вас будут гости!</li>
+                    </ul>
+                    <div class="scr6_service_promisse">
+                        <p>Заберем в ремонт вашу технику бесплатно! <i>Выезд мастера и диагностика – 300р (входит в стоимость ремонта). Доставка техники клиенту – 200р</i></p>
+                    </div>
+                    <a href="#myModal2" class="scr6_btn transition fancybox"> Оставить заявку</a>
+                </div>
+            </div>
+        </div>
+        <!-- /screen6 -->
+        <!-- screen7 -->
+        <div class="row screen7">
+            <div class="container">
+                <div class="row">
+                    <h2 class="main_title" id="printers" data-top="80">Принтеры и картриджи</h2>
+                    <div class="scr7_top_blocks">
+                        <div class="scr7_top_block scr7_top_block1">
+                            <div class="scr7_top_block_text">
+                                <p>Производителям принтеров выгодно, чтобы мы из года в год потребляли все больше и больше новых картриджей: на многих устройствах установлены защитные чипы, запрещающие его перезаправку. </p>
+                                <p>Стоимость нового картриджа в несколько раз превышает перезаправку старого, поэтому команда Клик-сервиса готова помочь вам сэкономить. </p>
+                                <p>Если на устройстве установлен защитный чип, запрещающий перезаправку картриджа, это не значит, что вам придется тратить деньги на новый. </p>
+                            </div>
+                            <div class="scr7_slogan">
+                                <p>Команда Клик-сервиса готова помочь сэкономить. </p>
+                            </div>
+                            <div class="scr7_list_title">
+                                <p>Также мы отремонтируем сломанный картридж в сжатые сроки: </p>
+                            </div>
+                            <ul class="scr7_list">
+                                <li>замена фоторецептора
+                                </li>
+                                <li>магнитного вала </li>
+                                <li>дозирующего лезвия</li>
+                            </ul>
+                        </div>
+                        <div class="scr7_top_block scr7_top_block2">
+                            <div class="scr7_top_block_img_wrapper">
+                                <div class="scr7_top_block_img"><img src="img/scr7/1.png" alt="img"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /blocks -->
+                    <div class="scr7_block_wrapper">
+                        <div class="scr7_block_img">
+                            <img src="img/images/cart.jpg" alt="img">
+                        </div>
+                        <div class="scr7_block_content">
+                            <h3>Заправка картриджей*</h3>
+                            <p>Наши мастерские оснащены новейшим оборудованием, которое позволяет быстро произвести перезаправку любого картриджа фирм Samsung, HP, Canon, Xerox и Brother.</p>
+                            <p>Специалисты <b>Клик-сервиса</b> используют только проверенные и оригинальные тонеры, что значительно увеличивает долговечность картриджей, не влияя на качество печати.</p>
+                        </div>
+                    </div>
+                    <!-- /scr7_block_wrapper -->
+                    <div class="table_block_container">
+                        <div class="hidden_tables">
+                            <div class="table_wrapper">
+                                <table class="table my_table cart_table">
+                                    <thead>
+                                        <tr>
+                                            <th>Услуга</th>
+                                            <th>Стоимость</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Перепрошивка принтера </td>
+                                            <td>от 2000 р.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Ремонт картриджей </td>
+                                            <td>от 500 р.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Заправка картриджей HP</td>
+                                            <td>от 400 р.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Заправка картриджей Canon</td>
+                                            <td>от 400 р.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Заправка картриджей Xerox</td>
+                                            <td>от 500 р.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Заправка картриджей Samsung</td>
+                                            <td>от 500 р.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Заправка картриджей Вrother</td>
+                                            <td>от 500 р.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="scr3_table_descr">
+                                <p>*Стоимость заправки картриджа зависит от модели и необходимого ресурса печати страниц.</p>
+                            </div>
+                            <p>
+                            </p>
+                            <div class="scr7_top_block_text">
+	                            <center><p><a href="printers.html"><b>Подробнее</b></a></p></center>
+                        </div>
+                        </div>
+                        <a href="javascript:void(0)" class="scr4_btn table_btn  transition"><span>Прайс-лист на ремонт принтеров и картриджей</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /screen1 -->
+        <!-- screen2 -->
+        <div class="row screen2">
+            <div class="container">
+                <div class="row">
+                    <div class="scr2_img_wrapper">
+                        <div class="scr2_img">
+                            <img src="img/scr2/cable.jpg" alt="img">
+                        </div>
+                    </div>
+                    <h2 class="main_title" id="screentwo" data-top="80">Вызов мастера на дом</h2>
+                    <div class="scr2_title_blocks">
+                        <!-- block -->
+                        <div class="scr2_title_block scr2_title_block1">
+                            <div class="scr2_title_block_inner">
+                                <img src="img/scr2/ico1.png" alt="img">
+                                <p><span>В удобное для Вас время</span> Наши мастера ходят в гости с 9:00 до 21:00</p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                        <!-- block -->
+                        <div class="scr2_title_block">
+                            <div class="scr2_title_block_inner">
+                                <img src="img/scr2/ico2.png" alt="img">
+                                <p><span>Куда не ходят маршрутки</span> Мы доберемся до вас в любой точке Рязанской области</p>
+                            </div>
+                        </div>
+                        <!-- /block -->
+                    </div>
+                    <!-- /blocks -->
+                    <div class="scr2_blocks">
+                        <div class="scr2_side_block scr2_left_blocks">
+                            <!-- block -->
+                            <div class="scr2_sb top_img_sb">
+                                <div class="scr2_sb_text">
+                                    <div class="scr2_sb_text_content">
+                                        <div class="scr2_sb_title">
+                                            <p>Проще не бывает: </p>
+                                        </div>
+                                        <ul class="scr2_sb_list">
+                                            <li>оставьте заявку с адресом по телефону <b>(4912) 51 32 82</b></li>
+                                            <li>ждите — скоро у вас будут гости!</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="scr2_sb_img">
+                                    <img src="img/scr2/1.jpg" alt="img">
+                                </div>
+                            </div>
+                            <!-- /block -->
+                            <!-- block -->
+                            <div class="scr2_sb">
+                                <div class="scr2_sb_text">
+                                    <div class="scr2_sb_text_content">
+                                        <div class="scr2_sb_title">
+                                            <p>В домашних условиях:</p>
+                                        </div>
+                                        <ul class="scr2_sb_list">
+                                            <li>установка операционной системы</li>
+                                            <li>программный ремонт</li>
+                                            <li>удаление вирусов, рекламных баннеров, блокировщиков</li>
+                                            <li>настройка роутеров</li>
+                                            <li>замена комплектующих</li>
+                                            <li>апгрейд компьютера или ноутбука</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="scr2_sb_img">
+                                    <img src="img/scr2/2.jpg" alt="img">
+                                </div>
+                            </div>
+                            <!-- /block -->
+                        </div>
+                        <!-- /left_block -->
+                        <div class="scr2_side_block scr2_right_block">
+                            <!-- block -->
+                            <div class="scr2_sb top_img_sb">
+                                <div class="scr2_sb_text">
+                                    <div class="scr2_sb_text_content">
+                                        <div class="scr2_sb_title">
+                                            <p>Тяжелый случай:</p>
+                                        </div>
+                                        <div class="scr2_sb_text_block">
+                                            <p>если проблема не решается без дополнительного оборудования, мы увезем в ремонт ваш компьютер <b>бесплатно*</b>! <i>Выезд мастера и диагностика – 300р (входит в стоимость ремонта). Доставка техники клиенту – 200р</i></p>
+                                            <p></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="scr2_sb_img">
+                                    <img src="img/scr2/3.jpg" alt="img">
+                                </div>
+                            </div>
+                            <!-- /block -->
+                            <!-- block -->
+                            <div class="scr2_sb">
+                                <div class="scr2_sb_text">
+                                    <div class="scr2_sb_text_content">
+                                        <div class="scr2_sb_title">
+                                            <p>Решим ваши проблемы удаленно*:
+                                            </p>
+                                        </div>
+                                        <ul class="scr2_sb_list">
+                                            <li>поможем установить программу удаленного доступа по телефону</li>
+                                            <li>разберемся с любым вирусом на вашем компьютере </li>
+                                            <li>проведем программный ремонт, установку и настройку программ</li>
+                                            <li>апгрейд компьютера или ноутбука</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="scr2_sb_img">
+                                    <img src="img/scr2/4.jpg" alt="img">
+                                </div>
+                            </div>
+                            <!-- /block -->
+                        </div>
+                        <!-- /right_block -->
+                    </div>
+                    <!-- /blocks -->
+                    <div class="scr2_blocks_bottom_descr">
+                        <p>*Оказание услуги возможно только при загруженной операционной системе и наличии доступа к интернету.
+                        </p>
+                    </div>
+                    <!-- <div class="scr2_table_title">
+                        <p>Прайс-лист на услуги мастера на дому</p>
+                    </div> -->
+                    <div class="table_block_container">
+                        <div class="hidden_tables">
+                            <div class="table_wrapper">
+                                <table class="table my_table ">
+                                    <thead>
+                                        <tr>
+                                            <th>Услуга</th>
+                                            <th>Стоимость</th>
+                                            <th>Приблизительное время</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Выезд мастера для настройки (ремонта) компьютера, ноутбука</td>
+                                            <td>300 р.</td>
+                                            <td>от 1 до 3 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Установка операционной системы*</td>
+                                            <td>700 р.</td>
+                                            <td>от 1 до 3 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Установка антивируса*</td>
+                                            <td>300 р.</td>
+                                            <td>от 1 до 3 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Установка пакета вспомогательных программ*</td>
+                                            <td>400 р.</td>
+                                            <td>от 1 до 3 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Настройка WIFI роутеров</td>
+                                            <td>650 р.</td>
+                                            <td>от 1 до 3 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Настройка подключения к Интернету</td>
+                                            <td>300 р.</td>
+                                            <td>от 1 до 3 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Проверка на вирусы</td>
+                                            <td>600 р.</td>
+                                            <td>от 1 до 3 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Сохранение данных (1 Гб) </td>
+                                            <td>40 р.</td>
+                                            <td>от 1 до 3 часов</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Удаление вируса «вымогателя» — блокировщика системы</td>
+                                            <td>500/800 р.
+	                                            <div class="scr2_table_desct2">
+	                                            <p>(до Windows 7/Windows 8 и выше)</p></div>
+                                            </td>
+                                            <td>от 1 до 3 часов</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="scr2_table_desct">
+                                <p>*Мастера Клик сервиса работают с программами, распространяемыми бесплатно, либо с лицензионных носителей клиента.</p>
+                            </div>
+                            <p>
+                            </p>
+                            <div class="scr7_top_block_text">
+	                            <center><p><a href="remont.html"><b>Подробнее</b></a></p></center>
+                        </div>
+                        </div>
+                        
+                        <a href="javascript:void(0)" class="scr4_btn table_btn under_servise_btn transition"><span>ПРАЙС-ЛИСТ НА УСЛУГИ МАСТЕРА НА ДОМУ</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /screen7 -->
+        <!-- map block   -->
+        <div class="row maps" id="contacts" data-top="80">
+            <div class="my_tabs_wrapper">
+                <ul class="nav nav-tabs inner-nav-tabs map_tabs" id="myTabInner">
+                    <li class="active">
+                        <a href="#inone" data-toggle="tab" class="transition">
+                            <p>ул. Первомайский проспект, 37</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#intwo" data-toggle="tab" class="transition">
+                            <p>ул. Первомайский проспект, 37</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#inthree" data-toggle="tab" class="transition">
+                            <p>ул. Первомайский проспект, 37</p>
+                        </a>
+                    </li>
+                </ul>
+                <div class="tab-content inner-tab-content">
+                    <div class="tab-pane fade in active" id="inone">
+                        <div class="map_block">
+                            <div class="container contacts_wrapper">
+                                <div class="contacts_block">
+                                    <h2 class="main_title">Контакты</h2>
+                                    <div class="contact_blocks">
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/pin.png" alt="ico">
+                                            <p>ул. Первомайский проспект, 37 (цокольный этаж)</p>
+                                        </div>
+                                        <!-- /block -->
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/smart.png" alt="ico">
+                                            <p><a href="tel:+74912513282"><b>51 32 82</b></a></p>
+                                        </div>
+                                        <!-- /block -->
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/clock.png" alt="ico">
+                                            <p>пн-пт: 10-19, сб-вс: 10-15</p>
+                                        </div>
+                                        <!-- /block -->
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/mail.png" alt="ico">
+                                            <p>
+                                                <a href="mailto:click-s@mail.ru">click-s@mail.ru</a></p>
+                                        </div>
+                                        <!-- /block -->
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/web.png" alt="ico">
+                                            <p><a href="http://click-s.ru/" target="_blank">click-s.ru</a></p>
+                                        </div>
+                                        <!-- /block -->
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/vk.png" alt="ico">
+                                            <p><a href="https://vk.com/click_serv" target="_blank">vk.com/click_serv</a></p>
+                                        </div>
+                                        <!-- /block -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="map" id="map" data-coords="[54.628926, 39.716860]"></div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="intwo">
+                        <div class="map_block">
+                            <div class="container contacts_wrapper">
+                                <div class="contacts_block">
+                                    <h2 class="main_title">Контакты</h2>
+                                    <div class="contact_blocks">
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/pin.png" alt="ico">
+                                            <p>ул. Первомайский проспект, 37 (цокольный этаж)</p>
+                                        </div>
+                                        <!-- /block -->
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/smart.png" alt="ico">
+                                            <p><a href="tel:+74912513282"><b>51 32 82</b></a></p>
+                                        </div>
+                                        <!-- /block -->
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/clock.png" alt="ico">
+                                            <p>пн-пт: 10-19, сб: 10-15</p>
+                                        </div>
+                                        <!-- /block -->
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/mail.png" alt="ico">
+                                            <p>
+                                                <a href="mailto:click-s@mail.ru">click-s@mail.ru</a></p>
+                                        </div>
+                                        <!-- /block -->
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/web.png" alt="ico">
+                                            <p><a href="http://click-s.ru/" target="_blank">click-s.ru</a></p>
+                                        </div>
+                                        <!-- /block -->
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/vk.png" alt="ico">
+                                            <p><a href="https://vk.com/click_serv" target="_blank">vk.com/click_serv</a></p>
+                                        </div>
+                                        <!-- /block -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="map" id="map2" data-coords="[54.628926, 39.716860]"></div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="inthree">
+                        <div class="map_block">
+                            <div class="container contacts_wrapper">
+                                <div class="contacts_block">
+                                    <h2 class="main_title">Контакты</h2>
+                                    <div class="contact_blocks">
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/pin.png" alt="ico">
+                                            <p>ул. Первомайский проспект, 37 (цокольный этаж)</p>
+                                        </div>
+                                        <!-- /block -->
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/smart.png" alt="ico">
+                                            <p>
+                                                <a href="tel:+74912513282"> <b>51 32 82</b></a>
+                                            </p>
+                                        </div>
+                                        <!-- /block -->
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/clock.png" alt="ico">
+                                            <p>пн-пт: 10-19, сб: 10-15</p>
+                                        </div>
+                                        <!-- /block -->
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/mail.png" alt="ico">
+                                            <p>
+                                                <a href="mailto:click-s@mail.ru">click-s@mail.ru</a></p>
+                                        </div>
+                                        <!-- /block -->
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/web.png" alt="ico">
+                                            <p><a href="http://click-s.ru/" target="_blank">click-s.ru</a></p>
+                                        </div>
+                                        <!-- /block -->
+                                        <!-- block -->
+                                        <div class="contact_block">
+                                            <img src="img/ico/vk.png" alt="ico">
+                                            <p><a href="https://vk.com/click_serv" target="_blank">vk.com/click_serv</a></p>
+                                        </div>
+                                        <!-- /block -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="map" id="map3" data-coords="[54.628926, 39.716860]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /map block   -->
+        <!-- footer -->
+        <div class="row footer">
+            <div class="container">
+                <div class="row">
+                    <div class="top_line_content">
+                        <div class="logo">
+                            <div class="logo_inner">
+                                <p><img src="img/images/Click-logo.svg" alt="logo"></p>
+                            </div>
+                        </div>
+                        <!-- /logo -->
+                        <div class="logo_descr">
+                            <p><span>Ремонт компьютерной</span> техники</p>
+                        </div>
+                        <!-- /descr -->
+                        <div class="top_location">
+                            <img src="img/ico/top_pin.png" alt="pin">
+                            <p><span>ул. Первомайский проспект, 37</span> (цокольный этаж)</p>
+                           <p><span> ООО "Билл Джобс", ОГРН 1206200011819, ИНН 6230118576</span> </p>
+                        </div>
+                        <!-- /location -->
+                        <div class="top_phones">
+                            <img src="img/ico/top_phone.png" alt="ico">
+                            <p>Единый номер</p>
+                            <p>(4912) <b>51 32 82</b></p>
+                        </div>
+                        <!-- /top phones -->
+                        <a href="#myModal" class="transition top_callback fancybox">Обратный звонок</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /footer -->
+    </div>
+    <!-- /container-fluid -->
+    <!-- jQuery -->
+    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script> -->
+    <!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.2/jquery.min.js"></script> -->
+    <script src="js/jquery-1.12.2.min.js"></script>
+    <!-- Include all compiled plugins (below), or include individual files as needed -->
+    <!-- fancybox -->
+    <script type="text/javascript" src="libs/fancybox/jquery.mousewheel-3.0.6.pack.js"></script>
+    <script type="text/javascript" src="libs/fancybox/jquery.fancybox.pack.js"></script>
+    <script type="text/javascript">
+    $(document).ready(function() {
+        $(".fancybox").fancybox({
+            // margin: 0
+            // scrolling: 'yes',
+            // fixed: false,
+            // autoCenter: true,
+            // centerOnScroll: true,
+            // helpers: {
+            //     overlay: {
+            //         showEarly: false
+            //     }
+            // }
+        });
+    });
+    </script>
+    <!-- /fancybox -->
+    <!-- validation -->
+    <script src="libs/jquery-validation/jquery.validate.js"></script>
+    <!-- /validation -->
+    <!-- masked-input -->
+    <!-- <script src="js/jquery.maskedinput.min.js"></script> -->
+    <!-- /masked-input -->
+    <!-- ya maps -->
+    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+    <script type="text/javascript">
+    var map1,
+        map2,
+        map3,
+        myPlacemark,
+        myPlacemark2,
+        myPlacemark3;
+
+    ymaps.ready(function() {
+        map1 = new ymaps.Map("map", {
+            center: [54.628926, 39.716860], // посунуть карту вправо или влево - второй параметр
+            zoom: 16,
+            controls: []
+        });
+        myPlacemark = new ymaps.Placemark([54.628926, 39.716860], {
+            hintContent: ' ул. Первомайский проспект, 37 (цокольный этаж)',
+            balloonContent: 'ул. Первомайский проспект, 37 (цокольный этаж)'
+        }, {
+            // Опции.
+            // Необходимо указать данный тип макета.
+            iconLayout: 'default#image',
+            // Своё изображение иконки метки.
+            iconImageHref: 'img/ico/map_pin.png',
+            // Размеры метки.
+            iconImageSize: [39, 52]
+        });
+        map1.controls.add('zoomControl');
+        map1.geoObjects.add(myPlacemark);
+        map1.behaviors.disable('scrollZoom');
+
+        map2 = new ymaps.Map("map2", {
+            center: [54.628926, 39.716860], // посунуть карту вправо или влево - второй параметр
+            zoom: 16,
+            controls: []
+        });
+        myPlacemark2 = new ymaps.Placemark([54.628926, 39.716860], {
+            hintContent: 'ул. Первомайский проспект, 37 (цокольный этаж)',
+            balloonContent: 'ул. Первомайский проспект, 37 (цокольный этаж)'
+        }, {
+            // Опции.
+            // Необходимо указать данный тип макета.
+            iconLayout: 'default#image',
+            // Своё изображение иконки метки.
+            iconImageHref: 'img/ico/map_pin.png',
+            // Размеры метки.
+            iconImageSize: [39, 52]
+        });
+        map2.controls.add('zoomControl');
+        map2.geoObjects.add(myPlacemark2);
+        map2.behaviors.disable('scrollZoom');
+
+        map3 = new ymaps.Map("map3", {
+            center: [54.628926, 39.716860], // посунуть карту вправо или влево - второй параметр
+            zoom: 16,
+            controls: []
+        });
+        myPlacemark3 = new ymaps.Placemark([54.628926, 39.716860], {
+            hintContent: ' ул. Первомайский проспект, 37 (цокольный этаж)',
+            balloonContent: 'ул. Первомайский проспект, 37 (цокольный этаж)'
+        }, {
+            // Опции.
+            // Необходимо указать данный тип макета.
+            iconLayout: 'default#image',
+            // Своё изображение иконки метки.
+            iconImageHref: 'img/ico/map_pin.png',
+            // Размеры метки.
+            iconImageSize: [39, 52]
+        });
+        map3.controls.add('zoomControl');
+        map3.geoObjects.add(myPlacemark3);
+        map3.behaviors.disable('scrollZoom');
+    });
+    $('a[data-toggle="tab"]').on('shown', function(e) {
+        YMaps.jQuery(function() {
+            map.redraw();
+        })
+    })
+    </script>
+    <!-- /ya maps -->
+    <script src="js/bootstrap.js"></script>
+    <script src="js/scripts.js"></script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function (d, w, c) {
+        (w[c] = w[c] || []).push(function() {
+            try {
+                w.yaCounter41893964 = new Ya.Metrika({
+                    id:41893964,
+                    clickmap:true,
+                    trackLinks:true,
+                    accurateTrackBounce:true
+                });
+            } catch(e) { }
+        });
+
+        var n = d.getElementsByTagName("script")[0],
+            s = d.createElement("script"),
+            f = function () { n.parentNode.insertBefore(s, n); };
+        s.type = "text/javascript";
+        s.async = true;
+        s.src = "https://mc.yandex.ru/metrika/watch.js";
+
+        if (w.opera == "[object Opera]") {
+            d.addEventListener("DOMContentLoaded", f, false);
+        } else { f(); }
+    })(document, window, "yandex_metrika_callbacks");
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/41893964" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+
+<!-- Yandex.Metrika counter 2 -->
+<script type="text/javascript">
+    (function (d, w, c) {
+        (w[c] = w[c] || []).push(function() {
+            try {
+                w.yaCounter42271024 = new Ya.Metrika({
+                    id: 42271024,
+                    clickmap:true,
+                    trackLinks:true,
+                    accurateTrackBounce:true
+                });
+            } catch(e) { }
+        });
+
+        var n = d.getElementsByTagName("script")[0],
+            s = d.createElement("script"),
+            f = function () { n.parentNode.insertBefore(s, n); };
+        s.type = "text/javascript";
+        s.async = true;
+        s.src = "https://mc.yandex.ru/metrika/watch.js";
+
+        if (w.opera == "[object Opera]") {
+            d.addEventListener("DOMContentLoaded", f, false);
+        } else { f(); }
+    })(document, window, "yandex_metrika_callbacks");
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/42271024" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<!-- BEGIN JIVOSITE CODE {literal} -->
+<script type='text/javascript'>
+(function(){ var widget_id = 'snP7VQvLKz';var d=document;var w=window;function l(){
+var s = document.createElement('script'); s.type = 'text/javascript'; s.async = true; s.src = '//code.jivosite.com/script/widget/'+widget_id; var ss = document.getElementsByTagName('script')[0]; ss.parentNode.insertBefore(s, ss);}if(d.readyState=='complete'){l();}else{if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();</script>
+<!-- {/literal} END JIVOSITE CODE -->
+</body>
+</html>
