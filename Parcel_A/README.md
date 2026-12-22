@@ -1,64 +1,56 @@
-# Парсер A - версия 1.4.2
+# Парсер A - 1.4.2
 
 
 
-Парсер извлекает названия услуг, цены и условия ремонта из сохранённых HTML-страниц. Работает с таблицами и карточками услуг. Результат сохраняется в CSV по стандарту команды.
+Извлекает услуги, цены и условия ремонта из сохранённых HTML. Работает с таблицами, списками и карточками. Результат - CSV по стандарту команды.
 
 
 
-## Основные файлы
+## Файлы
 
 
 
-- parcel.py - основной алгоритм парсинга.
+- parcel.py - основной алгоритм.
 
 - html_reader.py - чтение HTML.
 
-- normalization.py - обработка цен и валют.
+- normalization.py - нормализация цен.
 
-- run_train.py - запуск на train и сохранение результатов.
+- run_train.py - запуск и восстановление.
 
-- verify_restart.py - проверка восстановления после остановки.
+- verify_restart.py - проверка остановки.
+
+- benchmark_a.py - замер времени и памяти.
+
+- compare_train.py - сравнение состава train.
 
 - test_*.py - тесты.
 
 
 
-## Запуск
+## Установка и запуск
 
 
 
-Из корня проекта установите зависимости:
+Из корня проекта:
 
 
 
-python -m pip install -r Parcel_A/requirements.txt
+python3 -m pip install -r Parcel_A/requirements.txt
+
+python3 -m unittest discover -s Parcel_A -v
 
 
 
-Подготовьте train-архив по инструкции в [отчёте](reports/v1.4.2/handover.md), затем выполните:
+Подготовьте архив и пилот по [инструкции](reports/report.md). Затем:
 
 
 
-python -m Parcel_A.run_train --sources /tmp/price-parcel-a-team/u02/data/sources.csv --pilot /tmp/price-parcel-a-team/u01/data/pilot/sections_u01.json --output /tmp/a142/baseline.csv
+python3 -m Parcel_A.run_train --sources "$archive_dir/data/sources.csv" --pilot "$pilot_dir/data/pilot/sections_u01.json" --output /tmp/predictions_a.csv
 
 
 
-После обработки каждого раздела результаты сохраняются. При ошибке страницы обработка остальных продолжается.
-
-
-
-- --resume - продолжить предыдущий запуск.
-
-- --restart - начать заново.
-
-
-
-## Тесты
-
-
-
-python -m unittest discover -s Parcel_A -v
+При остановке повторите команду с --resume. Для нового запуска с тем же путём используйте --restart.
 
 
 
@@ -66,20 +58,18 @@ python -m unittest discover -s Parcel_A -v
 
 
 
-- Train: 247 предложений из 17 разделов.
+- 247 предложений, 17 общих с B train-разделов.
 
-- Пилот: 37 из 37.
+- Пилот 37/37, тесты 65/65.
 
-- Тесты: 65 из 65.
+- Новый эталон: 79/79 совпадений на 6 одинаковых разделах; не оценка всего train.
 
-- Перезапуск: без потерь и дублей.
+- После перезапуска CSV идентичен непрерывному запуску.
 
-- Holdout не запускался.
+- Holdout не запускался; окончательный общий манифест ждёт согласования.
 
 
 
-Итоговая выгрузка: [predictions_a.csv](../data/predictions_a.csv).
-
-Подробные [правила](reports/v1.4.2/RULES.md) и [результаты проверок](reports/v1.4.2/handover.md).
+[CSV](../data/predictions_a.csv) · [Отчёт](reports/report.md) · [Перезапуск](reports/restart.log) · [Тесты](reports/tests.log)
 
 

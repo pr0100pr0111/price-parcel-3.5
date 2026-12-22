@@ -1,0 +1,292 @@
+=== train.log ===
+[1/17] printservis: ok - 54 предложений
+[2/17] usbshop44: ok - 12 предложений
+[3/17] click_s: ok - 16 предложений
+[4/17] remont_telefonov_spb: ok - 14 предложений
+[5/17] kompyuternaya_spb: ok - 15 предложений
+[6/17] repairmobile: ok - 16 предложений
+[7/17] dilaxy: ok - 3 предложений
+[8/17] tvoy_servis: ok - 5 предложений
+[9/17] rabit: ok - 25 предложений
+[10/17] astraservice: ok - 11 предложений
+[11/17] ritmservice: ok - 13 предложений
+[12/17] askon55: ok - 5 предложений
+[13/17] aiti_nn: ok - 12 предложений
+[14/17] quantumservice: ok - 7 предложений
+[15/17] usbshop44: ok - 11 предложений
+[16/17] kompyuternaya_spb: ok - 7 предложений
+[17/17] click_s: ok - 21 предложений
+17/17 train-разделов, 247 предложений, ошибок: 0
+
+
+=== pilot.log ===
+[1/2] click_s: ok - 21 предложений
+[2/2] click_s: ok - 16 предложений
+2/2 train-разделов, 37 предложений, ошибок: 0
+
+
+=== restart/baseline.log ===
+[1/17] printservis: ok - 54 предложений
+[2/17] usbshop44: ok - 12 предложений
+[3/17] click_s: ok - 16 предложений
+[4/17] remont_telefonov_spb: ok - 14 предложений
+[5/17] kompyuternaya_spb: ok - 15 предложений
+[6/17] repairmobile: ok - 16 предложений
+[7/17] dilaxy: ok - 3 предложений
+[8/17] tvoy_servis: ok - 5 предложений
+[9/17] rabit: ok - 25 предложений
+[10/17] astraservice: ok - 11 предложений
+[11/17] ritmservice: ok - 13 предложений
+[12/17] askon55: ok - 5 предложений
+[13/17] aiti_nn: ok - 12 предложений
+[14/17] quantumservice: ok - 7 предложений
+[15/17] usbshop44: ok - 11 предложений
+[16/17] kompyuternaya_spb: ok - 7 предложений
+[17/17] click_s: ok - 21 предложений
+17/17 train-разделов, 247 предложений, ошибок: 0
+
+
+=== restart/stopped.log ===
+[1/17] printservis: ok - 54 предложений
+[2/17] usbshop44: ok - 12 предложений
+[3/17] click_s: ok - 16 предложений
+
+
+=== restart/stopped_resume.log ===
+[4/17] remont_telefonov_spb: ok - 14 предложений
+[5/17] kompyuternaya_spb: ok - 15 предложений
+[6/17] repairmobile: ok - 16 предложений
+[7/17] dilaxy: ok - 3 предложений
+[8/17] tvoy_servis: ok - 5 предложений
+[9/17] rabit: ok - 25 предложений
+[10/17] astraservice: ok - 11 предложений
+[11/17] ritmservice: ok - 13 предложений
+[12/17] askon55: ok - 5 предложений
+[13/17] aiti_nn: ok - 12 предложений
+[14/17] quantumservice: ok - 7 предложений
+[15/17] usbshop44: ok - 11 предложений
+[16/17] kompyuternaya_spb: ok - 7 предложений
+[17/17] click_s: ok - 21 предложений
+17/17 train-разделов, 247 предложений, ошибок: 0
+
+
+=== restart/page_error.log ===
+[1/17] printservis: ok - 54 предложений
+[2/17] usbshop44: error - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/a-final-work/run/restart/train_copy/data/html/train/usbshop44/index.html'
+[3/17] click_s: ok - 16 предложений
+[4/17] remont_telefonov_spb: ok - 14 предложений
+[5/17] kompyuternaya_spb: ok - 15 предложений
+[6/17] repairmobile: ok - 16 предложений
+[7/17] dilaxy: ok - 3 предложений
+[8/17] tvoy_servis: ok - 5 предложений
+[9/17] rabit: ok - 25 предложений
+[10/17] astraservice: ok - 11 предложений
+[11/17] ritmservice: ok - 13 предложений
+[12/17] askon55: ok - 5 предложений
+[13/17] aiti_nn: ok - 12 предложений
+[14/17] quantumservice: ok - 7 предложений
+[15/17] usbshop44: ok - 11 предложений
+[16/17] kompyuternaya_spb: ok - 7 предложений
+[17/17] click_s: ok - 21 предложений
+16/17 train-разделов, 235 предложений, ошибок: 1
+
+
+=== restart/page_error_resume.log ===
+[2/17] usbshop44: ok - 12 предложений
+17/17 train-разделов, 247 предложений, ошибок: 0
+
+
+=== restart/verification.json ===
+{
+  "real_stop": {
+    "exit_code": -9,
+    "saved_sections": 3,
+    "saved_offers": 82,
+    "rows": 247,
+    "duplicates": 0,
+    "byte_identical": true
+  },
+  "page_error": {
+    "rows": 247,
+    "duplicates": 0,
+    "byte_identical": true,
+    "exit_code_before_resume": 1,
+    "completed_before_resume": 16,
+    "failed_before_resume": 1,
+    "offers_before_resume": 235
+  },
+  "audit_byte_identical": true
+}
+
+
+=== restart/stopped_compare.json ===
+{
+  "baseline_rows": 247,
+  "resumed_rows": 247,
+  "missing_rows": 0,
+  "extra_rows": 0,
+  "changed_rows": 0,
+  "lost_rows": 0,
+  "added_rows": 0,
+  "duplicates_baseline": 0,
+  "duplicates_resumed": 0,
+  "identical_content": true,
+  "nonempty_baseline": true,
+  "passed": true,
+  "differences": [],
+  "baseline_sha256": "818974e1aa9b6e2ef3a577f40706f86ada0b7fe632ddc3547e56b8c408a2e585",
+  "resumed_sha256": "818974e1aa9b6e2ef3a577f40706f86ada0b7fe632ddc3547e56b8c408a2e585"
+}
+
+=== restart/page_error_compare.json ===
+{
+  "baseline_rows": 247,
+  "resumed_rows": 247,
+  "missing_rows": 0,
+  "extra_rows": 0,
+  "changed_rows": 0,
+  "lost_rows": 0,
+  "added_rows": 0,
+  "duplicates_baseline": 0,
+  "duplicates_resumed": 0,
+  "identical_content": true,
+  "nonempty_baseline": true,
+  "passed": true,
+  "differences": [],
+  "baseline_sha256": "818974e1aa9b6e2ef3a577f40706f86ada0b7fe632ddc3547e56b8c408a2e585",
+  "resumed_sha256": "818974e1aa9b6e2ef3a577f40706f86ada0b7fe632ddc3547e56b8c408a2e585"
+}
+
+=== benchmark/real16/run.log ===
+[1/16] printservis: ok - 54 предложений
+[2/16] usbshop44: ok - 12 предложений
+[3/16] click_s: ok - 16 предложений
+[4/16] remont_telefonov_spb: ok - 14 предложений
+[5/16] kompyuternaya_spb: ok - 15 предложений
+[6/16] repairmobile: ok - 16 предложений
+[7/16] dilaxy: ok - 3 предложений
+[8/16] tvoy_servis: ok - 5 предложений
+[9/16] rabit: ok - 25 предложений
+[10/16] astraservice: ok - 11 предложений
+[11/16] ritmservice: ok - 13 предложений
+[12/16] askon55: ok - 5 предложений
+[13/16] aiti_nn: ok - 12 предложений
+[14/16] quantumservice: ok - 7 предложений
+[15/16] usbshop44: ok - 11 предложений
+[16/16] kompyuternaya_spb: ok - 7 предложений
+16/16 train-разделов, 226 предложений, ошибок: 0
+
+
+=== benchmark/real16/measurement.json ===
+{
+  "method": "A",
+  "parser_version": "1.4.2",
+  "sources_sha256": "1111c58ab0efcd422bf8a3051d29ea51e2e1a238ff78bb03a5e10b6cd2026513",
+  "csv_sha256": "569a852598d1d98463441fbafd55d7a2b79f1e677180593bcefdfe38fa48103c",
+  "sections": 16,
+  "offers": 226,
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "psutil": "7.2.2",
+    "logical_cpu": 9,
+    "physical_cpu": 9,
+    "ram_bytes": 10451402752,
+    "memory_method": "sampled sum of parent and descendant RSS, interval 10 ms"
+  },
+  "measurement": {
+    "volume_pages": 16,
+    "mode": "sequential",
+    "workers": 1,
+    "seconds": 0.891,
+    "peak_ram_mb": 36.03,
+    "pages_per_sec": 17.96,
+    "peak_processes": 1,
+    "dataset": "real_train"
+  }
+}
+
+
+=== benchmark/synthetic50/run.log ===
+[1/50] printservis: ok - 54 предложений
+[2/50] usbshop44: ok - 12 предложений
+[3/50] click_s: ok - 16 предложений
+[4/50] remont_telefonov_spb: ok - 14 предложений
+[5/50] kompyuternaya_spb: ok - 15 предложений
+[6/50] repairmobile: ok - 16 предложений
+[7/50] dilaxy: ok - 3 предложений
+[8/50] tvoy_servis: ok - 5 предложений
+[9/50] rabit: ok - 25 предложений
+[10/50] astraservice: ok - 11 предложений
+[11/50] ritmservice: ok - 13 предложений
+[12/50] askon55: ok - 5 предложений
+[13/50] aiti_nn: ok - 12 предложений
+[14/50] quantumservice: ok - 7 предложений
+[15/50] usbshop44: ok - 11 предложений
+[16/50] kompyuternaya_spb: ok - 7 предложений
+[17/50] printservis: ok - 54 предложений
+[18/50] usbshop44: ok - 12 предложений
+[19/50] click_s: ok - 16 предложений
+[20/50] remont_telefonov_spb: ok - 14 предложений
+[21/50] kompyuternaya_spb: ok - 15 предложений
+[22/50] repairmobile: ok - 16 предложений
+[23/50] dilaxy: ok - 3 предложений
+[24/50] tvoy_servis: ok - 5 предложений
+[25/50] rabit: ok - 25 предложений
+[26/50] astraservice: ok - 11 предложений
+[27/50] ritmservice: ok - 13 предложений
+[28/50] askon55: ok - 5 предложений
+[29/50] aiti_nn: ok - 12 предложений
+[30/50] quantumservice: ok - 7 предложений
+[31/50] usbshop44: ok - 11 предложений
+[32/50] kompyuternaya_spb: ok - 7 предложений
+[33/50] printservis: ok - 54 предложений
+[34/50] usbshop44: ok - 12 предложений
+[35/50] click_s: ok - 16 предложений
+[36/50] remont_telefonov_spb: ok - 14 предложений
+[37/50] kompyuternaya_spb: ok - 15 предложений
+[38/50] repairmobile: ok - 16 предложений
+[39/50] dilaxy: ok - 3 предложений
+[40/50] tvoy_servis: ok - 5 предложений
+[41/50] rabit: ok - 25 предложений
+[42/50] astraservice: ok - 11 предложений
+[43/50] ritmservice: ok - 13 предложений
+[44/50] askon55: ok - 5 предложений
+[45/50] aiti_nn: ok - 12 предложений
+[46/50] quantumservice: ok - 7 предложений
+[47/50] usbshop44: ok - 11 предложений
+[48/50] kompyuternaya_spb: ok - 7 предложений
+[49/50] printservis: ok - 54 предложений
+[50/50] usbshop44: ok - 12 предложений
+50/50 train-разделов, 744 предложений, ошибок: 0
+
+
+=== benchmark/synthetic50/measurement.json ===
+{
+  "method": "A",
+  "parser_version": "1.4.2",
+  "sources_sha256": "0c8783fc818bee0336d3413c05468fe45bdeb726d358fb2112f9e6d024262dce",
+  "csv_sha256": "04b98757c48021d31bc7e6f96e6bea1d4a2e075f6200dd1046421166119c2309",
+  "sections": 50,
+  "offers": 744,
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "psutil": "7.2.2",
+    "logical_cpu": 9,
+    "physical_cpu": 9,
+    "ram_bytes": 10451402752,
+    "memory_method": "sampled sum of parent and descendant RSS, interval 10 ms"
+  },
+  "measurement": {
+    "volume_pages": 50,
+    "mode": "sequential",
+    "workers": 1,
+    "seconds": 2.451,
+    "peak_ram_mb": 41.39,
+    "pages_per_sec": 20.4,
+    "peak_processes": 1,
+    "dataset": "synthetic_repeats"
+  }
+}
+
