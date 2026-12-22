@@ -30,10 +30,8 @@ SNAPSHOT = ROOT / "data/review-source-v1.csv"
 SAMPLE = ROOT / "data/review-final-v1"
 SOURCES = ROOT / "data/evaluation_sources.csv"
 if not SOURCES.is_file():
-    SOURCES = ROOT / "handover/u05_coordinator/evaluation_sources.csv"
+    SOURCES = ROOT / "handover/u03_coordinator/evaluation_sources.csv"
 SECTIONS = ROOT / "data/sections.csv"
-if not SECTIONS.is_file():
-    SECTIONS = ROOT / "handover/u05_coordinator/sections.csv"
 LABELERS = {"u01", "u02", "u03", "u04", "u05"}
 
 

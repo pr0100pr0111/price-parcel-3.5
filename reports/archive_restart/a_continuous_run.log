@@ -1,6 +1,0 @@
-/Users/osama/Documents/Codex/2026-12-06/x20/work/branch-audit/parcel_a/Parcel_A/normalization.py:8: FutureWarning: Possible set difference at position 283
-  PRICE = re.compile(
-/Users/osama/Documents/Codex/2026-12-06/x20/work/branch-audit/parcel_a/Parcel_A/normalization.py:16: FutureWarning: Possible set difference at position 6
-  MISSING = re.compile(r"^(?:[---]+|нет данных|н/?д|н/?а|не указано|по запросу|договорная)$", re.I)
-/Users/osama/Documents/Codex/2026-12-06/x20/work/branch-audit/parcel_a/Parcel_A/parcel.py:139: FutureWarning: Possible set difference at position 5
-  for separator in re.finditer(r"\s+[---]\s+|:\s+", text):

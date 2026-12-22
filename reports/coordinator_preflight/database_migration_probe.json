@@ -1,6 +1,0 @@
-{
-  "status": "failed",
-  "exception_type": "KeyError",
-  "message": "'page_id'",
-  "scope": "Original collector connect_db/read_state on a disposable copy of the committed DB, no HTTP calls."
-}

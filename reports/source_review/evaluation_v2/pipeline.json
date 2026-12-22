@@ -1,0 +1,9 @@
+{
+  "mode": "PROVISIONAL",
+  "A_exit_code": 0,
+  "B_exit_code": 2,
+  "sources_sha256": "68ea18ffb20acf85fb687b09bb9f21a6622ac2200911ac7a9c6e69f52a923ccd",
+  "gold_sha256": "bdf69c02d4668845a805c80dea825ddbdb54cf4b77021c55d6a3e0367c5c01a7",
+  "sections_sha256": "c19beacddfa4429a578e26286ce52888342de7fbd5a03e60a62ac632d365b8d3",
+  "note": "Partial B errors are preserved, not repaired or hidden. Human independence is not asserted."
+}

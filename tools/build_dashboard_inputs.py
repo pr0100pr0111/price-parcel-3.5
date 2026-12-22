@@ -21,8 +21,6 @@ DEFAULT_GOLD = ROOT/'data/gold_standard.csv'
 if not DEFAULT_GOLD.is_file():
     DEFAULT_GOLD = ROOT/'reports/coordinator_delivery/review_source_candidate_438.csv'
 DEFAULT_SECTIONS = ROOT/'data/sections.csv'
-if not DEFAULT_SECTIONS.is_file():
-    DEFAULT_SECTIONS = ROOT/'handover/u05_coordinator/sections.csv'
 
 
 def sha(path):

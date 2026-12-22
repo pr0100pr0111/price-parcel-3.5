@@ -33,21 +33,21 @@ site_id,split,url,section_name,row_order,service_name,price_type,amount,amount_m
 
 Примечание со звёздочкой относится только к строкам со звёздочкой. Для них condition содержит «Без стоимости запчасти». В строках без звёздочки это условие не добавляется; собственные явно указанные условия вариантов сохраняются. Примечание без маркера относится ко всему разделу.
 
-`confirmed` и `labeled_by=u01`…`u05` выставляются после фактического подтверждения участником. У текущего пилота сохранено u01_draft_unconfirmed / needs_human_review. Автоматическая сверка не подтверждает участие человека.
+`confirmed` и `labeled_by=u01`…`u05` выставляются после фактического подтверждения участником. Личный пилот из 37 строк имеет первичные подтверждения координатора. Автоматическая сверка не подтверждает участие человека.
 
 ## Проверка и оценка
 
 ```bash
 python -m priceparcel check-contract --kind gold --csv data/pilot/gold_u01_standard.csv
-python -m priceparcel check-contract --kind prediction --csv data/predictions_regex.csv
-python -m priceparcel evaluate --strict-contract --gold data/gold_standard.csv --prediction regex=data/predictions_regex.csv --prediction html=data/predictions_html.csv --version regex=v1 --version html=v1 --out reports/eval-standard-v1
+python -m priceparcel check-contract --kind prediction --csv data/predictions_a.csv
+python -m priceparcel evaluate --strict-contract --gold data/gold_standard.csv --prediction regex=data/predictions_a.csv --prediction html=data/predictions_b.csv --version regex=1.4.3 --version html=1.2.0 --out reports/eval-standard-v1
 ```
 
 В строгом режиме проверяются точная схема, отсутствие BOM, ценовые ограничения, метаданные и parser_version. Версия в CSV должна совпадать с --version; файл одного метода содержит одну версию. Пустая выгрузка метода разрешена с правильным заголовком: это нулевой результат, а не успешное извлечение.
 
 Прежний вызов evaluate без --strict-contract сохранён для чтения исторических пилотных выгрузок. Для новых командных результатов используется строгий режим. Писатель CSV теперь всегда создаёт UTF-8 без BOM; старые архивные файлы не перекодируются автоматически.
 
-Пилотные формы `data/pilot/review_standard/` содержат 10 из 37 предложений, выбраны с фиксированным seed, ответы скрыты. Формы не заполнены. Это отдельная пилотная сверка: после сборки общего эталона нужно сформировать новую выборку 25% от полного набора.
+Сверка 25% формируется по принятому общему эталону.
 
 
 Уточнение координатора: два варианта 1400/1800 подтверждены как точная запись двух сумм в порядке источника; смысл различия остаётся не указанным. Решение и основание: reports/coordinator_decisions/variant_decision.json. Прежнее требование ожидать решения по этим двум строкам заменено. Независимая сверка и проверка владельцев этим не закрываются.

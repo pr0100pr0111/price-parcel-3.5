@@ -30,6 +30,9 @@ def main():
     p.add_argument('--review-folder',type=Path)
     p.add_argument('--benchmarks',type=Path)
     p.add_argument('--restart',type=Path)
+    p.add_argument('--gold',type=Path,default=ROOT/'data/gold_standard.csv')
+    p.add_argument('--sources',type=Path,default=ROOT/'handover/u03_coordinator/evaluation_sources.csv')
+    p.add_argument('--sections',type=Path,default=ROOT/'data/sections.csv')
     a=p.parse_args()
     if a.workers<1:p.error('workers must be positive')
     if sys.version_info<(3,10):p.error('Full pipeline requires Python 3.10+; benchmark environment is Python 3.12')
@@ -39,8 +42,8 @@ def main():
         if not all([a.review_source,a.review_folder,a.benchmarks,a.restart]):
             p.error('--final requires review-source, review-folder, benchmarks and restart')
         from priceparcel.final_gate import final_gate
-        final_gate(ROOT/'data/gold_standard.csv',ROOT/'config/dataset.json',a.review_folder,a.review_source)
-    sources=ROOT/'handover/u03_coordinator/evaluation_sources.csv'
+        final_gate(a.gold.resolve(),ROOT/'config/dataset.json',a.review_folder,a.review_source)
+    sources=a.sources.resolve()
     manifest_hash=hashlib.sha256(sources.read_bytes()).hexdigest()
     output.mkdir(parents=True)
     code_a=run([sys.executable,'-m','Parcel_A.run_final','--sources',str(sources),'--root',str(ROOT),
@@ -54,7 +57,7 @@ def main():
     command=[sys.executable,str(ROOT/'tools/build_dashboard_inputs.py'),'--out',str(output/'dashboard'),
         '--predictions-a',str(output/'a/predictions_a.csv'),'--predictions-b',str(output/'predictions_b.csv'),
         '--version-a','1.4.3','--version-b','1.2.0','--evaluator',str(ROOT),
-        '--gold',str(ROOT/'data/gold_standard.csv'),'--sections',str(ROOT/'data/sections.csv'),
+        '--gold',str(a.gold.resolve()),'--sections',str(a.sections.resolve()),
         '--sources',str(ROOT/'data/sources.csv'),'--dataset',str(ROOT/'config/dataset.json'),
         '--note','A 1.4.3 / B 1.2.0; real attempts on all 28 sections; B exit 2 denotes explicit partial errors']
     if a.final:
@@ -64,6 +67,8 @@ def main():
     run(command,ROOT,output/'dashboard.log')
     (output/'pipeline.json').write_text(json.dumps({'mode':'FINAL' if a.final else 'PROVISIONAL',
         'A_exit_code':code_a,'B_exit_code':code_b,'sources_sha256':manifest_hash,
+        'gold_sha256':hashlib.sha256(a.gold.resolve().read_bytes()).hexdigest(),
+        'sections_sha256':hashlib.sha256(a.sections.resolve().read_bytes()).hexdigest(),
         'note':'Partial B errors are preserved, not repaired or hidden. Human independence is not asserted.'},indent=2)+'\n')
     print('Completed:',output)
     print('Dashboard:',sys.executable,ROOT/'run_app.py','--data-dir',output/'dashboard')

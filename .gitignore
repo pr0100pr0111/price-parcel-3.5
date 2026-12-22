@@ -11,3 +11,8 @@ __pycache__/
 /work/
 *.sqlite3-wal
 *.sqlite3-shm
+
+# Generated local review sheets and presentation
+/reports/source_review/pages/
+/reports/source_review/candidate/pages/
+/reports/slides*.pdf

@@ -1,4 +1,0 @@
-/Users/osama/Documents/Codex/2026-12-06/x20/work/final-branch-audit/parse_b/Parcel_A/normalization.py:8: FutureWarning: Possible set difference at position 283
-  PRICE = re.compile(
-/Users/osama/Documents/Codex/2026-12-06/x20/work/final-branch-audit/parse_b/Parcel_A/normalization.py:16: FutureWarning: Possible set difference at position 6
-  MISSING = re.compile(r"^(?:[---]+|нет данных|н/?д|н/?а|не указано|по запросу|договорная)$", re.I)

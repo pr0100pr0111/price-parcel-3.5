@@ -1,0 +1,41 @@
+{
+  "candidate_rows": 454,
+  "needs_human_review": 117,
+  "independent_sample_after_acceptance": 114,
+  "analyzed_error_instances": 18,
+  "quality": [
+    {
+      "method": "regex",
+      "split": "train",
+      "gold_count": 353,
+      "pred_count": 353,
+      "exact_row_precision": 0.9093484419263456,
+      "exact_row_recall": 0.9093484419263456
+    },
+    {
+      "method": "regex",
+      "split": "holdout",
+      "gold_count": 101,
+      "pred_count": 85,
+      "exact_row_precision": 0.3176470588235294,
+      "exact_row_recall": 0.26732673267326734
+    },
+    {
+      "method": "html",
+      "split": "train",
+      "gold_count": 353,
+      "pred_count": 319,
+      "exact_row_precision": 0.8150470219435737,
+      "exact_row_recall": 0.7365439093484419
+    },
+    {
+      "method": "html",
+      "split": "holdout",
+      "gold_count": 101,
+      "pred_count": 27,
+      "exact_row_precision": 1.0,
+      "exact_row_recall": 0.26732673267326734
+    }
+  ],
+  "final_evaluation": false
+}

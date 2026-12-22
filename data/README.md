@@ -1,32 +1,9 @@
-# Данные проекта
+# Данные
 
-Сюда команда кладет CSV, которые показывает дашборд. Пока есть реестр источников и пилотный черновик; итоговые данные отсутствуют. Демо включается отдельно.
+`gold_standard.csv` — базовый эталон 438 с первичными статусами; независимая проверка не завершена. `predictions_a.csv` (435) и `predictions_b.csv` (346) воспроизведены A 1.4.3 / B 1.2.0 на одном манифесте. `html/` содержит 21 сохранённую страницу; `sections.csv` фиксирует 28 разделов; `sources.csv` — реестр страниц. `benchmarks.csv` и `restart_checks.csv` относятся к отдельному архивному эксперименту на очереди 320.
 
-## Обязательные файлы
+Строгий обмен: UTF-8 без BOM, запятая, точный порядок колонок из `docs/evaluation.md`. Автоматическое чтение старых кодировок интерфейсом не меняет этот контракт. Тип missing сохраняет пустые суммы и валюту, unit по умолчанию услуга.
 
-| Файл | Что внутри | Обязательные колонки |
-| --- | --- | --- |
-| `archive_stats.csv` | состав архива по сайтам | `site_id, split, found_urls, downloaded, parsed, rejected` |
-| `metrics_by_site.csv` | метрики методов по сайтам | `method, site_id, split, precision, recall, exact_row_acc, name_acc, amount_acc, type_acc, cond_acc, site_success` |
-| `errors_catalog.csv` | разобранные ошибки | `error_id, site_id, method, error_type, raw_text, gold_answer, method_answer, root_cause, import_impact` |
-| `benchmarks.csv` | замеры скорости и памяти | `volume_pages, mode, seconds, peak_ram_mb, pages_per_sec` |
+После браузерной сверки создан отдельный кандидат 454 в `reports/source_review/`. Он требует первичного подтверждения 117 записей и новых независимых форм 114/454. Нельзя смешивать его с предсказаниями/метриками базового прогона без отдельной оценки.
 
-## Необязательные файлы (появятся позже)
-
-| Файл | Когда нужен |
-| --- | --- |
-| `gold_standard.csv` | когда начнем разметку эталона: `site_id, split, url, row_order, service_name, price_type, amount, condition` |
-| `restart_checks.csv` | когда проверим остановку и возобновление: `mode, volume_pages, stopped_at_share, duplicates, losses` |
-| `sources.csv` | реестр источников: URL, дата, статус, категория |
-
-## Правила
-
-- Кодировка любая: UTF-8 (в том числе с BOM) и cp1251 читаются автоматически.
-- Разделитель - запятая. Десятичный разделитель может быть и точкой, и запятой.
-- Лишние колонки не мешают, но и не отображаются.
-- Если файла нет или он битый, по умолчанию показывается пустая таблица и уведомление. Демо можно включить отдельно.
-- Шаблоны со всеми колонками лежат в `docs/templates/`.
-
-## Оценка
-
-Контракт предсказаний и метрик: docs/evaluation.md. У metrics_by_site.csv есть tp, gold_count, pred_count, exact_count для правильного micro-усреднения; currency_acc, unit_acc, amount_max_acc для дополнительных полей. Полный итог: metrics_summary.csv. Каталог ошибок формируется с review_status=pending; причины и последствия дополняются вручную. Черновики u01 хранятся в pilot/, не в финальном gold_standard.csv.
+Актуальные базовые метрики находятся в `reports/integrated-current/`, кандидатные — в `reports/source_review/evaluation_v2/`. Оба расчёта PROVISIONAL. Для дашборда используйте `python run_app.py --data-dir reports/source_review/evaluation_v2` либо базовый каталог. Финальный режим блокируется при отсутствии настоящих подтверждений.
