@@ -1,0 +1,18 @@
+{"event": "start", "pages": 16, "workers": 2, "version": "1.2.0"}
+{"event": "page_error", "position": 1, "url": "https://usbshop44.ru/remont-telefonov-noutbukov-planshetov", "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/marklak/Documents/Codex/2026-12-09/new-chat-6/work/b-handover/measurements/error_input/data/recover-1.html'"}
+{"event": "saved", "position": 0, "url": "https://www.printservis.ru/id/remont_telefonov_planshety/", "rows": 53}
+{"event": "saved", "position": 2, "url": "https://click-s.ru/", "rows": 16}
+{"event": "saved", "position": 3, "url": "https://remont-telefonov-spb.ru/prices/", "rows": 14}
+{"event": "saved", "position": 4, "url": "https://kompyuternaya.spb.ru/uslugi/remont-telefonov", "rows": 15}
+{"event": "saved", "position": 5, "url": "https://repairmobile.ru/phones/", "rows": 16}
+{"event": "saved", "position": 6, "url": "https://www.dilaxy.ru/remont-telefonov/remont-apple-iphone/iphone-13.html", "rows": 3}
+{"event": "saved", "position": 7, "url": "https://tvoy-servis.ru/remont-planshetov/", "rows": 5}
+{"event": "saved", "position": 9, "url": "https://astraservice.ru/remont-planshetov/", "rows": 11}
+{"event": "saved", "position": 10, "url": "https://www.ritmservice.ru/direction/telefon-remont/", "rows": 12}
+{"event": "saved", "position": 11, "url": "https://askon55.ru/price/", "rows": 5}
+{"event": "saved", "position": 8, "url": "https://rabit.ru/tablet/", "rows": 25}
+{"event": "saved", "position": 13, "url": "https://quantumservice.ru/pricelist", "rows": 7}
+{"event": "saved", "position": 12, "url": "https://www.aiti-nn.ru/price.html", "rows": 12}
+{"event": "saved", "position": 14, "url": "https://usbshop44.ru/remont-telefonov-noutbukov-planshetov/remont-planshetov", "rows": 11}
+{"event": "saved", "position": 15, "url": "https://kompyuternaya.spb.ru/uslugi/remont-planshetov", "rows": 7}
+{"event": "finished", "saved": 15, "errors": 1, "output": "/Users/marklak/Documents/Codex/2026-12-09/new-chat-6/work/b-handover/measurements/page_error.csv"}
