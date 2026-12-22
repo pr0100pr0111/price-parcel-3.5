@@ -1,0 +1,24 @@
+{
+  "sites": 25,
+  "individual_candidates": 14,
+  "multiple": [
+    "okkazan",
+    "pedant"
+  ],
+  "no_id": [
+    "aiti_nn",
+    "fixit",
+    "gostsc",
+    "pioneer_service",
+    "printservis",
+    "quantumservice",
+    "redevice",
+    "remont_telefonov_spb",
+    "repairmobile"
+  ],
+  "invalid": [],
+  "cross_split_ids": {},
+  "verified": {
+    "false": 25
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "version": "FINAL-INPUTS-1 / u02 fallback 1",
+  "coordinator_inputs_json": null,
+  "commits": {
+    "u02_archive": "84abd4bd8f6d9f4e247c03f70275bd070eeb93bc",
+    "u05-dashboard": "a1b744b7c06ced396c02a859e4f37c7dd8d4e607",
+    "parcel_a": "a8bf35da62db6a122baa10c51410214f8d08ec89",
+    "parse_b": "81e9e139f92d813d379c44b1a39015fe85719ac7",
+    "u01-evaluation": "4bf2fe3640ccb51ebf1fc601e27f9fadc86e1bbe"
+  },
+  "archive_zip": "f074213fc9f17bb04f3506f2f9fd989c41d6d7badb74535b047dab32888fd8f7",
+  "files": {
+    "data/archive.csv": "eff055a58fd16917113532b71199ab02a43902c56ae0fa6104aa5f57c819ec15",
+    "data/selected.csv": "4802a3b9752e3f3ba6c8a8f5ca0801e675af38ca034b1a0e518289df4f9a7bf7",
+    "data/sections.csv": "9ef5aa0776e8c2187c3cc69f94d14de059040ab863f123766da990f88612a685",
+    "data/gold_standard.csv": "9a966ea0ec95e332edaad4975f783b016708bdf15439f3b628e2ba2f7ee111bb",
+    "evidence_index.csv": "a6a59f0f473de270ac2502a606d3c7ca23c5a76307c84fbeca88da8c1e3457a7",
+    "frozen_collector.py": "0850b147e26daa2363983dd73d844ed3fa315b80604afa16e7f4da905249f6b7"
+  }
+}
