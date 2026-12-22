@@ -1,0 +1,24 @@
+{
+  "received_commit": "a1b744b",
+  "received_sha256": "9a966ea0ec95e332edaad4975f783b016708bdf15439f3b628e2ba2f7ee111bb",
+  "candidate_sha256": "63d7fdef95d488d74c6288021a158353c3e0e66d179f30522e31c9a0577aa422",
+  "changes": [
+    {
+      "service_name": "Замена дисплейного модуля/матрицы (вариант 1)",
+      "amount": "1400",
+      "before": "needs_human_review",
+      "after": "confirmed",
+      "labeled_by": "u01"
+    },
+    {
+      "service_name": "Замена дисплейного модуля/матрицы (вариант 2)",
+      "amount": "1800",
+      "before": "needs_human_review",
+      "after": "confirmed",
+      "labeled_by": "u01"
+    }
+  ],
+  "other_rows_unchanged": true,
+  "meaning": "All primary confirmations are inherited from received records and the coordinator decisions, not newly performed independent review.",
+  "independent_review_completed": false
+}

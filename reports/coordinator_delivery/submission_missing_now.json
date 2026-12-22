@@ -1,0 +1,36 @@
+{
+  "automated_checks_passed": false,
+  "issues": [
+    "missing_or_empty:gold",
+    "missing_or_empty:sections",
+    "missing_or_empty:prediction_a",
+    "missing_or_empty:prediction_b",
+    "missing_or_empty:review_source",
+    "missing_or_empty:review_manifest",
+    "missing_or_empty:review_coord",
+    "missing_or_empty:review_u05",
+    "missing_or_empty:evaluation_manifest",
+    "missing_or_empty:metrics_by_site",
+    "missing_or_empty:metrics_summary",
+    "missing_or_empty:errors_catalog",
+    "missing_or_empty:benchmarks",
+    "missing_or_empty:restart",
+    "missing_or_empty:slides"
+  ],
+  "file_sha256": {
+    "dataset": "7d0f0623cb69465126267860992d31e4fcb65791d1b3dbe5847eaa6a2744b12e",
+    "sources": "a93f722fd15d4521c7ee59ce078ceeabb69f8984de6de13eafd851852c38ae64",
+    "report": "1244ac2484a9b957e4dfcc7146ccfafece434968c56fd1631fa42ce09dde4cc4",
+    "dashboard": "b1d733e5ca2ba5338bd4a788ca1e0a600141ab5107e7d3c225639aa205e354d4",
+    "requirements": "9de69a2d50c48af2fc3978341ecafe0d4ff932fcd21d50ce94423e6419d1422d",
+    "readme": "88b83cb70a9d2480623872f96c1b3a965d7dd5f0a3c515565908b3aff15e6089"
+  },
+  "required_manual_checks": [
+    "Big Data: реальные объёмы, одинаковое окружение, память всех процессов, объяснение замеров",
+    "Минимум 15 актуальных ошибок: достоверные причины и последствия",
+    "Доказательства владельцев и история использования holdout",
+    "Чистая установка всего проекта, дашборд, содержательный отчёт и готовые слайды",
+    "Открытый PR в main, biqiboqi с write и назначением ревьюером"
+  ],
+  "note": "Pass is not approval of scientific conclusions or human participation. Nothing deleted or changed."
+}

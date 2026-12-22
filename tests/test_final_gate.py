@@ -131,14 +131,29 @@ class FinalGateTests(unittest.TestCase):
         out=self.root/'evaluation'
         command=[sys.executable,'-m','priceparcel','evaluate','--final','--gold',str(self.gold),
                  '--dataset',str(self.dataset_path),'--sources',str(sources),'--review-folder',str(self.root),'--review-source-gold',str(self.source),
-                 '--prediction','a='+str(prediction),'--prediction','b='+str(prediction),
-                 '--version','a=fixture-v1','--version','b=fixture-v1','--out',str(out)]
+                 '--prediction','regex='+str(prediction),'--prediction','html='+str(prediction),
+                 '--version','regex=fixture-v1','--version','html=fixture-v1','--out',str(out)]
         completed=subprocess.run(command,capture_output=True,text=True)
         self.assertEqual(completed.returncode,0,completed.stderr)
         manifest=json.loads((out/'evaluation_manifest.json').read_text())
         self.assertTrue(manifest['final_evaluation'])
         self.assertTrue(manifest['strict_contract'])
         self.assertEqual(manifest['final_evidence']['independent_review']['reviewed_rows'],30)
+        from priceparcel.submission import verify_submission
+        sections=self.root/'sections.csv'
+        declared=[dict(r,section_locator='table') for r in source_rows]
+        write_csv(sections,declared,list(declared[0]))
+        specification={'files':{'gold':'gold.csv','dataset':'dataset.json','sources':'data/sources.csv',
+            'sections':'sections.csv','review_source':'source.csv','review_manifest':'sample_manifest.json',
+            'prediction_a':'prediction.csv','prediction_b':'prediction.csv',
+            'evaluation_manifest':'evaluation/evaluation_manifest.json'}}
+        checked=verify_submission(self.root,specification)
+        self.assertTrue(checked['automated_checks_passed'],checked['issues'])
+        prediction.write_bytes(prediction.read_bytes()+b'\n')
+        checked=verify_submission(self.root,specification)
+        self.assertFalse(checked['automated_checks_passed'])
+        self.assertIn('evaluation_prediction_changed:regex',checked['issues'])
+
 
     def test_twelve_sites_may_share_an_owner_within_the_same_split(self):
         self.dataset['sites'][1]['owner_group']=self.dataset['sites'][0]['owner_group']

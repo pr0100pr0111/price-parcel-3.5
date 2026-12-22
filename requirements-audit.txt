@@ -1,0 +1,3 @@
+# Optional HTML archive/restart audit tools. Core priceparcel checks use stdlib only.
+beautifulsoup4>=4.12
+requests>=2.31
