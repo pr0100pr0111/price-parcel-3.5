@@ -1,0 +1,46 @@
+{
+  "pages": 327,
+  "sites": 25,
+  "counts": {
+    "printservis": 1,
+    "usbshop44": 4,
+    "click_s": 1,
+    "remont_telefonov_spb": 2,
+    "kompyuternaya_spb": 29,
+    "repairmobile": 23,
+    "dilaxy": 52,
+    "tvoy_servis": 27,
+    "rabit": 18,
+    "astraservice": 12,
+    "ritmservice": 11,
+    "askon55": 1,
+    "aiti_nn": 1,
+    "quantumservice": 1,
+    "helpservis": 1,
+    "pedant": 35,
+    "pioneer_service": 1,
+    "gostsc": 1,
+    "asc": 100,
+    "chinilkin": 1,
+    "ekc": 1,
+    "fixit": 1,
+    "iskra": 1,
+    "okkazan": 1,
+    "redevice": 1
+  },
+  "splits": {
+    "train": 183,
+    "holdout": 138,
+    "unassigned": 6
+  },
+  "excluded": 91,
+  "distinct_sections": 138,
+  "overlap": {
+    "site_id": [],
+    "host": [],
+    "inn": [],
+    "sha256": [],
+    "text_sha256": []
+  },
+  "ownership_verified": false
+}
