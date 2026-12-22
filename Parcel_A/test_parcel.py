@@ -122,6 +122,23 @@ class ParserTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse('<p>Ремонт - 100 ₽</p>',section_selector='#missing')
 
+    def test_frozen_cards_inline_and_split_currency(self):
+        html = """<section id="prices">
+            <div>Замена экрана - 3500 ₽</div>
+            <div><span>Замена камеры</span><span>800</span><span>₽</span></div>
+        </section><div>Чужая услуга - 900 ₽</div>"""
+        rows = parse(html, locator={"root": "#prices", "rows": ":scope > div"})
+        self.assertEqual([(r["service_name"], r["amount"]) for r in rows],
+                         [("Замена экрана", "3500"), ("Замена камеры", "800")])
+
+    def test_card_keeps_work_only_condition(self):
+        html = """<ul><li><span>Замена стекла</span><span>от 30 мин</span>
+            <span>от 3000 ₽</span><span>за работу</span><button>Заказать</button>
+            </li></ul>"""
+        row = parse(html, locator={"root": "ul", "rows": "li"})[0]
+        self.assertEqual((row["service_name"], row["amount"], row["condition"]),
+                         ("Замена стекла", "3000", "за работу"))
+
     def test_metadata(self):
         r = parse('<p>Ремонт - 100 ₽</p>',split='holdout')[0]
         self.assertEqual((r['site_id'],r['split'],r['url'],r['section_name']),('demo','holdout','https://example.org/price','Смартфоны'))
