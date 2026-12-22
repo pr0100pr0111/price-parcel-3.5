@@ -1,0 +1,3 @@
+PROVISIONAL: evaluate --strict-contract без --final.
+Только train-разделы: A 1.4.2, B 1.2.0; holdout не запускался.
+Это не финальные метрики и не допуск к сдаче.

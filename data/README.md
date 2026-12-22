@@ -1,32 +1,38 @@
 # Данные проекта
 
-Сюда команда кладет CSV, которые показывает дашборд. Пока есть реестр источников и пилотный черновик; итоговые данные отсутствуют. Демо включается отдельно.
+Дашборд читает каталог эксперимента (--data-dir). Его собирает tools/build_dashboard_inputs.py:
+metrics_by_site.csv, metrics_summary.csv, errors_catalog.csv, evaluation_manifest.json,
+build_manifest.json, а при наличии benchmarks.csv и restart_checks.csv.
+Если каталога нет, дашборд пишет "не готово", демо-данных нет.
 
-## Обязательные файлы
+## Входы
 
-| Файл | Что внутри | Обязательные колонки |
-| --- | --- | --- |
-| `archive_stats.csv` | состав архива по сайтам | `site_id, split, found_urls, downloaded, parsed, rejected` |
-| `metrics_by_site.csv` | метрики методов по сайтам | `method, site_id, split, precision, recall, exact_row_acc, name_acc, amount_acc, type_acc, cond_acc, site_success` |
-| `errors_catalog.csv` | разобранные ошибки | `error_id, site_id, method, error_type, raw_text, gold_answer, method_answer, root_cause, import_impact` |
-| `benchmarks.csv` | замеры скорости и памяти | `volume_pages, mode, seconds, peak_ram_mb, pages_per_sec` |
+| Файл | Назначение |
+|---|---|
+| data/gold_standard.csv | Эталон: 438 строк, 21 страница, 17 сайтов |
+| data/sections.csv | 28 разделов эталона: site_id,url,split,section_name,section_locator,sha256 |
+| data/evaluation_sources.csv | 28 разделов на 21 URL; archive_path относительно каталога входов |
+| data/benchmark_sources.csv | 320 разделов Big Data: 182 train, 138 holdout, 19 сайтов |
+| data/benchmark_queue.csv | Порядок 320 разделов; объёмы = первые 40/80/160/320 строк |
+| data/sources.csv | Реестр скачанных страниц u02; archive_path относительно каталога входов |
 
-## Необязательные файлы (появятся позже)
+Каталог входов: распакованный reports/expanded/archive.zip из u02 84abd4b.
+Проверка: SHA256SUMS (512 файлов) и SHA-256 каждого HTML до разбора.
+Скрипты парсеров ожидают в sources обязательные поля:
+site_id, split, url, section_name, section_locator, archive_path, sha256, status=downloaded,
+section_status=frozen_v1.
 
-| Файл | Когда нужен |
-| --- | --- |
-| `gold_standard.csv` | когда начнем разметку эталона: `site_id, split, url, row_order, service_name, price_type, amount, condition` |
-| `restart_checks.csv` | когда проверим остановку и возобновление: `mode, volume_pages, stopped_at_share, duplicates, losses` |
-| `sources.csv` | реестр источников: URL, дата, статус, категория |
+## Формат эталона и предсказаний
 
-## Правила
+Эталон: 15 колонок, UTF-8 без BOM, запятая.
+site_id,split,url,section_name,row_order,service_name,price_type,amount,amount_max,currency,unit,condition,raw_text,labeled_by,annotation_status
 
-- Кодировка любая: UTF-8 (в том числе с BOM) и cp1251 читаются автоматически.
-- Разделитель - запятая. Десятичный разделитель может быть и точкой, и запятой.
-- Лишние колонки не мешают, но и не отображаются.
-- Если файла нет или он битый, по умолчанию показывается пустая таблица и уведомление. Демо можно включить отдельно.
-- Шаблоны со всеми колонками лежат в `docs/templates/`.
+Предсказания: 14 колонок, последняя parser_version; UTF-8 без BOM.
+Подробно: docs/standard_v1.md и docs/team_csv_standard.md (в ветке координатора).
 
-## Оценка
+## Что где
 
-Контракт предсказаний и метрик: docs/evaluation.md. У metrics_by_site.csv есть tp, gold_count, pred_count, exact_count для правильного micro-усреднения; currency_acc, unit_acc, amount_max_acc для дополнительных полей. Полный итог: metrics_summary.csv. Каталог ошибок формируется с review_status=pending; причины и последствия дополняются вручную. Черновики u01 хранятся в pilot/, не в финальном gold_standard.csv.
+- data/metrics_* и data/errors_catalog.csv - старый прогон eval-v3, HISTORICAL.
+- reports/eval-v3 - HISTORICAL: 308 строк старого эталона.
+- handover/u05/provisional - PROVISIONAL train-прогон pinned A/B; не финал.
+- Финальный каталог: reports/final-evaluation-v1 (появляется после evaluate --final).

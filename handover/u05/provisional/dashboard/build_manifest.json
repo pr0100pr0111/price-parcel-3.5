@@ -1,0 +1,27 @@
+{
+  "mode": "PROVISIONAL",
+  "note": "Pinned snapshots A 1.4.2 (a8bf35d), B 1.2.0 (81e9e13), оценщик u01 4bf2fe3. Только train-разделы: holdout не запускался. Не финальные числа.",
+  "built_at": "2026-12-22T22:32:12",
+  "evaluator": "/Users/extreme/Desktop/price-parcel-pinned/u01",
+  "gold_sha256": "9a966ea0ec95e332edaad4975f783b016708bdf15439f3b628e2ba2f7ee111bb",
+  "predictions": {
+    "regex": "78bee149bcda81d37c57ac86f456cf1ba88ec032c884cd2915ef57ff68d670c2",
+    "html": "ce0aa6c8500ee4c38f64c9345374a307d2058ea425a4a5af1c69bcf57d81081d"
+  },
+  "sections_sha256": "9ef5aa0776e8c2187c3cc69f94d14de059040ab863f123766da990f88612a685",
+  "sources_sha256": "1111c58ab0efcd422bf8a3051d29ea51e2e1a238ff78bb03a5e10b6cd2026513",
+  "versions": {
+    "regex": "1.4.2",
+    "html": "1.2.0"
+  },
+  "evaluation": {
+    "final_evaluation": false,
+    "methods": [
+      "html",
+      "regex"
+    ],
+    "gold_rows": 438
+  },
+  "benchmarks_sha256": "",
+  "restart_sha256": ""
+}

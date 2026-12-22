@@ -1,0 +1,43 @@
+{
+  "rules": "FINAL-INPUTS-1",
+  "branch": "u05-dashboard",
+  "base_commit": "a1b744b7c06ced396c02a859e4f37c7dd8d4e607",
+  "snapshots": {
+    "u05-dashboard (base)": "a1b744b7c06ced396c02a859e4f37c7dd8d4e607",
+    "u02_archive": "84abd4bd8f6d9f4e247c03f70275bd070eeb93bc",
+    "parcel_a": "a8bf35da62db6a122baa10c51410214f8d08ec89",
+    "parse_b": "81e9e139f92d813d379c44b1a39015fe85719ac7",
+    "u01-evaluation": "4bf2fe3640ccb51ebf1fc601e27f9fadc86e1bbe"
+  },
+  "team_finish_package": "не найден; использован fallback по правилам FINAL-INPUTS-1",
+  "archive": {
+    "source": "u02_archive 84abd4b reports/expanded/archive.zip",
+    "sha256": "f074213fc9f17bb04f3506f2f9fd989c41d6d7badb74535b047dab32888fd8f7",
+    "unpacked_at": "/Users/extreme/Desktop/price-parcel-inputs",
+    "sections_source": "u02_archive 84abd4b reports/expanded/sections/sections.csv"
+  },
+  "checks": {
+    "sha256sums_files": 512,
+    "sha256sums_bad": 0,
+    "sections": 326,
+    "sections_bad": 0,
+    "evaluation_sources": 28,
+    "evaluation_urls": 21,
+    "benchmark_sources": 320,
+    "benchmark_train": 182,
+    "benchmark_holdout": 138,
+    "gold_rows": 438,
+    "gold_confirmed": 436,
+    "gold_needs_human_review": 2
+  },
+  "code_files": {
+    "data/gold_standard.csv": "9a966ea0ec95e332edaad4975f783b016708bdf15439f3b628e2ba2f7ee111bb",
+    "data/sections.csv": "9ef5aa0776e8c2187c3cc69f94d14de059040ab863f123766da990f88612a685",
+    "data/evaluation_sources.csv": "9b162236728fe1ef2043efdca502c96a015bc29b29cae17d8b4d0f5cfb2d3c59",
+    "data/benchmark_sources.csv": "924fa2ff1172ad732d99243fe80aede23d7b673ac9c009abf50543f74bf22f7d",
+    "data/benchmark_queue.csv": "6bf055f88661ae0031f0a40434539f508d0df86b552bdb712b2bd2462fb6707c",
+    "tools/review_25.py": "884e8efebb1c23c86de2b6a4274d794f020a9ca6f8fac4ce22dafdb0aca2b75b",
+    "tools/build_dashboard_inputs.py": "cc28a680c831b65333d0124e1732b9e1dc5cd846fcad496ac96dc9b8ec31aeef",
+    "dashboard/app.py": "0147c26cb68b6fc8e59f63004d3220c585d94577081c398a999a5df96d9997c7"
+  }
+}

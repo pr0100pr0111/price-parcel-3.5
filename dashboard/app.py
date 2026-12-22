@@ -1,38 +1,109 @@
-from pathlib import Path # пути к файлам
-import pandas as pd # таблицы
-import streamlit as st # дашборд
+from pathlib import Path
+import json
+import os
+import sys
 
-st.set_page_config(page_title="Кейс 05: прайсы", layout="wide") # настройки страницы
+import pandas as pd
+import streamlit as st
 
-current_script_path = Path(__file__).resolve() # этот файл
-dashboard_folder_path = current_script_path.parent # папка dashboard
-project_root_folder_path = dashboard_folder_path.parent # корень проекта
-data_folder_path = project_root_folder_path / "data" # папка с CSV
+st.set_page_config(page_title="Кейс 05: прайсы", layout="wide")
+
+PROJECT = Path(__file__).resolve().parents[1]
 
 
-def load_csv(file_name): # читаем CSV из data/, если он есть
-    file_path = data_folder_path / file_name
-    if not file_path.exists():
-        return pd.DataFrame() # файла нет - покажем пустую таблицу
+def data_dir_from_args():
+    # вариант 1: python run_app.py --data-dir путь
+    args = sys.argv[1:]
+    if "--data-dir" in args:
+        i = args.index("--data-dir")
+        if i + 1 < len(args):
+            return Path(args[i + 1])
+    # вариант 2: PP_DATA_DIR=путь python run_app.py
+    env = os.environ.get("PP_DATA_DIR")
+    if env:
+        return Path(env)
+    return None
+
+
+FOLDER = (data_dir_from_args() or (PROJECT / "reports" / "final-evaluation-v1")).expanduser().resolve()
+GOLD_FILE = FOLDER / "gold_standard.csv"
+if not GOLD_FILE.exists():
+    GOLD_FILE = PROJECT / "data" / "gold_standard.csv"
+
+
+def load_csv(folder, name):
+    path = folder / name
+    if not path.exists():
+        return pd.DataFrame()
     try:
-        return pd.read_csv(file_path)
-    except Exception as error: # битый файл не должен ронять дашборд
-        st.warning(f"{file_name}: {error}")
+        return pd.read_csv(path)
+    except Exception as error:
+        st.warning(f"{path}: {error}")
         return pd.DataFrame()
 
 
-gold = load_csv("gold_standard.csv")
-by_site = load_csv("metrics_by_site.csv")
-summary = load_csv("metrics_summary.csv")
-errors = load_csv("errors_catalog.csv")
-archive = load_csv("archive_stats.csv")
-benchmarks = load_csv("benchmarks.csv")
-restarts = load_csv("restart_checks.csv")
+def load_json(path):
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception as error:
+        st.warning(f"{path}: {error}")
+        return {}
+
+
+gold = load_csv(GOLD_FILE.parent, GOLD_FILE.name)
+by_site = load_csv(FOLDER, "metrics_by_site.csv")
+summary = load_csv(FOLDER, "metrics_summary.csv")
+errors = load_csv(FOLDER, "errors_catalog.csv")
+benchmarks = load_csv(FOLDER, "benchmarks.csv")
+restarts = load_csv(FOLDER, "restart_checks.csv")
+archive = load_csv(PROJECT / "data", "archive_stats.csv")
+manifest = load_json(FOLDER / "evaluation_manifest.json")
+build = load_json(FOLDER / "build_manifest.json")
 
 st.title("Кейс 05: извлечение прайсов из HTML")
+st.caption(f"Каталог эксперимента: {FOLDER}")
+
+if errors.empty and summary.empty and by_site.empty and not manifest:
+    status = "not_ready"
+elif "eval-v" in FOLDER.name:
+    status = "historical"
+elif manifest.get("final_evaluation") is True:
+    status = "final"
+elif (FOLDER / "PROVISIONAL.txt").exists() or build:
+    status = "provisional"
+elif manifest:
+    status = "unverified"
+else:
+    status = "not_ready"
+
+STATUS = {
+    "not_ready": "не готово: финального расчёта в этом каталоге нет",
+    "historical": "HISTORICAL: старый прогон, не финальная оценка",
+    "provisional": "PROVISIONAL: промежуточный прогон, не финальные метрики",
+    "final": "финальный расчёт: evaluate --final",
+    "unverified": "не готово: нет манифеста финального запуска",
+}
+if status == "not_ready":
+    st.info("Не готово. Соберите результаты: python tools/build_dashboard_inputs.py ... "
+            "или укажите каталог: python run_app.py --data-dir ПУТЬ")
+elif status in {"historical", "provisional", "unverified"}:
+    st.warning(STATUS[status])
+elif status == "final":
+    st.success(STATUS[status])
+
+if manifest:
+    with st.expander("Манифест эксперимента"):
+        st.json(manifest)
+if build:
+    with st.expander("Как собран этот каталог"):
+        st.json(build)
+
+USABLE = status in {"historical", "provisional", "final"}
 
 
-def all_values(column, *tables): # все значения колонки из нескольких таблиц
+def all_values(column, *tables):
     values = set()
     for table in tables:
         if column in table.columns:
@@ -42,17 +113,17 @@ def all_values(column, *tables): # все значения колонки из �
 
 site_options = all_values("site_id", gold, by_site, errors, archive)
 site_ids = st.sidebar.multiselect("Сайты", site_options, site_options)
-method_options = all_values("method", by_site, summary, errors)
+method_options = all_values("method", by_site, summary, errors, benchmarks, restarts)
 methods = st.sidebar.multiselect("Методы", method_options, method_options)
 split_option = st.sidebar.radio("Выборка", ["Все", "train", "holdout"])
 
 
-def filtered(table): # применяем фильтры к таблице
+def filtered(table):
     if table.empty:
         return table
     if "site_id" in table.columns:
         table = table[table["site_id"].astype(str).isin(site_ids)]
-    if "method" in table.columns:
+    if "method" in table.columns and methods:
         table = table[table["method"].astype(str).isin(methods)]
     if split_option != "Все" and "split" in table.columns:
         table = table[table["split"].astype(str) == split_option]
@@ -61,7 +132,7 @@ def filtered(table): # применяем фильтры к таблице
 
 tabs = st.tabs(["Архив", "Качество", "Ошибки", "Производительность", "Эталон"])
 
-with tabs[0]: # архив: сколько нашли, скачали и разобрали
+with tabs[0]:
     table = filtered(archive)
     if table.empty:
         st.info("Нет данных: data/archive_stats.csv")
@@ -73,64 +144,72 @@ with tabs[0]: # архив: сколько нашли, скачали и раз�
         col4.metric("Отклонено", int(table["rejected"].sum()))
         st.dataframe(table, width="stretch", hide_index=True)
 
-with tabs[1]: # качество методов
-    st.markdown("**Метрики по строкам (micro), средние по сайтам (macro) и доля успешных сайтов**")
-    table = filtered(summary)
-    if table.empty:
-        st.info("Нет данных: data/metrics_summary.csv")
+with tabs[1]:
+    if not USABLE:
+        st.info("Не готово: нет метрик финального или промежуточного прогона.")
     else:
-        columns = [c for c in ["method", "split", "sites", "precision", "recall", "exact_row_acc",
-                               "exact_row_precision", "exact_row_recall", "macro_precision",
-                               "macro_recall", "macro_exact_row_acc", "parsed_sites_share"]
-                   if c in table.columns]
-        st.dataframe(table[columns], width="stretch", hide_index=True)
-        accuracy_columns = [c for c in ["name_acc", "type_acc", "amount_acc", "amount_max_acc",
-                                        "currency_acc", "unit_acc", "cond_acc"] if c in table.columns]
-        if accuracy_columns:
-            st.markdown("**Точность по полям**")
-            st.dataframe(table[["method", "split"] + accuracy_columns], width="stretch", hide_index=True)
-        pair_columns = [c for c in [
-            "service_name_precision", "service_name_recall", "price_type_precision",
-            "price_type_recall", "amount_precision", "amount_recall", "amount_max_precision",
-            "amount_max_recall", "currency_precision", "currency_recall", "unit_precision",
-            "unit_recall", "condition_precision", "condition_recall"] if c in table.columns]
-        if pair_columns:
-            st.markdown("**Precision и recall по полям**")
-            st.dataframe(table[["method", "split"] + pair_columns], width="stretch", hide_index=True)
-    table = filtered(by_site)
-    if table.empty:
-        st.info("Нет данных: data/metrics_by_site.csv")
-    else:
-        columns = [c for c in ["method", "site_id", "split", "tp", "gold_count", "pred_count",
-                               "precision", "recall", "exact_row_acc", "site_success"]
-                   if c in table.columns]
-        st.dataframe(table[columns], width="stretch", hide_index=True)
+        st.markdown("**Метрики по строкам (micro), средние по сайтам (macro) и доля успешных сайтов**")
+        table = filtered(summary)
+        if table.empty:
+            st.info("Нет данных: metrics_summary.csv")
+        else:
+            columns = [c for c in ["method", "split", "sites", "precision", "recall", "exact_row_acc",
+                                   "exact_row_precision", "exact_row_recall", "macro_precision",
+                                   "macro_recall", "macro_exact_row_acc", "parsed_sites_share"]
+                       if c in table.columns]
+            st.dataframe(table[columns], width="stretch", hide_index=True)
+            accuracy_columns = [c for c in ["name_acc", "type_acc", "amount_acc", "amount_max_acc",
+                                            "currency_acc", "unit_acc", "cond_acc"] if c in table.columns]
+            if accuracy_columns:
+                st.markdown("**Точность по полям**")
+                st.dataframe(table[["method", "split"] + accuracy_columns], width="stretch", hide_index=True)
+            pair_columns = [c for c in [
+                "service_name_precision", "service_name_recall", "price_type_precision",
+                "price_type_recall", "amount_precision", "amount_recall", "amount_max_precision",
+                "amount_max_recall", "currency_precision", "currency_recall", "unit_precision",
+                "unit_recall", "condition_precision", "condition_recall"] if c in table.columns]
+            if pair_columns:
+                st.markdown("**Precision и recall по полям**")
+                st.dataframe(table[["method", "split"] + pair_columns], width="stretch", hide_index=True)
+        table = filtered(by_site)
+        if table.empty:
+            st.info("Нет данных: metrics_by_site.csv")
+        else:
+            columns = [c for c in ["method", "site_id", "split", "tp", "gold_count", "pred_count",
+                                   "precision", "recall", "exact_row_acc", "site_success"]
+                       if c in table.columns]
+            st.dataframe(table[columns], width="stretch", hide_index=True)
 
-with tabs[2]: # ошибки
-    table = filtered(errors)
-    if table.empty:
-        st.info("Нет данных: data/errors_catalog.csv")
+with tabs[2]:
+    if not USABLE:
+        st.info("Не готово: нет каталога ошибок текущего прогона.")
     else:
-        error_types = sorted(table["error_type"].dropna().astype(str).unique())
-        chosen_type = st.selectbox("Тип ошибки", ["Все"] + error_types)
-        if chosen_type != "Все":
-            table = table[table["error_type"] == chosen_type]
-        if "review_status" in table.columns:
-            reviewed = int((table["review_status"] == "reviewed").sum())
-            st.caption(f"Ошибок: {len(table)}, разобрано: {reviewed}")
-        st.dataframe(table, width="stretch", hide_index=True)
+        table = filtered(errors)
+        if table.empty:
+            st.info("Нет данных: errors_catalog.csv")
+        else:
+            error_types = sorted(table["error_type"].dropna().astype(str).unique())
+            chosen_type = st.selectbox("Тип ошибки", ["Все"] + error_types)
+            if chosen_type != "Все":
+                table = table[table["error_type"] == chosen_type]
+            if "review_status" in table.columns:
+                reviewed = int((table["review_status"] == "reviewed").sum())
+                st.caption(f"Ошибок: {len(table)}, разобрано: {reviewed}")
+            st.dataframe(table, width="stretch", hide_index=True)
 
-with tabs[3]: # производительность
+with tabs[3]:
     for title, file_name, table in [("Замеры скорости", "benchmarks.csv", benchmarks),
                                     ("Остановка и возобновление", "restart_checks.csv", restarts)]:
         st.markdown(f"**{title}**")
         table = filtered(table)
         if table.empty:
-            st.info(f"Нет данных: data/{file_name}")
+            st.info(f"Нет данных: {FOLDER / file_name}")
         else:
             st.dataframe(table, width="stretch", hide_index=True)
+            if "method" in table.columns:
+                st.caption("Методы в файле: " + ", ".join(sorted(table["method"].dropna().astype(str).unique())))
 
-with tabs[4]: # эталон
+with tabs[4]:
     table = filtered(gold)
     if table.empty:
         st.info("Нет данных: data/gold_standard.csv")
@@ -148,4 +227,5 @@ with tabs[4]: # эталон
 with st.expander("Ограничения"):
     st.write("Только HTML-таблицы и простые блоки, без PDF и сложного JavaScript. "
              "Holdout не используется для настройки правил. "
-             "Оценка идет по размеченным разделам, результаты за их пределами не оцениваются.")
+             "Оценка идет по размеченным разделам, результаты за их пределами не оцениваются. "
+             "PROVISIONAL и HISTORICAL не годятся для финальной сдачи.")
