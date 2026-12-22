@@ -1,7 +1,7 @@
 {
   "category": "Ремонт мобильной цифровой техники: смартфоны и планшеты",
   "status": "reviewed_gold_owner_evidence_pending",
-  "note": "454 confirmed; 114 independently reviewed per coordinator statement. Published operator identity verified for 8 sites; affiliation and remaining identities remain unverified. Holdout was previously viewed.",
+  "note": "454 confirmed; 114 independently reviewed per coordinator statement. Published identity confirmed for 9 sites; 8 unresolved. No affiliation proof; holdout previously viewed.",
   "sites": [
     {
       "site_id": "printservis",
@@ -40,8 +40,8 @@
       "url": "https://kompyuternaya.spb.ru/uslugi/remont-telefonov",
       "split": "train",
       "owner_group": "inn:7838108277",
-      "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck"
+      "ownership_verified": true,
+      "owner_review_status": "published_legal_details_on_service_price_page_affiliation_not_excluded"
     },
     {
       "site_id": "repairmobile",
