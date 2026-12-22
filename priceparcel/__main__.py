@@ -18,6 +18,8 @@ e.add_argument('--final', action='store_true', help='Потребовать по
 e.add_argument('--dataset', default='config/dataset.json')
 e.add_argument('--review-folder')
 e.add_argument('--review-source-gold')
+e.add_argument('--review-base-gold')
+e.add_argument('--review-exclusions')
 e.add_argument('--sources')
 e.add_argument('--sections')
 e.add_argument('--state-db')
@@ -66,7 +68,8 @@ if a.command == 'evaluate' and a.final:
     if len(a.prediction) != 2 or len({item.split('=',1)[0] for item in a.prediction}) != 2:
         p.error('--final требует два разных метода')
     try:
-        final_evidence = final_gate(a.gold, a.dataset, a.review_folder, a.review_source_gold)
+        final_evidence = final_gate(a.gold, a.dataset, a.review_folder, a.review_source_gold,
+                                    a.review_base_gold, a.review_exclusions)
         from .handover import inspect_handover
         handover = inspect_handover(a.gold, a.sources, a.dataset, dict(item.split('=',1) for item in a.prediction), state_db_path=a.state_db, sections_path=a.sections)
         if not handover['technical_ready']:

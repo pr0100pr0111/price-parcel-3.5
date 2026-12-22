@@ -19,6 +19,7 @@
     "report": "reports/final_report.md",
     "dashboard": "dashboard/app.py",
     "requirements": "requirements.txt",
-    "readme": "README.md"
+    "readme": "README.md",
+    "review_reconciliation": "data/review-final-v1/reconciliation_pending.csv"
   }
 }

@@ -26,21 +26,21 @@
     },
     "report_md": {
       "path": "reports/final_report.md",
-      "sha256": "d007b4c291de301acff9b810905726a9547e24327259fc4abc23f1fbb4ecede8"
+      "sha256": "b72ab938f9ef253d2d3f7d75cbc3995f4adcea7edf7c05030b48a2fbab15ed3d"
     },
     "report_pdf": {
       "path": "Price_Parcel_отчет.pdf",
-      "sha256": "3e555eb87eb36e9783d3395c14bf864681c603785ef64ce12c347d03b72d2ed5"
+      "sha256": "7acfbfcc0d549acf90e258777a8b5847889d8e37f5fe74188eccde15bbc06c9c"
     },
     "slides_pdf": {
       "path": "Price_Parcel_защита.pdf",
-      "sha256": "a24a6275290338af0f566fdac1f2ed909198583c6cb73f08f5fc1a7d4449eb07"
+      "sha256": "51cd3156a74a564304af3eea0f19baa95c50f4e49f242326ee14996a8b21276e"
     }
   },
   "category_offer_count": 447,
   "reviewed_category_count": 113,
   "methods": "A1.4.3/B1.2.0",
-  "core_tests": 56,
+  "core_tests": 61,
   "A_tests": 71,
   "B_tests": 3,
   "dashboard_smoke": 4,
@@ -48,9 +48,10 @@
   "collector_offline_restart_pages": 326,
   "formal_final_ready": false,
   "remaining": [
-    "owner identity / affiliation",
-    "formal final projection support",
-    "open PR with reviewer"
+    "Проверить владельцев восьми сайтов и возможные связи train/holdout",
+    "Выполнить формальный расчёт и сохранить итоговые таблицы после проверки владельцев",
+    "Открыть PR и назначить ревьюера"
   ],
-  "slides_pushed": false
+  "slides_pushed": false,
+  "formal_final_projection_supported": true
 }

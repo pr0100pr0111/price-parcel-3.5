@@ -81,3 +81,39 @@ def check_review_completion(folder, source_gold, final_gold):
                 field_agreement=result['agreements']/(len(keys)*len(FIELDS)),
                 evidence_sha256={name: hashlib.sha256((folder/name).read_bytes()).hexdigest() for name in ['sample_manifest.json','review_coord.csv','review_u05.csv','reconciliation_pending.csv'] if (folder/name).exists()},
                 note='Проверена связность документов. Фактическую независимость и участие людей подтверждает координатор.')
+
+
+def check_review_projection(folder, source_gold, base_gold, final_gold, exclusions):
+    """Verify a documented, exact subset of an already reviewed and reconciled gold file."""
+    proof = check_review_completion(folder, source_gold, base_gold)
+    base = read_csv(base_gold)
+    final = read_csv(final_gold)
+    removed = read_csv(exclusions)
+    check_gold(final)
+    check_gold(removed)
+    base_by_key = {row_key(row): row for row in base}
+    final_by_key = {row_key(row): row for row in final}
+    removed_by_key = {row_key(row): row for row in removed}
+    if not removed or not final or set(final_by_key) & set(removed_by_key):
+        raise ValueError('Подмножество и исключения должны быть непустыми и не пересекаться')
+    if set(final_by_key) | set(removed_by_key) != set(base_by_key):
+        raise ValueError('Подмножество и исключения не покрывают исходный эталон')
+    if any(row != base_by_key[key] for key, row in {**final_by_key, **removed_by_key}.items()):
+        raise ValueError('Содержимое или статус строк подмножества изменён после сверки')
+    manifest = json.loads((Path(folder) / 'sample_manifest.json').read_text(encoding='utf-8'))
+    retained = [key for key in manifest['row_keys'] if key in final_by_key]
+    if len(retained) < math.ceil(len(final) * .25):
+        raise ValueError('В подмножестве проверено менее 25% строк')
+    retained_set = set(retained)
+    retained_disagreements = [row for row in inspect_review_forms(folder)['diffs']
+                              if row['row_key'] in retained_set]
+    field_comparisons = len(retained) * len(FIELDS)
+    return {**proof, 'final_gold_sha256': hashlib.sha256(Path(final_gold).read_bytes()).hexdigest(),
+            'base_gold_sha256': hashlib.sha256(Path(base_gold).read_bytes()).hexdigest(),
+            'exclusions_sha256': hashlib.sha256(Path(exclusions).read_bytes()).hexdigest(),
+            'base_rows': len(base), 'excluded_rows': len(removed), 'final_rows': len(final),
+            'reviewed_rows': len(retained), 'retained_row_keys': retained,
+            'base_disagreements': proof['disagreements'],
+            'disagreements': len(retained_disagreements), 'resolutions': len(retained_disagreements),
+            'field_agreement': (field_comparisons - len(retained_disagreements)) / field_comparisons,
+            'note': 'Проверено подмножество исходной выборки; исключения и историю просмотра holdout необходимо раскрыть.'}

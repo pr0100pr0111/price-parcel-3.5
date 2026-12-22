@@ -65,6 +65,8 @@ def main():
     p.add_argument('--dataset', default=str(ROOT / 'config/dataset.json'))
     p.add_argument('--review-source', default=str(ROOT / 'data/review-source-v1.csv'))
     p.add_argument('--review-folder', default=str(ROOT / 'data/review-final-v1'))
+    p.add_argument('--review-base-gold')
+    p.add_argument('--review-exclusions')
     p.add_argument('--benchmarks', help='CSV замеров (может содержать method)')
     p.add_argument('--restart', help='CSV проверок перезапуска (может содержать method)')
     p.add_argument('--final', action='store_true')
@@ -85,6 +87,8 @@ def main():
     sections = need(a.sections, 'sections')
     dataset = need(a.dataset, 'dataset') if a.final else None
     if a.final:
+        if bool(a.review_base_gold) != bool(a.review_exclusions):
+            p.error('--review-base-gold and --review-exclusions must be provided together')
         if sources is None:
             p.error('--final requires --sources or --inputs-dir')
         sources = need(sources, 'sources')
@@ -112,6 +116,9 @@ def main():
             '--review-source-gold', str(Path(a.review_source).resolve()),
             '--review-folder', str(Path(a.review_folder).resolve()),
         ]
+        if a.review_base_gold:
+            cmd += ['--review-base-gold', str(need(a.review_base_gold, 'review-base-gold')),
+                    '--review-exclusions', str(need(a.review_exclusions, 'review-exclusions'))]
     else:
         cmd += ['--strict-contract']
 

@@ -12,7 +12,7 @@ from priceparcel.evaluation import FIELDS, write_csv
 from priceparcel.final_gate import final_gate
 from priceparcel.quality import gold_readiness
 from priceparcel.review import compare_reviews
-from priceparcel.review_completion import check_review_completion, row_key
+from priceparcel.review_completion import check_review_completion, check_review_projection, row_key
 
 
 class FinalGateTests(unittest.TestCase):
@@ -105,6 +105,28 @@ class FinalGateTests(unittest.TestCase):
         final=[dict(row,amount='1500') if row_key(row)==target else row for row in self.rows]
         write_csv(self.gold,final,GOLD)
         self.assertTrue(check_review_completion(self.root,self.source,self.gold)['passed'])
+
+    def test_projection_reports_only_retained_review_disagreements(self):
+        self.edit_form('review_u05.csv', 'amount', '1500')
+        compare_reviews(self.root)
+        path = self.root / 'reconciliation_pending.csv'
+        with path.open(encoding='utf-8', newline='') as stream:
+            decisions = list(csv.DictReader(stream))
+        decisions[0].update(final_value='1500', resolution_reason='Synthetic fixture decision')
+        write_csv(path, decisions, list(decisions[0]))
+        removed_key = row_key(self.selected[0])
+        base = [dict(row, amount='1500') if row_key(row) == removed_key else row for row in self.rows]
+        write_csv(self.gold, base, GOLD)
+        sampled = set(self.manifest['row_keys'])
+        removed_keys = {removed_key} | {row_key(row) for row in base if row_key(row) not in sampled}
+        removed_keys = {removed_key} | set(sorted(removed_keys - {removed_key})[:3])
+        subset, excluded = self.root / 'subset.csv', self.root / 'excluded.csv'
+        write_csv(subset, [row for row in base if row_key(row) not in removed_keys], GOLD)
+        write_csv(excluded, [row for row in base if row_key(row) in removed_keys], GOLD)
+        proof = check_review_projection(self.root, self.source, self.gold, subset, excluded)
+        self.assertEqual(proof['base_disagreements'], 1)
+        self.assertEqual(proof['disagreements'], 0)
+        self.assertEqual(proof['field_agreement'], 1.0)
 
     def test_unreviewed_content_changes_and_edited_source_text_rejected(self):
         sample=set(self.manifest['row_keys'])

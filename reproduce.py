@@ -28,6 +28,8 @@ def main():
     p.add_argument('--final',action='store_true')
     p.add_argument('--review-source',type=Path)
     p.add_argument('--review-folder',type=Path)
+    p.add_argument('--review-base-gold',type=Path)
+    p.add_argument('--review-exclusions',type=Path)
     p.add_argument('--benchmarks',type=Path)
     p.add_argument('--restart',type=Path)
     p.add_argument('--gold',type=Path,default=ROOT/'data/gold_standard.csv')
@@ -42,7 +44,11 @@ def main():
         if not all([a.review_source,a.review_folder,a.benchmarks,a.restart]):
             p.error('--final requires review-source, review-folder, benchmarks and restart')
         from priceparcel.final_gate import final_gate
-        final_gate(a.gold.resolve(),ROOT/'config/dataset.json',a.review_folder,a.review_source)
+        try:
+            final_gate(a.gold.resolve(),ROOT/'config/dataset.json',a.review_folder,a.review_source,
+                       a.review_base_gold,a.review_exclusions)
+        except (ValueError, KeyError, OSError) as error:
+            p.error(str(error))
     sources=a.sources.resolve()
     manifest_hash=hashlib.sha256(sources.read_bytes()).hexdigest()
     output.mkdir(parents=True)
@@ -62,6 +68,9 @@ def main():
         '--note','A 1.4.3 / B 1.2.0; real attempts on all 28 sections; B exit 2 denotes explicit partial errors']
     if a.final:
         command.extend(['--final','--review-source',str(a.review_source.resolve()),'--review-folder',str(a.review_folder.resolve())])
+        if a.review_base_gold and a.review_exclusions:
+            command.extend(['--review-base-gold',str(a.review_base_gold.resolve()),
+                            '--review-exclusions',str(a.review_exclusions.resolve())])
     for flag,value in [('benchmarks',a.benchmarks),('restart',a.restart)]:
         if value:command.extend(['--'+flag,str(value.resolve())])
     run(command,ROOT,output/'dashboard.log')

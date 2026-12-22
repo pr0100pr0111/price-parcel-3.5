@@ -13,3 +13,13 @@ python reproduce.py --final --out ../final-run --review-source data/review-sourc
 4. Подготовить открытый PR в main, назначить biqiboqi ревьюером. Merge после одобрения.
 
 Изменение версий парсеров или очереди требует новых замеров. Текущий код соответствует freeze эксперимента на 320 разделах.
+
+## Профильное подмножество 447
+
+Формальный оценщик поддерживает сохранённую проекцию исходной проверки. Он сверяет исходные ответы и решения, точное разбиение 454 на 447 и 7 исключений, неизменность полей и не менее 25% проверенных строк. Изменение выборки после просмотра holdout и его ограничения всё равно необходимо раскрывать. После завершения проверки владельцев и определения групп запуск:
+
+```bash
+python reproduce.py --final --out ../final-category-447 --gold reports/category_447/gold_447.csv --sections reports/category_447/sections_447.csv --sources reports/category_447/evaluation_sources_447.csv --review-source data/review-source-v1.csv --review-folder data/review-final-v1 --review-base-gold data/gold_standard.csv --review-exclusions reports/category_447/excluded_navigator_offers.csv --benchmarks data/benchmarks.csv --restart data/restart_checks.csv
+```
+
+Для контроля комплекта используется `python scripts/check_submission.py --root . --spec config/submission_category_447.json --out ../submission-category-447.json` после размещения финального манифеста и таблиц по указанным в конфигурации путям.
