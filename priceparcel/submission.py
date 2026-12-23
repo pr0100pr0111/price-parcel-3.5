@@ -44,9 +44,25 @@ def verify_submission(root, specification):
                 issues.append('evaluation_not_final')
             if manifest.get('gold_sha256')!=hashes['gold']:
                 issues.append('evaluation_gold_changed')
+            recorded_inputs = manifest.get('final_evidence', {}).get('handover', {}).get('inputs', {})
+            for role in ('gold', 'dataset', 'sources', 'sections'):
+                if recorded_inputs.get(role, {}).get('sha256') != hashes.get(role):
+                    issues.append('evaluation_input_changed:' + role)
             for method,role in [('regex','prediction_a'),('html','prediction_b')]:
                 if manifest.get('predictions',{}).get(method)!=hashes[role]:
                     issues.append('evaluation_prediction_changed:'+method)
+            artifacts = manifest.get('artifact_sha256', {})
+            for name, role in [('metrics_by_site.csv', 'metrics_by_site'),
+                               ('metrics_summary.csv', 'metrics_summary'),
+                               ('errors_catalog.csv', 'errors_catalog')]:
+                if artifacts and artifacts.get(name) != hashes[role]:
+                    issues.append('evaluation_artifact_changed:' + role)
+            if files.get('error_analysis'):
+                analysis = manifest.get('error_analysis', {})
+                if analysis.get('analyses_sha256') != hashes['error_analysis']:
+                    issues.append('error_analysis_not_bound_to_evaluation')
+                if analysis.get('analyzed_records', 0) < 15:
+                    issues.append('insufficient_analyzed_errors')
             evidence=manifest.get('final_evidence',{}).get('independent_review',{})
             if evidence.get('evidence_sha256')!=proof['independent_review']['evidence_sha256']:
                 issues.append('review_documents_changed_after_evaluation')
@@ -54,6 +70,18 @@ def verify_submission(root, specification):
                 for name in ('base_gold_sha256', 'exclusions_sha256', 'final_gold_sha256'):
                     if evidence.get(name) != proof['independent_review'].get(name):
                         issues.append('review_projection_changed_after_evaluation:'+name)
+            if files.get('owner_acceptance'):
+                decision = json.loads(files['dataset'].read_text(encoding='utf-8')).get('owner_assessment', {})
+                receipt = json.loads(files['owner_acceptance'].read_text(encoding='utf-8'))
+                if (decision.get('decision') != receipt.get('decision') or
+                        decision.get('reviewed_by') != receipt.get('accepted_by') or
+                        decision.get('statement') != receipt.get('statement') or
+                        set(decision.get('accepted_sites', [])) != set(receipt.get('accepted_sites', []))):
+                    issues.append('owner_acceptance_receipt_mismatch')
+            if files.get('archive') and files.get('archive_verification'):
+                archive_receipt = json.loads(files['archive_verification'].read_text(encoding='utf-8'))
+                if hashes['archive'] != archive_receipt.get('corrected_zip_sha256'):
+                    issues.append('archive_hash_mismatch')
         except (ValueError,KeyError,OSError) as error:
             issues.append('final_evidence:'+str(error))
     return dict(automated_checks_passed=not issues,issues=issues,file_sha256=hashes,

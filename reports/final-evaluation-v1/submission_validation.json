@@ -1,0 +1,43 @@
+{
+  "automated_checks_passed": true,
+  "issues": [],
+  "file_sha256": {
+    "gold": "e16a1f0160032b7484d7ca37edbf71bee0af64065a8e6402d4e500aecc2656b9",
+    "dataset": "7839637e80c889438512829e5bb81e11f70ca19006e0a8b81f2215e9abea11a1",
+    "sources": "1d0351ba0a22725e97d88d841a779122cacb54e7d17edfd6786dcba3d785ac44",
+    "sections": "f6bea23cd3bb5e728cb82ab56491f03d9f55cbea65fc0d4e579423a28ca7697c",
+    "prediction_a": "810e67eb5a2cc052a9ecb06b2d8cc750f4b614c3beba929df61b19813fbb879e",
+    "prediction_b": "bda060ce7190020c8b4fe9a9acd2bbecd284f9952064c378739942efbad3bc7c",
+    "review_source": "b555e973d0a198bf1b4e78b46486fd3208d472ce444e43a8bf760c9ec242fa36",
+    "review_manifest": "454d604df77f9195adbf53fb46f8b731296b229e3132303d65b7c64243cbae1d",
+    "review_coord": "7f4934a9d78c5f199416bba28a69a18f706b9e6767a5469952864708efbf13fc",
+    "review_u05": "cd3963691e2c90db39fa010ed8deb8406ae95d62cc7e84cc9b672c459f0a93b8",
+    "evaluation_manifest": "ac8e7da8e9b5cf0e1d35f6abf7a79cd99f266af1012cf9716a7040607bd0ab99",
+    "metrics_by_site": "049efecd68197335f1dacbbdde9acc197bf81585f203459c906771ba0f8fe8ac",
+    "metrics_summary": "4cf84aa0cf623df6e22e3329f77c7c080b729545377034ed9e7505066393bbfd",
+    "errors_catalog": "5e9c55391f6b41141b5f4370741abb85c7ebd17f3091b9bb7f7b44ff0dc3d4ca",
+    "benchmarks": "71947eabe410aec2c0d2de3923083baeb10838f36d180a85d9ea42b296d655de",
+    "restart": "e31753615706aba6dd1787e6fc9117481c685c016f71789bb9a6b33c4352bd27",
+    "report": "6b33014da4b9cd087309abf14ad519c366b9ec7e07f3ac02d9ba09e8f111a5cb",
+    "dashboard": "ebb5446c602c0f14b6909c17e9022b64fc3a6fa89692e89492cdf942005072dc",
+    "requirements": "467e28e80e0b5350bb7a3152546c88b800afb6f0b230b07b77cf1298ea85f0db",
+    "readme": "0a41be258b7aed8bd8dd0a5637ef89461606664f8989b7bbfeb18ee2cf646e82",
+    "review_base_gold": "b555e973d0a198bf1b4e78b46486fd3208d472ce444e43a8bf760c9ec242fa36",
+    "review_exclusions": "73aefbe1161f861d23bd8ef23fb4fa483b691873060be127d41aa915cf067a27",
+    "review_reconciliation": "7a84819e5079f16f3c41e27d316e020663864d60548c00cae691375150c9ae0a",
+    "error_analysis": "e8dd87bfb51a4d9d9164acb3c37dc61cf576c40c584127e9b6a68562373efc2d",
+    "owner_acceptance": "99939b3d265bd2280bc618b61187d1c8939ec4a987418e53caf68f72d3f6736e",
+    "archive": "2416b133f82eadde41e115c62bede76cfb734d18311b1724c66e6a41e4960b33",
+    "archive_verification": "862080cb722bab4a5c2867b40657bcf3b29da086b167e3a9c78e8a521cb2bdba",
+    "collector": "0850b147e26daa2363983dd73d844ed3fa315b80604afa16e7f4da905249f6b7",
+    "benchmark_evidence": "7ff02f9e72842dba489c3a292f0980f0099d59f6365852587b640dc9930be4d5"
+  },
+  "required_manual_checks": [
+    "Big Data: реальные объёмы, одинаковое окружение, память всех процессов, объяснение замеров",
+    "Минимум 15 актуальных ошибок: достоверные причины и последствия",
+    "Доказательства владельцев и история использования holdout",
+    "Чистая установка всего проекта, дашборд, содержательный отчёт и готовые слайды",
+    "Открытый PR в main, biqiboqi с write и назначением ревьюером"
+  ],
+  "note": "Pass is not approval of scientific conclusions or human participation. Nothing deleted or changed."
+}

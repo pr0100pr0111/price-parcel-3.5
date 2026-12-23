@@ -36,6 +36,10 @@ class SubmissionProjectionTests(unittest.TestCase):
                 '--prediction', 'html=' + str(ROOT / 'reports/category_447/predictions_b.csv'),
                 '--version', 'regex=1.4.3', '--version', 'html=1.2.0', '--out', str(evaluation)]
             subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True)
+            subprocess.run([sys.executable, str(ROOT / 'scripts/attach_error_analysis.py'),
+                            '--evaluation', str(evaluation), '--analyses',
+                            str(ROOT / 'reports/category_447/analyzed_errors.csv')],
+                           cwd=ROOT, check=True, capture_output=True, text=True)
             package = folder / 'package'
             generated = {'evaluation_manifest', 'metrics_by_site', 'metrics_summary', 'errors_catalog'}
             for role, name in spec['files'].items():
@@ -50,6 +54,13 @@ class SubmissionProjectionTests(unittest.TestCase):
             exclusions.write_bytes(exclusions.read_bytes() + b'\n')
             result = verify_submission(package, spec)
             self.assertIn('review_projection_changed_after_evaluation:exclusions_sha256', result['issues'])
+            shutil.copyfile(ROOT / spec['files']['review_exclusions'], exclusions)
+            submitted_dataset = package / spec['files']['dataset']
+            changed_dataset = json.loads(submitted_dataset.read_text())
+            changed_dataset['note'] = 'Changed after evaluation'
+            submitted_dataset.write_text(json.dumps(changed_dataset), encoding='utf-8')
+            result = verify_submission(package, spec)
+            self.assertIn('evaluation_input_changed:dataset', result['issues'])
 
 
 if __name__ == '__main__':

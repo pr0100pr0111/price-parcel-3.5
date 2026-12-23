@@ -35,8 +35,19 @@ def gold_readiness(rows, dataset):
         if group:
             owner_groups[group] = site['split']
     unverified = sorted(sid for sid in covered if sites[sid].get('ownership_verified') is not True)
-    if unverified:
-        problems.append('Не подтверждены владельцы размеченных сайтов: '+', '.join(unverified))
+    decision = dataset.get('owner_assessment', {})
+    accepted = set()
+    if (decision.get('decision') == 'accept_incomplete_evidence'
+            and decision.get('reviewed_by') == 'u01'
+            and isinstance(decision.get('statement'), str)
+            and decision['statement'].strip()
+            and isinstance(decision.get('accepted_sites'), list)):
+        accepted = {sid for sid in decision['accepted_sites'] if isinstance(sid, str)}
+    accepted_unverified = sorted(sid for sid in unverified if sid in accepted
+                                 and sites[sid].get('owner_review_status') == 'coordinator_accepted_uncertain')
+    pending = sorted(set(unverified) - set(accepted_unverified))
+    if pending:
+        problems.append('Не подтверждены владельцы размеченных сайтов: '+', '.join(pending))
     unconfirmed = len(rows)-len(confirmed_rows)
     if unconfirmed:
         problems.append('Все строки итогового эталона должны быть подтверждены человеком')
@@ -46,4 +57,7 @@ def gold_readiness(rows, dataset):
     return dict(unconfirmed_rows=unconfirmed, verified_owner_groups=len(verified_groups), total_rows=len(rows), confirmed_rows=len(confirmed_rows), confirmed_pages=len(pages),
                 confirmed_sites=len(covered), confirmed_by_split=dict(splits),
                 confirmed_by_labeler=dict(Counter(r['labeled_by'] for r in confirmed_rows)),
-                owner_checks_pending=unverified, ready=not problems, problems=list(dict.fromkeys(problems)))
+                owner_checks_pending=pending, owner_identity_unverified=unverified,
+                coordinator_accepted_unverified=accepted_unverified,
+                owner_assessment=decision if accepted_unverified else {},
+                ready=not problems, problems=list(dict.fromkeys(problems)))

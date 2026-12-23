@@ -22,6 +22,12 @@
     "readme": "README.md",
     "review_base_gold": "data/gold_standard.csv",
     "review_exclusions": "reports/category_447/excluded_navigator_offers.csv",
-    "review_reconciliation": "data/review-final-v1/reconciliation_pending.csv"
+    "review_reconciliation": "data/review-final-v1/reconciliation_pending.csv",
+    "error_analysis": "reports/category_447/analyzed_errors.csv",
+    "owner_acceptance": "reports/coordinator_decisions/owner_acceptance.json",
+    "archive": "data/archive_320.zip",
+    "archive_verification": "handover/u02_order_fix/verification.json",
+    "collector": "collector/collector.py",
+    "benchmark_evidence": "reports/benchmark-a143/evidence.zip"
   }
 }

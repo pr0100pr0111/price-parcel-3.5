@@ -1,7 +1,7 @@
 {
   "category": "Ремонт мобильной цифровой техники: смартфоны и планшеты",
-  "status": "reviewed_gold_owner_evidence_pending",
-  "note": "454 confirmed; 114 independently reviewed per coordinator statement. Published identity confirmed for 9 sites; 8 unresolved. No affiliation proof; holdout previously viewed.",
+  "status": "coordinator_accepted_reviewed_sources",
+  "note": "454 confirmed; 114 independently reviewed per coordinator statement. Nine published identities; eight incomplete identities accepted by coordinator, affiliation not excluded. Holdout previously viewed.",
   "sites": [
     {
       "site_id": "printservis",
@@ -17,7 +17,7 @@
       "split": "train",
       "owner_group": "candidate:usbshop44",
       "ownership_verified": false,
-      "owner_review_status": "pending_source_capture"
+      "owner_review_status": "coordinator_accepted_uncertain"
     },
     {
       "site_id": "click_s",
@@ -33,7 +33,7 @@
       "split": "train",
       "owner_group": "candidate:remont_telefonov_spb",
       "ownership_verified": false,
-      "owner_review_status": "pending"
+      "owner_review_status": "coordinator_accepted_uncertain"
     },
     {
       "site_id": "kompyuternaya_spb",
@@ -49,7 +49,7 @@
       "split": "train",
       "owner_group": "candidate:repairmobile",
       "ownership_verified": false,
-      "owner_review_status": "pending"
+      "owner_review_status": "coordinator_accepted_uncertain"
     },
     {
       "site_id": "dilaxy",
@@ -57,7 +57,7 @@
       "split": "train",
       "owner_group": "inn:470310866941",
       "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck"
+      "owner_review_status": "coordinator_accepted_uncertain"
     },
     {
       "site_id": "tvoy_servis",
@@ -65,7 +65,7 @@
       "split": "train",
       "owner_group": "inn:772084848708",
       "ownership_verified": false,
-      "owner_review_status": "source_captured_pending_crosscheck"
+      "owner_review_status": "coordinator_accepted_uncertain"
     },
     {
       "site_id": "rabit",
@@ -105,7 +105,7 @@
       "split": "train",
       "owner_group": "candidate:aiti_nn",
       "ownership_verified": false,
-      "owner_review_status": "pending"
+      "owner_review_status": "coordinator_accepted_uncertain"
     },
     {
       "site_id": "quantumservice",
@@ -137,7 +137,7 @@
       "split": "holdout",
       "owner_group": "candidate:pedant",
       "ownership_verified": false,
-      "owner_review_status": "pending"
+      "owner_review_status": "coordinator_accepted_uncertain"
     },
     {
       "site_id": "pioneer_service",
@@ -153,7 +153,7 @@
       "split": "holdout",
       "owner_group": "candidate:gostsc",
       "ownership_verified": false,
-      "owner_review_status": "pending"
+      "owner_review_status": "coordinator_accepted_uncertain"
     },
     {
       "site_id": "asc",
@@ -4005,5 +4005,21 @@
         "end": null
       }
     }
-  ]
+  ],
+  "owner_assessment": {
+    "decision": "accept_incomplete_evidence",
+    "reviewed_by": "u01",
+    "accepted_sites": [
+      "aiti_nn",
+      "dilaxy",
+      "gostsc",
+      "pedant",
+      "remont_telefonov_spb",
+      "repairmobile",
+      "tvoy_servis",
+      "usbshop44"
+    ],
+    "statement": "Оставшихся 8 владельцев я проверил, мне они кажутся достаточно достоверными.",
+    "limitations": "Утверждение координатора о достаточности имеющихся сведений. ИНН и юридический исполнитель ряда сайтов отдельно не установлены; взаимная аффилированность не исключена. Указанные candidate-группы являются рабочими допущениями."
+  }
 }

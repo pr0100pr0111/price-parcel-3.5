@@ -23,3 +23,17 @@ python reproduce.py --final --out ../final-category-447 --gold reports/category_
 ```
 
 Для контроля комплекта используется `python scripts/check_submission.py --root . --spec config/submission_category_447.json --out ../submission-category-447.json` после размещения финального манифеста и таблиц по указанным в конфигурации путям.
+
+## Выполненный итоговый прогон
+
+Координатор принял неполные сведения по восьми сайтам. Решение и ограничения: `reports/coordinator_decisions/owner_acceptance.json`, все восемь флагов `ownership_verified` остались false. Итоговая проверка отражает принятие как решение координатора, а не как установленную юридическую идентичность. История просмотра holdout и фильтрации категорий раскрыта в отчёте.
+
+Итоговый прогон находится в `reports/final-evaluation-v1/`. Каталог содержит исходный `errors_catalog_raw.csv`, а `errors_catalog.csv` дополнен 17 привязанными к тем же записям разборами. При новом прогоне обогащение выполняется один раз:
+
+```bash
+python scripts/attach_error_analysis.py --evaluation /path/to/final-run/dashboard --analyses reports/category_447/analyzed_errors.csv
+python scripts/check_submission.py --root . --spec config/submission_category_447.json --out /tmp/priceparcel-submission-check.json
+python run_app.py --data-dir reports/final-evaluation-v1
+```
+
+Предварительная инструкция выше описывает историческое состояние до решения координатора. Результаты финального прогона и ошибки участников сохраняются без изменения парсеров.

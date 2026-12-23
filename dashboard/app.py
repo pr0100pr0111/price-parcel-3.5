@@ -78,6 +78,14 @@ elif manifest:
 else:
     status = "not_ready"
 
+if status == "final":
+    readiness = manifest.get("final_evidence", {}).get("gold_readiness", {})
+    accepted = readiness.get("coordinator_accepted_unverified", [])
+    if accepted:
+        st.warning("Координатор принял неполные сведения о владельцах сайтов: " + ", ".join(accepted)
+                   + ". Юридическая идентичность и отсутствие связей для них не установлены.")
+    st.warning("Контрольные сайты просматривались ранее; итоговые метрики не являются первым тестом на невиданном holdout.")
+
 STATUS = {
     "not_ready": "не готово: финального расчёта в этом каталоге нет",
     "historical": "HISTORICAL: старый прогон, не финальная оценка",

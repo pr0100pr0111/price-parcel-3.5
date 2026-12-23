@@ -72,6 +72,22 @@ class FinalGateTests(unittest.TestCase):
             site.update(ownership_verified=True, owner_group='shared')
         self.assertFalse(gold_readiness(self.rows,self.dataset)['ready'])
 
+    def test_explicit_coordinator_acceptance_keeps_unknown_identity_visible(self):
+        site = self.dataset['sites'][0]
+        site.update(ownership_verified=False, owner_review_status='coordinator_accepted_uncertain')
+        self.dataset['owner_assessment'] = {'decision':'accept_incomplete_evidence', 'reviewed_by':'u01',
+                                            'statement':'Synthetic acceptance', 'accepted_sites':['s0']}
+        result = gold_readiness(self.rows, self.dataset)
+        self.assertTrue(result['ready'])
+        self.assertEqual(result['owner_identity_unverified'], ['s0'])
+        self.assertEqual(result['coordinator_accepted_unverified'], ['s0'])
+        self.assertEqual(result['verified_owner_groups'], 11)
+        self.dataset['owner_assessment']['statement'] = ''
+        self.assertFalse(gold_readiness(self.rows, self.dataset)['ready'])
+        self.dataset['owner_assessment']['statement'] = 'Synthetic acceptance'
+        site['owner_review_status'] = 'pending'
+        self.assertFalse(gold_readiness(self.rows, self.dataset)['ready'])
+
     def test_source_hash_and_sample_are_bound(self):
         self.source.write_bytes(self.source.read_bytes()+b'\n')
         with self.assertRaisesRegex(ValueError,'Хэш'):
@@ -150,9 +166,12 @@ class FinalGateTests(unittest.TestCase):
             source_rows.append(dict(site_id=row['site_id'],split=row['split'],url=row['url'],section_name=row['section_name'],status='downloaded',archive_path=str(path.relative_to(self.root)),bytes=path.stat().st_size,sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
         sources=self.root/'data/sources.csv'
         write_csv(sources,source_rows,list(source_rows[0]))
+        sections=self.root/'sections.csv'
+        declared=[dict(r,section_locator='table') for r in source_rows]
+        write_csv(sections,declared,list(declared[0]))
         out=self.root/'evaluation'
         command=[sys.executable,'-m','priceparcel','evaluate','--final','--gold',str(self.gold),
-                 '--dataset',str(self.dataset_path),'--sources',str(sources),'--review-folder',str(self.root),'--review-source-gold',str(self.source),
+                 '--dataset',str(self.dataset_path),'--sources',str(sources),'--sections',str(sections),'--review-folder',str(self.root),'--review-source-gold',str(self.source),
                  '--prediction','regex='+str(prediction),'--prediction','html='+str(prediction),
                  '--version','regex=fixture-v1','--version','html=fixture-v1','--out',str(out)]
         completed=subprocess.run(command,capture_output=True,text=True)
@@ -162,9 +181,6 @@ class FinalGateTests(unittest.TestCase):
         self.assertTrue(manifest['strict_contract'])
         self.assertEqual(manifest['final_evidence']['independent_review']['reviewed_rows'],30)
         from priceparcel.submission import verify_submission
-        sections=self.root/'sections.csv'
-        declared=[dict(r,section_locator='table') for r in source_rows]
-        write_csv(sections,declared,list(declared[0]))
         specification={'files':{'gold':'gold.csv','dataset':'dataset.json','sources':'data/sources.csv',
             'sections':'sections.csv','review_source':'source.csv','review_manifest':'sample_manifest.json',
             'prediction_a':'prediction.csv','prediction_b':'prediction.csv',
