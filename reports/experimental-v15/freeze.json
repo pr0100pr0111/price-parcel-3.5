@@ -12,5 +12,13 @@
     "Parcel_A/normalization.py": "92347eb89e0a4cdb4cc3d2842eae37c06affe9f0170ab01838d5faee1f8fb5cb"
   },
   "scope": "Экспериментальные версии; сделаны после изучения старого holdout; старый holdout независимым не является. До поиска новых сайтов зафиксированы хэши кода.",
-  "warning": "Фиксация локальной записью сама по себе не доказывает время публикации и не заменяет проверку человеком."
+  "warning": "Фиксация локальной записью сама по себе не доказывает время публикации и не заменяет проверку человеком.",
+  "comment_removal_sha256": {
+    "experiments/parser_a_v150/parcel.py": "d9813b092a91e55d93e4a798b5fa78584efc7f8999501a81dcb170c29d332985",
+    "experiments/parser_a_v150/html_reader.py": "74470fc24fa57829db514bd9a10d51afaa346c546dd248824d243021b016bc21",
+    "experiments/parser_a_v150/normalization.py": "e76f96189e8c25330c44f87a5d456e3ab22dcac7678f11d1c4129eaa5939e853",
+    "experiments/ab_benchmark/parser_B/parse_tables_next.py": "bfbeb31e3c56b7b026d956f767da39722b8460ac11203c0f052e92a10a2162fa",
+    "Parcel_A/normalization.py": "e76f96189e8c25330c44f87a5d456e3ab22dcac7678f11d1c4129eaa5939e853"
+  },
+  "comment_removal_note": "После контрольного запуска удалены комментарии. AST каждой изменённой программы сверено до и после. Изначальные хэши сохранены."
 }

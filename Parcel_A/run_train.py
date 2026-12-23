@@ -10,10 +10,10 @@ from bs4 import __version__ as bs4_version
 from soupsieve import __version__ as soupsieve_version
 
 if __package__:
-    from .parcel import VERSION, write_csv
+    from .parcel import VERSION, write_csv, CONTRACT, EXTRA
     from .adapter import parse_section
 else:
-    from parcel import VERSION, write_csv
+    from parcel import VERSION, write_csv, CONTRACT, EXTRA
     from adapter import parse_section
 
 
@@ -43,7 +43,7 @@ def source_sections(sources, split="train", root=None):
                 raise ValueError(f"Неизвестный split: {row['split']}")
             if split != "all" and row["split"] != split:
                 continue
-            # Старые манифесты могли содержать несогласованные черновики.
+
             if row.get("section_status") in ("draft", "unassigned"):
                 continue
             key = (row["site_id"], row["split"], row["url"], row["section_name"])
@@ -117,7 +117,7 @@ def collect_sections(sources, pilot, split="train", root=None):
     if pilot:
         all_sections.extend(pilot_sections(pilot))
 
-    # Одинаковые сайт, адрес и раздел обрабатываем один раз.
+
     sections = {}
     for section in all_sections:
         key = (section["site_id"], section["split"], section["url"], section["section_name"])
@@ -132,7 +132,7 @@ def collect_sections(sources, pilot, split="train", root=None):
 def code_hashes():
     return {name: sha256_file(Path(__file__).with_name(name))
             for name in ("parcel.py", "normalization.py", "html_reader.py",
-                         "adapter.py", "run_train.py")}
+                         "adapter.py", "run_train.py", "patterns.json")}
 
 
 def run_signature(sections, split, sources, pilot):
@@ -184,7 +184,7 @@ def process_section(section):
         if not rows:
             raise ValueError("В согласованном разделе не найдено предложений")
     except Exception as error:
-        # Ошибка страницы не отменяет остальные. Ctrl+C сюда не попадает.
+
         log["error"] = f"{type(error).__name__}: {error}"
         return {"rows": [], "log": log}
 
@@ -223,7 +223,7 @@ def atomic_csv(path, rows, audit=False):
 def collect_results(state):
     records = []
     log = []
-    # Индексы сохраняют исходный порядок даже при повторе ошибочных секций.
+
     for index in range(state["total_sections"]):
         entry = state["results"].get(str(index))
         if entry is not None:
@@ -233,7 +233,7 @@ def collect_results(state):
 
 
 def save_results(output, state):
-    # Checkpoint - главный источник истины. CSV всегда можно восстановить из него.
+
     atomic_json(side_file(output, "_checkpoint.json"), state)
     rows, log = collect_results(state)
     atomic_csv(output, rows)
@@ -276,8 +276,8 @@ def run(sources=None, pilot=None, output=None, resume=False, restart=False,
             state = json.loads(checkpoint.read_text(encoding="utf-8"))
             if state["signature"] != signature or state["total_sections"] != len(sections):
                 raise ValueError("Изменились входные данные или код. Требуется --restart")
-            # Уже сохранённый успех допустим только для неизменившегося HTML.
-            # Ошибочные страницы проверяются повторно и могут быть восстановлены.
+
+
             for index, section in enumerate(sections):
                 previous = state["results"].get(str(index))
                 if previous and previous["log"]["status"] == "ok":
@@ -287,8 +287,8 @@ def run(sources=None, pilot=None, output=None, resume=False, restart=False,
                         raise ValueError(f"Сохранённый HTML изменился. Требуется --restart: {error}") from error
         elif checkpoint.exists() and not restart:
             raise ValueError("Checkpoint уже есть. Используйте --resume или --restart")
-        # При восстановлении обновляем CSV, даже если прошлый процесс
-        # остановился между сохранением checkpoint и сохранением CSV.
+
+
         save_results(output, state)
 
     for index, section in enumerate(sections):
@@ -299,11 +299,22 @@ def run(sources=None, pilot=None, output=None, resume=False, restart=False,
         entry = process_section(section)
         state["results"][key] = entry
         if output is not None:
-            save_results(output, state)
+            atomic_json(side_file(output, "_checkpoint.json"), state)
+            for path, fields in ((output, CONTRACT), (side_file(output, "_audit.csv"), CONTRACT + EXTRA)):
+                with path.open("a", encoding="utf-8", newline="") as stream:
+                    writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
+                    for record in entry["rows"]:
+                        row = record.copy()
+                        row["warnings"] = ";".join(row.get("warnings", []))
+                        writer.writerow(row)
+                    stream.flush()
+                    os.fsync(stream.fileno())
             log = entry["log"]
             message = log.get("error", str(log["offers"]) + " предложений")
             print(f"[{index + 1}/{len(sections)}] {log['site_id']}: {log['status']} - {message}", flush=True)
 
+    if output is not None:
+        save_results(output, state)
     return collect_results(state)
 
 

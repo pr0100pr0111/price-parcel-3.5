@@ -1,5 +1,6 @@
 import argparse
 import csv
+import json
 import re
 import sys
 from pathlib import Path
@@ -12,29 +13,18 @@ else:
     from html_reader import extract_rows, FOOTNOTE, HEADER_NAME
     from normalization import DASHES, DASH_CLASS, CURRENCY, MISSING, clean_text, currency_code, find_prices, normalize_price
 
-VERSION = "1.4.3"
+VERSION = "1.4.4"
 
-# Обычная выгрузка (14 колонок) и дополнительные поля для проверки.
+
 FIELDS = "site_id split url section_name row_order service_name price_type amount amount_max currency unit condition".split()
 CONTRACT = FIELDS + ["raw_text", "parser_version"]
 EXTRA = "raw_price warnings method collected_at".split()
 
-# Шаблоны распознают названия услуг, шум, модели телефонов и условия.
-SERVICES = ("ремонт|замена|диагностика|настройка|установка|чистка|очистка|"
-            "восстановление|обслуживание|прошивка|разборка|сборка|пайка|проверка|"
-            "разблокировка|переклейка|профилактика|дисплей|экран|аккумулятор|"
-            "батарея|камера|разъ[её]м|динамик|микрофон|кнопка|корпус|стекло")
-SERVICE = re.compile(r"^(?:" + SERVICES + r")\b", re.I)
-NOISE = re.compile(
-    r"^(?:гарантия\b|телефон\s*[:+]|тел\.|контакты\b|адрес\b|режим работы\b|"
-    r"скидка\b|акция\b|итого\b|прайс(?:-лист)?$|цены$|услуги$|"
-    r"наименование(?: услуги)?$|цена(?:[, ]+.*)?$)", re.I
-)
-SECTION = re.compile(r"^(?:ремонт|обслуживание) (?:смартфонов|телефонов|планшетов)(?: и планшетов)?$", re.I)
-MODEL = re.compile(r"\b(?:iPhone|iPad|Samsung|Galaxy|Xiaomi|Redmi|POCO|Honor|Huawei|Realme|Pixel|OnePlus)\b", re.I)
-VARIANT = re.compile(
-    r"(?:без|с) разборк(?:и|ой)|(?:без|с) запчаст(?:ей|ями)|"
-    r"оригинал(?:ьный)?|аналог|при отказе(?: от ремонта)?|при ремонте", re.I
+
+PATTERNS = json.loads(Path(__file__).with_name("patterns.json").read_text(encoding="utf-8"))
+SERVICE, NOISE, SECTION, MODEL, VARIANT = (
+    re.compile(PATTERNS[name], re.I)
+    for name in ("SERVICE", "NOISE", "SECTION", "MODEL", "VARIANT")
 )
 MARKER = re.compile(r"\*+|\[\d+\]")
 PRICE_HEADER = re.compile(r"\b(?:цена|стоимость|тариф)\b", re.I)
@@ -104,11 +94,11 @@ def text_prices(text, default_currency="", bare=False):
     """Отделяем название услуги от цены, затем ищем денежные выражения."""
     text = clean_text(text)
 
-    # Например: "Ремонт - 500 руб." или "Ремонт: 500 руб.".
+
     for separator in re.finditer(rf"\s+{DASH_CLASS}\s+|:\s+", text):
         left = text[:separator.start()]
         right = text[separator.end():]
-        # Не принимаем тире внутри денежного диапазона за разделитель.
+
         ends_with_amount = re.search(r"(?<![\w.])\d{3,}(?: \d{3})*\s*$", left)
         if ends_with_amount and re.match(r"\d", right) and not MODEL.search(left[-25:]):
             continue
@@ -144,7 +134,7 @@ def make_offers(name, text, matches, currency=""):
             if first_variant.start() > 0:
                 base = clean_name(name[:first_variant.start()].rstrip(" ("))
 
-    # У каждой цены есть свой текст после неё, вплоть до следующей цены.
+
     suffixes = []
     for i, match in enumerate(matches):
         end = len(text)
@@ -217,6 +207,18 @@ def paid_and_free(name, cell, currency):
     return free + paid
 
 
+def parse_price_variants(name, cell, currency):
+    offers = []
+    for label, price, condition in expand_slash(cell):
+        extracted = make_offers(with_variant(name, label), price, find_prices(price), currency)
+        for _, _, data in extracted:
+            data["condition"] = join_conditions([data["condition"], condition])
+            if not condition:
+                data["warnings"].append("unlabeled_price_variant")
+        offers.extend(extracted)
+    return offers
+
+
 def parse_table_row(cells, headers, currency):
     """Извлекаем предложения из одной строки таблицы."""
     name_index = 0
@@ -232,7 +234,7 @@ def parse_table_row(cells, headers, currency):
         if re.search(r"\bмодель\b", header, re.I) and not PRICE_HEADER.search(header) and cells[i]:
             name = clean_text(name + " " + cells[i])
 
-    # Если у таблицы есть столбцы цены, остальные числа ценами не считаем.
+
     has_price_column = False
     for header in headers[1:]:
         if PRICE_HEADER.search(header):
@@ -266,15 +268,9 @@ def parse_table_row(cells, headers, currency):
                 offers.extend(alternatives)
                 continue
 
-        variants = expand_slash(cell)
+        variants = parse_price_variants(name, cell, currency)
         if variants:
-            for label, price, condition in variants:
-                extracted = make_offers(with_variant(name, label), price, find_prices(price), currency)
-                for _, _, data in extracted:
-                    data["condition"] = join_conditions([data["condition"], condition])
-                    if not condition:
-                        data["warnings"].append("unlabeled_price_variant")
-                offers.extend(extracted)
+            offers.extend(variants)
             continue
 
         label, text, matches = text_prices(cell, currency, bare=True)
@@ -336,12 +332,12 @@ def parse_block(cells):
         if matches and matches[0].start() == 0:
             candidates.append((i, matches))
     if not candidates:
-        # В карточках без таблицы название и цена могут быть одним текстом.
+
         if len(cells) == 1:
             inline_name, price_text, matches = text_prices(name)
             if inline_name and matches:
                 return make_offers(inline_name, price_text, matches, "RUB")
-        # Иногда сумма и знак валюты находятся в соседних span.
+
         price_text = clean_text(" ".join(cells[first:]))
         matches = find_prices(price_text)
         if matches and matches[0].start() == 0:
@@ -351,7 +347,11 @@ def parse_block(cells):
         return offers
 
     i, matches = candidates[0]
-    offers = make_offers(name, cells[i], matches, "RUB")
+    price_text = cells[i]
+    if i > first and re.fullmatch(r"от", cells[i - 1].strip(), re.I):
+        price_text = cells[i - 1].strip() + " " + price_text
+        matches = find_prices(price_text)
+    offers = make_offers(name, price_text, matches, "RUB")
     conditions = []
     for text in cells[i + 1:]:
         if re.match(r"^(?:при|без|с учетом|только|если|уточняется|состав услуги|за работу|детал[ьи]|запчаст[ьи]|работа с)\b", text, re.I):
@@ -381,7 +381,7 @@ def prepare_rows(rows):
     """Разбираем HTML-строки. Результат ещё не содержит метаданные и CSV."""
     prepared = []
     footnotes = []
-    pending = None  # название, для которого ждём цену в следующем блоке
+    pending = None
     headers = []
     currency = ""
     model = ""
@@ -439,7 +439,7 @@ def prepare_rows(rows):
                 prepared.append((offers, raw, model))
             continue
 
-        # Простой текст вне таблицы: название рядом с ценой.
+
         name, price_text, matches = text_prices(text)
         if matches:
             if not name and pending:
@@ -569,7 +569,7 @@ def parse_html(html, site_id, split, url, section_name, section_selector=None,
         "method": "A",
         "collected_at": collected_at,
     }
-    # Эти четыре вызова - вся последовательность работы парсера.
+
     rows = extract_rows(html, section_selector, locator, explicit_note)
     prepared, footnotes = prepare_rows(rows)
     records = make_records(prepared, metadata, valid_url)

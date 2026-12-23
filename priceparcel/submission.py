@@ -20,7 +20,7 @@ def verify_submission(root, specification):
         else:
             hashes[role]=hashlib.sha256(path.read_bytes()).hexdigest()
     proof={}
-    # Report data readiness even when final report files have not yet been created.
+
     if issues and all(role in hashes for role in ('gold', 'dataset')):
         try:
             from .contract import check_contract
@@ -48,6 +48,11 @@ def verify_submission(root, specification):
             for role in ('gold', 'dataset', 'sources', 'sections'):
                 if recorded_inputs.get(role, {}).get('sha256') != hashes.get(role):
                     issues.append('evaluation_input_changed:' + role)
+            if files.get('parser_sources'):
+                from .handover import check_section_boundaries
+                check_section_boundaries(files['parser_sources'], files['sections'])
+                if manifest.get('final_evidence', {}).get('parser_sources_sha256') != hashes['parser_sources']:
+                    issues.append('evaluation_input_changed:parser_sources')
             for method,role in [('regex','prediction_a'),('html','prediction_b')]:
                 if manifest.get('predictions',{}).get(method)!=hashes[role]:
                     issues.append('evaluation_prediction_changed:'+method)

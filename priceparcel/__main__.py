@@ -22,6 +22,7 @@ e.add_argument('--review-base-gold')
 e.add_argument('--review-exclusions')
 e.add_argument('--sources')
 e.add_argument('--sections')
+e.add_argument('--parser-sources')
 e.add_argument('--state-db')
 r = s.add_parser('review-sample')
 r.add_argument('--gold', required=True)
@@ -63,18 +64,20 @@ if a.command == 'check-review-completion':
     raise SystemExit(0)
 if a.command == 'evaluate' and a.final:
     from .final_gate import final_gate
-    if not a.review_folder or not a.review_source_gold or not a.sources:
-        p.error('--final требует --sources, --review-folder и --review-source-gold')
+    if not a.review_folder or not a.review_source_gold or not a.sources or not a.sections or not a.parser_sources:
+        p.error('--final требует --sources, --sections, --parser-sources, --review-folder и --review-source-gold')
     if len(a.prediction) != 2 or len({item.split('=',1)[0] for item in a.prediction}) != 2:
         p.error('--final требует два разных метода')
     try:
         final_evidence = final_gate(a.gold, a.dataset, a.review_folder, a.review_source_gold,
                                     a.review_base_gold, a.review_exclusions)
-        from .handover import inspect_handover
+        from .handover import inspect_handover, check_section_boundaries
+        check_section_boundaries(a.parser_sources, a.sections)
         handover = inspect_handover(a.gold, a.sources, a.dataset, dict(item.split('=',1) for item in a.prediction), state_db_path=a.state_db, sections_path=a.sections)
         if not handover['technical_ready']:
             raise ValueError('Приёмка входных файлов не пройдена: ' + '; '.join(handover['technical_issues']))
         final_evidence['handover'] = handover
+        final_evidence['parser_sources_sha256'] = hashlib.sha256(Path(a.parser_sources).read_bytes()).hexdigest()
     except (ValueError, KeyError, OSError) as error:
         p.error(str(error))
     a.strict_contract = True
@@ -142,7 +145,7 @@ if any((out/name).exists() for name in protected):
     p.error('Выходные файлы уже существуют. Выберите новую папку --out, чтобы сохранить историю.')
 if a.command == 'review-sample':
     sample = random.Random(a.seed).sample(gold, math.ceil(len(gold)*.25))
-    # Blind forms do not contain existing field values or labeled_by.
+
     rows = [dict(row_key=hashlib.sha256(json.dumps(identity(g),ensure_ascii=False).encode()).hexdigest(),
         **{k:g[k] for k in ['site_id','split','url','section_name','row_order','raw_text']},
         **{k:'' for k in FIELDS},reviewer='',checked='') for g in sample]
@@ -174,7 +177,7 @@ else:
     manifest = dict(gold_sha256=hashlib.sha256(Path(a.gold).read_bytes()).hexdigest(),
         predictions={item.split('=',1)[0]:hashlib.sha256(Path(item.split('=',1)[1]).read_bytes()).hexdigest() for item in a.prediction},
         matching='same site, URL, section, row_order; lock exact names; remaining similarity >= 0.6 and maximum cardinality; price ignored',
-        site_success='recall >= 0.8 and precision >= 0.9 (working criterion, not import approval)',
+        site_success='exact_row_recall >= 0.8 and exact_row_precision >= 0.9 (working criterion, not import approval)',
         field_denominator='field precision = correct / all predicted rows; field recall = correct / all gold rows; empty valid field values count as values; missed/extra rows reduce recall/precision',
         final_evaluation=a.final,final_evidence=final_evidence,strict_contract=a.strict_contract,methods=sorted(methods),gold_rows=len(gold),excluded=len(exclusions),
         warning='One annotated site/section is not a final independent evaluation. Error reasons require human review.')

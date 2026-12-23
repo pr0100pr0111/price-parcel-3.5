@@ -21,6 +21,9 @@ def run(command,cwd,log,allowed=(0,)):
     return result.returncode
 
 
+from priceparcel.handover import check_section_boundaries
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--out',required=True,type=Path)
@@ -45,6 +48,7 @@ def main():
             p.error('--final requires review-source, review-folder, benchmarks and restart')
         from priceparcel.final_gate import final_gate
         try:
+            check_section_boundaries(a.sources, a.sections)
             final_gate(a.gold.resolve(),ROOT/'config/dataset.json',a.review_folder,a.review_source,
                        a.review_base_gold,a.review_exclusions)
         except (ValueError, KeyError, OSError) as error:
@@ -62,10 +66,10 @@ def main():
     check_contract(output/'predictions_b.csv','prediction')
     command=[sys.executable,str(ROOT/'tools/build_dashboard_inputs.py'),'--out',str(output/'dashboard'),
         '--predictions-a',str(output/'a/predictions_a.csv'),'--predictions-b',str(output/'predictions_b.csv'),
-        '--version-a','1.4.3','--version-b','1.2.0','--evaluator',str(ROOT),
-        '--gold',str(a.gold.resolve()),'--sections',str(a.sections.resolve()),
+        '--version-a','1.4.4','--version-b','1.2.1','--evaluator',str(ROOT),
+        '--gold',str(a.gold.resolve()),'--sections',str(a.sections.resolve()), '--parser-sources', str(sources),
         '--sources',str(ROOT/'data/sources.csv'),'--dataset',str(ROOT/'config/dataset.json'),
-        '--note','A 1.4.3 / B 1.2.0; real attempts on all 28 sections; B exit 2 denotes explicit partial errors']
+        '--note','A 1.4.4 / B 1.2.1; real attempts on all 28 sections; B exit 2 denotes explicit partial errors']
     if a.final:
         command.extend(['--final','--review-source',str(a.review_source.resolve()),'--review-folder',str(a.review_folder.resolve())])
         if a.review_base_gold and a.review_exclusions:

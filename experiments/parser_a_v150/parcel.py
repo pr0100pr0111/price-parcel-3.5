@@ -14,12 +14,12 @@ else:
 
 VERSION = "1.5.0-experimental"
 
-# Обычная выгрузка (14 колонок) и дополнительные поля для проверки.
+
 FIELDS = "site_id split url section_name row_order service_name price_type amount amount_max currency unit condition".split()
 CONTRACT = FIELDS + ["raw_text", "parser_version"]
 EXTRA = "raw_price warnings method collected_at".split()
 
-# Шаблоны распознают названия услуг, шум, модели телефонов и условия.
+
 SERVICES = ("ремонт|замена|диагностика|настройка|установка|чистка|очистка|"
             "восстановление|обслуживание|прошивка|разборка|сборка|пайка|проверка|"
             "разблокировка|переклейка|профилактика|дисплей|экран|аккумулятор|"
@@ -104,11 +104,11 @@ def text_prices(text, default_currency="", bare=False):
     """Отделяем название услуги от цены, затем ищем денежные выражения."""
     text = clean_text(text)
 
-    # Например: "Ремонт - 500 руб." или "Ремонт: 500 руб.".
+
     for separator in re.finditer(rf"\s+{DASH_CLASS}\s+|:\s+", text):
         left = text[:separator.start()]
         right = text[separator.end():]
-        # Не принимаем тире внутри денежного диапазона за разделитель.
+
         ends_with_amount = re.search(r"(?<![\w.])\d{3,}(?: \d{3})*\s*$", left)
         if ends_with_amount and re.match(r"\d", right) and not MODEL.search(left[-25:]):
             continue
@@ -144,7 +144,7 @@ def make_offers(name, text, matches, currency=""):
             if first_variant.start() > 0:
                 base = clean_name(name[:first_variant.start()].rstrip(" ("))
 
-    # У каждой цены есть свой текст после неё, вплоть до следующей цены.
+
     suffixes = []
     for i, match in enumerate(matches):
         end = len(text)
@@ -232,7 +232,7 @@ def parse_table_row(cells, headers, currency):
         if re.search(r"\bмодель\b", header, re.I) and not PRICE_HEADER.search(header) and cells[i]:
             name = clean_text(name + " " + cells[i])
 
-    # Если у таблицы есть столбцы цены, остальные числа ценами не считаем.
+
     has_price_column = False
     for header in headers[1:]:
         if PRICE_HEADER.search(header):
@@ -336,12 +336,12 @@ def parse_block(cells):
         if matches and matches[0].start() == 0:
             candidates.append((i, matches))
     if not candidates:
-        # В карточках без таблицы название и цена могут быть одним текстом.
+
         if len(cells) == 1:
             inline_name, price_text, matches = text_prices(name)
             if inline_name and matches:
                 return make_offers(inline_name, price_text, matches, "RUB")
-        # Иногда сумма и знак валюты находятся в соседних span.
+
         price_text = clean_text(" ".join(cells[first:]))
         matches = find_prices(price_text)
         if matches and matches[0].start() == 0:
@@ -381,7 +381,7 @@ def prepare_rows(rows):
     """Разбираем HTML-строки. Результат ещё не содержит метаданные и CSV."""
     prepared = []
     footnotes = []
-    pending = None  # название, для которого ждём цену в следующем блоке
+    pending = None
     headers = []
     currency = ""
     model = ""
@@ -439,7 +439,7 @@ def prepare_rows(rows):
                 prepared.append((offers, raw, model))
             continue
 
-        # Простой текст вне таблицы: название рядом с ценой.
+
         name, price_text, matches = text_prices(text)
         if matches:
             if not name and pending:
@@ -569,7 +569,7 @@ def parse_html(html, site_id, split, url, section_name, section_selector=None,
         "method": "A",
         "collected_at": collected_at,
     }
-    # Эти четыре вызова - вся последовательность работы парсера.
+
     rows = extract_rows(html, section_selector, locator, explicit_note)
     prepared, footnotes = prepare_rows(rows)
     records = make_records(prepared, metadata, valid_url)

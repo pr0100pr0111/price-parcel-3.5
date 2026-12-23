@@ -22,7 +22,7 @@ for i,s in enumerate(sources):
   display=copy.deepcopy(row)
   for nested in display.select('tr'):nested.decompose()
   chunks.append(f'<p>Источник {n}: {html.escape(display.get_text(" | ",strip=True))}</p>')
- # Headings and notes retained as context, separately from selected data rows.
+
  context=[e.get_text(' ',strip=True) for e in soup.select('h1,h2,h3,h4,p,small,td,.price-note,.ritm-price-note') if len(e.get_text(' ',strip=True))<1500 and any(t in e.get_text(' ',strip=True).lower() for t in ['запчаст','стоимост','деталь','диагност','*','без ремонта','в случае','при ремонт'])]
  chunks+=['<aside><h2>Контекст и сноски исходной страницы</h2>',html.escape('\n'.join(dict.fromkeys(context))),'</aside>','<h2>Эталон: все поля предложения</h2>','<table><tr>'+''.join('<th>'+f+'</th>' for f in fields)+'</tr>']
  for g in gs:chunks.append('<tr>'+''.join('<td>'+html.escape(g[f])+'</td>' for f in fields)+'</tr>')

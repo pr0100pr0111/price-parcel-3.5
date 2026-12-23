@@ -176,7 +176,7 @@ class ParserTests(unittest.TestCase):
             write_csv(rows,file)
             with file.open(encoding='utf-8',newline='') as f:
                 reader=csv.DictReader(f)
-                self.assertEqual(reader.fieldnames,CONTRACT)  # ровно колонки контракта v1.0
+                self.assertEqual(reader.fieldnames,CONTRACT)
                 self.assertEqual([r['amount'] for r in reader],['','0'])
 
     def test_template(self):

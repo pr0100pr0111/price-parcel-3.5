@@ -79,7 +79,7 @@ class TrainRunnerTests(unittest.TestCase):
         with self.output.open(encoding="utf-8", newline="") as file:
             self.assertEqual(len(list(csv.DictReader(file))), 1)
 
-        # Имитируем остановку между записью checkpoint и CSV.
+
         self.output.write_text("unfinished", encoding="utf-8")
         offers, _ = run(self.sources, output=self.output, resume=True)
         self.assertEqual(len(offers), 3)

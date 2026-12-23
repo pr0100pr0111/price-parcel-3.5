@@ -5,7 +5,7 @@ from streamlit.web import cli as streamlit_cli
 
 app_path = Path(__file__).parent / "dashboard" / "app.py"
 
-# python run_app.py --data-dir reports/final-evaluation-v1
+
 args = sys.argv[1:]
 if "--data-dir" in args:
     index = args.index("--data-dir")

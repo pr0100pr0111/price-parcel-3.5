@@ -78,7 +78,7 @@ def verify(root, lock, queue, snapshot):
     require(all((snapshot / "Parcel_A" / name).is_file()
                 for name in ("parcel.py", "normalization.py", "html_reader.py")), "Неполный снимок A")
     code = [*sorted((base / "parser_B").glob("*.py")), base / "Parcel_A/normalization.py"]
-    external = sorted((snapshot / "Parcel_A").glob("*.py"))
+    external = sorted((snapshot / "Parcel_A").glob("*.py")) + [snapshot / "Parcel_A" / "patterns.json"]
     return {
         "input_lock_sha256": sha(lock), "reference_queue_sha256": sha(queue),
         "snapshot_commits": inputs["branches"], "input_files": hashes,

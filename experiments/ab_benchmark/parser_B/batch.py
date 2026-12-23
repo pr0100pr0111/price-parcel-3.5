@@ -149,7 +149,7 @@ def run(args, parser):
         pages = list(parse_tables.archive_pages(args, parser))
     version = external_a(args.a_snapshot).VERSION if args.a_snapshot else parse_tables.PARSER_VERSION
     if args.pilot:
-        # A и Б используют одинаковый ключ. Пилот уточняет локатор для того же HTML.
+
         sections = {(page[2], page[1], page[4]): page for page in pages}
         if len(sections) != len(pages):
             raise ValueError("Манифест содержит дубли по сайту, URL и разделу")
@@ -227,7 +227,7 @@ def main():
     if args.output.resolve() == args.state.resolve():
         parser.error("--output и --state должны быть разными файлами")
     try:
-        # Блокировка привязана к процессу и снимается даже после SIGKILL.
+
         with args.state.with_name(args.state.name + ".lock").open("a") as lock:
             flock(lock, LOCK_EX | LOCK_NB)
             return run(args, parser)

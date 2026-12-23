@@ -94,7 +94,10 @@ def sample_run(args, directory, label, interrupt=False):
 def output_summary(path):
     rows = read_csv(path)
     keys = [tuple(row[k] for k in KEY_FIELDS) for row in rows]
-    return {"rows": len(rows), "duplicate_keys": len(keys) - len(set(keys)), "sha256": sha(path)}
+    priced_pages = {(row["site_id"], row["url"], row["section_name"]) for row in rows
+                    if row["price_type"] != "missing" and row["amount"] != ""}
+    return {"rows": len(rows), "duplicate_keys": len(keys) - len(set(keys)),
+            "pages_with_prices": len(priced_pages), "sha256": sha(path)}
 
 
 def compare(base, candidate):
@@ -210,7 +213,8 @@ def run(args):
                     "wall_seconds_median": round(median(s["seconds"] for s in samples), 3),
                     "peak_rss_mib_max": round(max(s["peak_rss_bytes"] for s in samples) / 1024**2, 2),
                     "pages_per_second_median": round(median(pages / s["seconds"] for s in samples), 2),
-                    "rows": samples[0]["rows"], "empty_pages": samples[0]["empty_pages"],
+                    "rows": samples[0]["rows"], "pages_with_prices": output_summary(baseline_path)["pages_with_prices"],
+                    "empty_pages": samples[0]["empty_pages"],
                     "errors": samples[0]["errors"],
                 })
             print(f"{method} {pages}: {baseline_metrics['rows']} rows, "

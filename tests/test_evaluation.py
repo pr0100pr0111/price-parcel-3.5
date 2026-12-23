@@ -27,6 +27,7 @@ class EvaluationTests(unittest.TestCase):
         m,_,_,_=evaluate([g],[p],'a')
         self.assertEqual(m[0]['recall'],1)
         self.assertEqual(m[0]['exact_row_acc'],0)
+        self.assertFalse(m[0]['site_success'])
 
     def test_missing_is_not_zero(self):
         g=dict(row(),price_type='missing',amount='',currency='')

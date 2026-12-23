@@ -18,7 +18,7 @@ if not __package__:
 from Parcel_A.normalization import NUMBER, clean_text, find_prices, normalize_price
 
 
-PARSER_VERSION = "1.2.0"
+PARSER_VERSION = "1.2.1"
 FIELDS = (
     "site_id", "split", "url", "section_name", "row_order", "service_name",
     "price_type", "amount", "amount_max", "currency", "unit", "condition",
@@ -38,7 +38,7 @@ SLASH = re.compile(
 )
 CONDITION_START = re.compile(r"^(?:при|без|с|только|для|если|за|бесплатно)\b", re.I)
 NOTE_SELECTOR = ".scr3_table_descr p, .footnote, .price-footnote, [data-footnote]"
-# Для карточек берём текст из отдельных HTML-элементов, без кнопок, сроков и гарантий.
+
 BLOCK_FIELDS = {
     "repairmobile": ("h3", ".price-amount b", ".price-amount span"),
     "dilaxy": (".dcat-work-name strong", ".dcat-work-cost b", ".dcat-labor-label"),
@@ -69,7 +69,7 @@ def own_rows(root, selector):
 
 
 def direct_cells(row):
-    # Незакрытый tr может содержать следующий tr. Берём только его собственные ячейки.
+
     return row.find_all(("td", "th"), recursive=False)
 
 
@@ -96,7 +96,7 @@ def table_fields(row, columns):
     price = visible_text(cells[price_index]) if len(cells) > price_index else ""
     if not name or (name.casefold() in HEADER_LABELS and PRICE_HEADER.match(price)):
         return None
-    # Строка с одной объединённой ячейкой обычно представляет заголовок группы.
+
     if len(cells) == 1 and cells[0].has_attr("colspan"):
         return None
     condition = visible_text(cells[condition_index]) if condition_index is not None and (
@@ -163,7 +163,7 @@ def normalize_cell(price, condition):
         result["condition"] = join_conditions(price, condition)
         return result
 
-    # Цена выделена по HTML-структуре; начинаем с первого совпадения в ценовом поле.
+
     matches = find_prices(price, default_currency="RUB", bare=True)
     if not matches or matches[0].start() != 0:
         return None
@@ -231,6 +231,18 @@ def parse_prices(html, url, *, site_id, split, section_name="", fallback_section
                 original += " | " + note
                 condition = join_conditions(condition, note_condition)
             name = MARKER.sub("", name).strip()
+            conditional = re.compile(r"\(\s*(?:бесплатно\s+при ремонте|в случае ремонта\s+бесплатно|при ремонте\s+бесплатно)\s*\)", re.I)
+            if conditional.search(name) or conditional.search(price):
+                name = conditional.sub("", name).strip()
+                price = conditional.sub("", price).strip()
+                paid = normalize_cell(price, join_conditions(condition, "без ремонта"))
+                if paid and paid["price_type"] not in ("free", "cond_free", "missing"):
+                    free = normalize_price(find_prices("бесплатно при ремонте")[0], condition, default_currency="RUB")
+                    free["price_type"] = "cond_free"
+                    free["condition"] = join_conditions(condition, "при ремонте")
+                    for label, offer in (("при ремонте", free), ("без ремонта", paid)):
+                        yield (site_id, split, url, section, positions[section], f"{name} ({label})", offer["price_type"], offer["amount"], offer["amount_max"], offer["currency"], offer["unit"], offer["condition"], original, PARSER_VERSION)
+                    continue
             for label, variant_condition, amount_text in variants(MARKER.sub("", price)):
                 offer = normalize_cell(amount_text, join_conditions(condition, variant_condition))
                 if offer is None:

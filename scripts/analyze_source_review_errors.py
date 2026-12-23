@@ -3,7 +3,7 @@ import csv,json
 from pathlib import Path
 R=Path(__file__).resolve().parents[1];O=R/'reports/source_review';P=O/'evaluation_v2/errors_catalog.csv'
 rows=list(csv.DictReader(P.open(encoding='utf-8')))
-# Case IDs belong to this exact candidate evaluation, not the historical 438-row run.
+
 explanations={
 'regex-0001':('A: div содержит цену 900 без денежного суффикса; строка блока не получает табличный контекст валюты. Результат missing вместо exact.','Цена теряется; не импортировать как предложение без стоимости.','Parcel_A/parcel.py:text_prices, block parsing'),
 'html-0001':('B: для site_id asc нет BLOCK_FIELDS; в логе page_error ValueError. Это ошибка всего раздела, не отсутствие цены в источнике.','Полностью потеряны 25 услуг; общий recall обязан учитывать их.','parser_B/parse_tables.py:block_fields; parser_b_attempts.jsonl'),

@@ -171,7 +171,7 @@ class FinalGateTests(unittest.TestCase):
         write_csv(sections,declared,list(declared[0]))
         out=self.root/'evaluation'
         command=[sys.executable,'-m','priceparcel','evaluate','--final','--gold',str(self.gold),
-                 '--dataset',str(self.dataset_path),'--sources',str(sources),'--sections',str(sections),'--review-folder',str(self.root),'--review-source-gold',str(self.source),
+                 '--dataset',str(self.dataset_path),'--sources',str(sources),'--sections',str(sections),'--parser-sources',str(sections),'--review-folder',str(self.root),'--review-source-gold',str(self.source),
                  '--prediction','regex='+str(prediction),'--prediction','html='+str(prediction),
                  '--version','regex=fixture-v1','--version','html=fixture-v1','--out',str(out)]
         completed=subprocess.run(command,capture_output=True,text=True)
@@ -191,6 +191,14 @@ class FinalGateTests(unittest.TestCase):
         checked=verify_submission(self.root,specification)
         self.assertFalse(checked['automated_checks_passed'])
         self.assertIn('evaluation_prediction_changed:regex',checked['issues'])
+        declared[0]['section_locator'] = 'another-table'
+        changed_sources = self.root / 'changed_parser_sources.csv'
+        write_csv(changed_sources, declared, list(declared[0]))
+        command[command.index('--parser-sources') + 1] = str(changed_sources)
+        command[command.index('--out') + 1] = str(self.root / 'rejected')
+        rejected = subprocess.run(command, capture_output=True, text=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn('Границы разделов', rejected.stderr)
 
 
     def test_twelve_sites_may_share_an_owner_within_the_same_split(self):

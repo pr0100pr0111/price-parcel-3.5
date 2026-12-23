@@ -48,7 +48,7 @@ for n,r in enumerate(candidate):
  if reasons:
   r['labeled_by']='source_review_draft';r['annotation_status']='needs_human_review'
   changes.append({'source_csv_line':n+2,'site_id':r['site_id'],'url':r['url'],'section_name':r['section_name'],'row_order':r['row_order'],'before':json.dumps(old,ensure_ascii=False),'after':json.dumps(r,ensure_ascii=False),'reason':' '.join(reasons)})
-# Explicit alternatives read from the notes column. Preserve literal group names, do not infer missing model boundaries.
+
 alts={1:[('Диагностика телефонов/планшетов (залитых жидкостью телефонов)','exact','200','','залитых жидкостью телефонов')],4:[('Замена дисплейного модуля Apple ('+label+')','exact',amount,'',label) for label,amount in [('Свыше 8-ки','1500'),('8plus','2000'),('iphone 10','2500'),('XS','2500'),('XR','2500'),('XS MAX','3500'),('iphone 11','3000'),('Iphone 11 pro/11 pro max','4000'),('iphone 12/12 mini/12 pro','4000'),('iphone 12 pro max','4500')]],7:[('Замена аккумулятора Apple (Свыше 8-ки)','range','1200','3000','Свыше 8-ки')],9:[('Замена динамика/микрофона Apple','exact','1200','','Apple')],10:[('Замена р/п Apple','exact','1200','','Apple'),('Замена р/наушники Apple','exact','1200','','Apple')],11:[('Замена шлейфов кнопки включения Apple (Свыше 8-ки)','exact','1200','','Свыше 8-ки')]}
 expanded=[]
 for r in candidate:

@@ -1,4 +1,3 @@
-# Python 3.12, macOS/Linux. Explicit versions used for the coordinator repeat.
 beautifulsoup4==4.15.0
 soupsieve==4.1.6
 psutil==7.2.2

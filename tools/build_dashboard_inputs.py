@@ -62,6 +62,7 @@ def main():
     p.add_argument('--gold', default=str(DEFAULT_GOLD))
     p.add_argument('--sources', help='Explicit manifest has priority over --inputs-dir')
     p.add_argument('--sections', default=str(DEFAULT_SECTIONS))
+    p.add_argument('--parser-sources')
     p.add_argument('--dataset', default=str(ROOT / 'config/dataset.json'))
     p.add_argument('--review-source', default=str(ROOT / 'data/review-source-v1.csv'))
     p.add_argument('--review-folder', default=str(ROOT / 'data/review-final-v1'))
@@ -113,6 +114,7 @@ def main():
             '--final', '--dataset', str(Path(dataset).resolve()),
             '--sources', str(Path(sources).resolve()),
             '--sections', str(Path(sections).resolve()),
+            '--parser-sources', str(need(a.parser_sources, 'parser-sources')),
             '--review-source-gold', str(Path(a.review_source).resolve()),
             '--review-folder', str(Path(a.review_folder).resolve()),
         ]
@@ -125,7 +127,7 @@ def main():
     env = dict(os.environ)
     old = env.get('PYTHONPATH', '')
     env['PYTHONPATH'] = str(evaluator.resolve()) + (os.pathsep + old if old else '')
-    # запускаем не из корня проекта: там лежит свой старый priceparcel
+
     with tempfile.TemporaryDirectory(prefix='priceparcel-eval-') as work:
         result = subprocess.run(cmd, cwd=work, env=env)
     if result.returncode != 0:
@@ -136,7 +138,7 @@ def main():
         if path:
             shutil.copyfile(need(path, label), out / name)
 
-    # эталон кладём рядом, чтобы дашборд читал эксперимент целиком
+
     shutil.copyfile(gold, out / 'gold_standard.csv')
 
     manifest_path = out / 'evaluation_manifest.json'

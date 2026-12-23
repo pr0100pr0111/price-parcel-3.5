@@ -114,7 +114,7 @@ def main():
     if execute(prefix + ["--output", str(stopped), "--resume"], out / "stopped_resume.log") != 0:
         raise RuntimeError("Не удалось продолжить остановленный проход")
 
-    # Удаляем временно один HTML из копии архива, после ошибки возвращаем его.
+
     original = damaged.read_bytes()
     damaged.unlink()
     try:
@@ -140,7 +140,7 @@ def main():
     for candidate in ("stopped_audit.csv", "page_error_audit.csv"):
         if (out / "baseline_audit.csv").read_bytes() != (out / candidate).read_bytes():
             raise RuntimeError("Аудит после перезапуска отличается")
-    # Полный успешный checkpoint должен отвергать новый код, HTML и локатор.
+
     before = baseline.read_bytes()
     checkpoint = (out / "baseline_checkpoint.json").read_bytes()
     resume_command = prefix + ["--output", str(baseline), "--resume"]

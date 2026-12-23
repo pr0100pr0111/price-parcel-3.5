@@ -217,6 +217,7 @@ def download_site(
     connection: sqlite3.Connection,
     site: dict[str, Any],
     refresh: bool,
+    before_request=None,
 ) -> bool:
     previous = connection.execute(
         "SELECT status, archive_path, url, split, bytes FROM archive_state WHERE page_id = ?",
@@ -242,6 +243,8 @@ def download_site(
     target = HTML_DIR / site["split"] / site["site_id"] / (site["page_id"] + ".html")
     relative_target = target.relative_to(PROJECT_ROOT).as_posix()
     try:
+        if before_request is not None:
+            before_request()
         response = session.get(site["url"], timeout=REQUEST_TIMEOUT)
         response.raise_for_status()
         if (
@@ -344,16 +347,24 @@ def main() -> int:
     session = make_session()
     successes = 0
     failures = 0
+    last_request = None
+
+    def wait_before_request():
+        nonlocal last_request
+        if last_request is not None and args.delay > 0:
+            remaining = args.delay - (time.monotonic() - last_request)
+            if remaining > 0:
+                time.sleep(remaining)
+        last_request = time.monotonic()
+
     try:
         for index, site in enumerate(sites, start=1):
             print(f"[{index}/{len(sites)}] {site['site_id']} ({site['split']})")
-            if download_site(session, connection, site, args.refresh):
+            if download_site(session, connection, site, args.refresh, wait_before_request):
                 successes += 1
             else:
                 failures += 1
             write_sources_csv(rows_for_manifest(all_sites, read_state(connection)))
-            if index < len(sites) and args.delay > 0:
-                time.sleep(args.delay)
     finally:
         session.close()
         connection.close()

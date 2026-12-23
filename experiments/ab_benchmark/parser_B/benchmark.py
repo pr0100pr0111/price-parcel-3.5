@@ -116,7 +116,7 @@ def timed_run(source, directory, name, workers, pages):
 
 def recovery_checks(source, directory, reference, pages, workers):
     state, output, interrupted = files(directory, "interrupted")
-    # SIGKILL всей группы после подтверждённой транзакции.
+
     with interrupted.open("w", encoding="utf-8") as log:
         proc = subprocess.Popen(
             command(source, state, output, workers), stderr=subprocess.PIPE,

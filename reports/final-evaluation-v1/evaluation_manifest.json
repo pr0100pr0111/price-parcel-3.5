@@ -1,11 +1,11 @@
 {
   "gold_sha256": "e16a1f0160032b7484d7ca37edbf71bee0af64065a8e6402d4e500aecc2656b9",
   "predictions": {
-    "regex": "810e67eb5a2cc052a9ecb06b2d8cc750f4b614c3beba929df61b19813fbb879e",
-    "html": "bda060ce7190020c8b4fe9a9acd2bbecd284f9952064c378739942efbad3bc7c"
+    "regex": "bf6ddd6c12fdbeb9ab9cf9937de0dbf0433220e5b2de2a8003072c5294555402",
+    "html": "f1a5f8e045214f723a6261a7c3070a895266d9387e93fad1fbe2b9fc58f053a6"
   },
   "matching": "same site, URL, section, row_order; lock exact names; remaining similarity >= 0.6 and maximum cardinality; price ignored",
-  "site_success": "recall >= 0.8 and precision >= 0.9 (working criterion, not import approval)",
+  "site_success": "exact_row_recall >= 0.8 and exact_row_precision >= 0.9 (working criterion, not import approval)",
   "field_denominator": "field precision = correct / all predicted rows; field recall = correct / all gold rows; empty valid field values count as values; missed/extra rows reduce recall/precision",
   "final_evaluation": true,
   "final_evidence": {
@@ -226,12 +226,12 @@
           "sha256": "f6bea23cd3bb5e728cb82ab56491f03d9f55cbea65fc0d4e579423a28ca7697c"
         },
         "prediction:regex": {
-          "path": "/Users/osama/Documents/Codex/2026-12-06/x20/work/final-category-accepted/a/predictions_a.csv",
-          "sha256": "810e67eb5a2cc052a9ecb06b2d8cc750f4b614c3beba929df61b19813fbb879e"
+          "path": "/Users/osama/Documents/Codex/2026-12-06/x20/work/review-fixed-release-v3/a/predictions_a.csv",
+          "sha256": "bf6ddd6c12fdbeb9ab9cf9937de0dbf0433220e5b2de2a8003072c5294555402"
         },
         "prediction:html": {
-          "path": "/Users/osama/Documents/Codex/2026-12-06/x20/work/final-category-accepted/predictions_b.csv",
-          "sha256": "bda060ce7190020c8b4fe9a9acd2bbecd284f9952064c378739942efbad3bc7c"
+          "path": "/Users/osama/Documents/Codex/2026-12-06/x20/work/review-fixed-release-v3/predictions_b.csv",
+          "sha256": "f1a5f8e045214f723a6261a7c3070a895266d9387e93fad1fbe2b9fc58f053a6"
         }
       },
       "archive": {
@@ -313,17 +313,17 @@
           "rows": 431,
           "contract": "passed",
           "versions": [
-            "1.4.3"
+            "1.4.4"
           ],
           "missing_sections": [],
           "outside_sections": [],
           "note": "Missing sections can be a real zero result; this is not an accuracy estimate."
         },
         "html": {
-          "rows": 346,
+          "rows": 348,
           "contract": "passed",
           "versions": [
-            "1.2.0"
+            "1.2.1"
           ],
           "missing_sections": [
             [
@@ -358,7 +358,8 @@
         "independent_review_and_experiment_provenance_require_coordinator_signoff"
       ],
       "note": "No metrics computed, no data changed. Technical readiness is not approval of final research results."
-    }
+    },
+    "parser_sources_sha256": "097caaeb778e6440172404175eafb75563db789ea1510675a7ad7a3963d6e9bf"
   },
   "strict_contract": true,
   "methods": [
@@ -367,22 +368,22 @@
   ],
   "gold_rows": 447,
   "excluded": 0,
-  "warning": "Итоговый технический расчёт; ограничения по независимости владельцев и ранее просмотренному holdout раскрыты.",
-  "artifact_sha256": {
-    "metrics_by_site.csv": "049efecd68197335f1dacbbdde9acc197bf81585f203459c906771ba0f8fe8ac",
-    "metrics_summary.csv": "4cf84aa0cf623df6e22e3329f77c7c080b729545377034ed9e7505066393bbfd",
-    "errors_catalog.csv": "5e9c55391f6b41141b5f4370741abb85c7ebd17f3091b9bb7f7b44ff0dc3d4ca"
-  },
-  "error_analysis": {
-    "analyses_sha256": "e8dd87bfb51a4d9d9164acb3c37dc61cf576c40c584127e9b6a68562373efc2d",
-    "raw_catalog_sha256": "34edc4a9b8ebd17f561b02be6762f6c928329fd3c39f2970ab06bdd1e40cbd89",
-    "analyzed_records": 17,
-    "note": "Причины проанализированы по исходнику и коду; не являются человеческой проверкой ошибок."
-  },
+  "warning": "One annotated site/section is not a final independent evaluation. Error reasons require human review.",
   "research_limitations": {
     "holdout_previously_viewed": true,
     "owner_identity_unverified_count": 8,
     "owner_assessment": "Координатор принял неполные сведения о восьми сайтах. Группы являются рабочими допущениями.",
     "scope_change": "Семь услуг навигаторов исключены после просмотра контрольных страниц; из исходной проверенной выборки 113 строк относятся к 447."
+  },
+  "artifact_sha256": {
+    "metrics_by_site.csv": "e0f832607597e4c53f843798951dc90035a2be69cc602d3f39aacef87f243ab0",
+    "metrics_summary.csv": "c63245e00f3971b60f0b93ade167fa2acfc237382898eb986870289150636c6d",
+    "errors_catalog.csv": "cce26e91d32d3797a407fbed71f0844702d3df6c0d73a81a0e9399ae224211b9"
+  },
+  "error_analysis": {
+    "analyses_sha256": "0c8583f2c9e83185f33cb6c7959c56461c69740391973cf20a86a1b58110c5ad",
+    "raw_catalog_sha256": "2d99b2d44bd999a1b93d2b527ed27e44c35fbb1f9702e04b85ad7551374b7192",
+    "analyzed_records": 15,
+    "note": "Причины проанализированы по исходнику и коду; не являются человеческой проверкой ошибок."
   }
 }

@@ -16,7 +16,7 @@ class SubmissionProjectionTests(unittest.TestCase):
     def test_complete_submission_binds_the_exclusion_file(self):
         spec = json.loads((ROOT / 'config/submission_category_447.json').read_text(encoding='utf-8'))
         dataset = json.loads((ROOT / 'config/dataset.json').read_text(encoding='utf-8'))
-        # Synthetic fixture: these temporary flags make no claim about real owners.
+
         for site in dataset['sites']:
             site['ownership_verified'] = True
         with tempfile.TemporaryDirectory() as temp:
@@ -28,17 +28,18 @@ class SubmissionProjectionTests(unittest.TestCase):
                 '--gold', str(ROOT / 'reports/category_447/gold_447.csv'),
                 '--dataset', str(dataset_path), '--sources', str(ROOT / 'data/sources.csv'),
                 '--sections', str(ROOT / 'reports/category_447/sections_447.csv'),
+                '--parser-sources', str(ROOT / 'reports/category_447/evaluation_sources_447.csv'),
                 '--review-folder', str(ROOT / 'data/review-final-v1'),
                 '--review-source-gold', str(ROOT / 'data/review-source-v1.csv'),
                 '--review-base-gold', str(ROOT / 'data/gold_standard.csv'),
                 '--review-exclusions', str(ROOT / 'reports/category_447/excluded_navigator_offers.csv'),
-                '--prediction', 'regex=' + str(ROOT / 'reports/category_447/predictions_a.csv'),
-                '--prediction', 'html=' + str(ROOT / 'reports/category_447/predictions_b.csv'),
-                '--version', 'regex=1.4.3', '--version', 'html=1.2.0', '--out', str(evaluation)]
+                '--prediction', 'regex=' + str(ROOT / 'reports/final-evaluation-v1/predictions_a.csv'),
+                '--prediction', 'html=' + str(ROOT / 'reports/final-evaluation-v1/predictions_b.csv'),
+                '--version', 'regex=1.4.4', '--version', 'html=1.2.1', '--out', str(evaluation)]
             subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True)
             subprocess.run([sys.executable, str(ROOT / 'scripts/attach_error_analysis.py'),
                             '--evaluation', str(evaluation), '--analyses',
-                            str(ROOT / 'reports/category_447/analyzed_errors.csv')],
+                            str(ROOT / 'reports/final-evaluation-v1/analyzed_errors.csv')],
                            cwd=ROOT, check=True, capture_output=True, text=True)
             package = folder / 'package'
             generated = {'evaluation_manifest', 'metrics_by_site', 'metrics_summary', 'errors_catalog'}

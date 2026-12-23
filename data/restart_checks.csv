@@ -1,13 +1,13 @@
 method,parser_version,volume_pages,mode,losses,extra_rows,duplicate_keys,added_duplicate_keys,identical,rows,initial_errors,note
-regex,1.4.3,40,sequential_vs_parallel,0,0,3,0,True,689,0,"Existing conflicting variant keys are preserved, not silently deleted."
-regex,1.4.3,80,sequential_vs_parallel,0,0,3,0,True,1479,0,"Existing conflicting variant keys are preserved, not silently deleted."
-regex,1.4.3,160,sequential_vs_parallel,0,0,3,0,True,2782,0,"Existing conflicting variant keys are preserved, not silently deleted."
-regex,1.4.3,320,sequential_vs_parallel,0,0,18,0,True,5852,0,"Existing conflicting variant keys are preserved, not silently deleted."
-regex,1.4.3,40,sigkill,0,0,3,0,True,689,0,Recovery matches baseline including pre-existing extraction errors.
-regex,1.4.3,40,missing_file,0,0,3,0,True,689,0,Recovery matches baseline including pre-existing extraction errors.
-html,1.2.0,40,sequential_vs_parallel,0,0,0,0,True,238,18,"Existing conflicting variant keys are preserved, not silently deleted."
-html,1.2.0,80,sequential_vs_parallel,0,0,0,0,True,495,37,"Existing conflicting variant keys are preserved, not silently deleted."
-html,1.2.0,160,sequential_vs_parallel,0,0,0,0,True,1030,65,"Existing conflicting variant keys are preserved, not silently deleted."
-html,1.2.0,320,sequential_vs_parallel,0,0,0,0,True,2019,132,"Existing conflicting variant keys are preserved, not silently deleted."
-html,1.2.0,40,sigkill,0,0,0,0,True,238,18,Recovery matches baseline including pre-existing extraction errors.
-html,1.2.0,40,missing_file,0,0,0,0,True,238,18,Recovery matches baseline including pre-existing extraction errors.
+regex,1.4.4,40,sequential_vs_parallel,0,0,3,0,True,689,0,Сравнение с исходным результатом метода.
+regex,1.4.4,80,sequential_vs_parallel,0,0,3,0,True,1479,0,Сравнение с исходным результатом метода.
+regex,1.4.4,160,sequential_vs_parallel,0,0,3,0,True,2782,0,Сравнение с исходным результатом метода.
+regex,1.4.4,320,sequential_vs_parallel,0,0,18,0,True,5852,0,Сравнение с исходным результатом метода.
+regex,1.4.4,40,sigkill,0,0,3,0,True,689,0,Результат после продолжения сравнен с непрерывным запуском.
+regex,1.4.4,40,missing_file,0,0,3,0,True,689,0,Результат после продолжения сравнен с непрерывным запуском.
+html,1.2.1,40,sequential_vs_parallel,0,0,0,0,True,238,18,Сравнение с исходным результатом метода.
+html,1.2.1,80,sequential_vs_parallel,0,0,0,0,True,496,37,Сравнение с исходным результатом метода.
+html,1.2.1,160,sequential_vs_parallel,0,0,0,0,True,1034,65,Сравнение с исходным результатом метода.
+html,1.2.1,320,sequential_vs_parallel,0,0,0,0,True,2026,132,Сравнение с исходным результатом метода.
+html,1.2.1,40,sigkill,0,0,0,0,True,238,18,Результат после продолжения сравнен с непрерывным запуском.
+html,1.2.1,40,missing_file,0,0,0,0,True,238,18,Результат после продолжения сравнен с непрерывным запуском.

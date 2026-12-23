@@ -13,7 +13,7 @@ def compare_runs(baseline, resumed):
     after = Counter(signature(r) for r in resumed)
     missing = before - after
     extra = after - before
-    # Count distinct offers with changed fields separately from missing/extra records.
+
     def by_identity(counter):
         grouped = Counter()
         for key, n in counter.items():

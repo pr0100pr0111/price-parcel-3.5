@@ -17,7 +17,7 @@ def make_freeze(sources, root):
         raise ValueError(f"Не тот набор FINAL-INPUTS-1: {dict(counts)}, {urls} URL")
     inputs = []
     for section in sections:
-        checked_html(section)  # Проверка, не разбор HTML.
+        checked_html(section)
         inputs.append({key: section[key] for key in
                        ("site_id", "split", "url", "section_name", "sha256", "locator")})
     code = code_hashes()

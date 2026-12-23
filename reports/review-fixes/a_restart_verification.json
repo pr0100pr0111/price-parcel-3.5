@@ -1,0 +1,41 @@
+{
+  "real_stop": {
+    "exit_code": -9,
+    "saved_sections": 3,
+    "saved_offers": 98,
+    "rows": 353,
+    "duplicates": 0,
+    "byte_identical": true
+  },
+  "page_error": {
+    "rows": 353,
+    "duplicates": 0,
+    "byte_identical": true,
+    "exit_code_before_resume": 1,
+    "completed_before_resume": 21,
+    "failed_before_resume": 1,
+    "offers_before_resume": 324
+  },
+  "repeat": {
+    "rows": 353,
+    "duplicates": 0,
+    "byte_identical": true
+  },
+  "stale_html": {
+    "exit_code": 1,
+    "rejected": true,
+    "unchanged": true
+  },
+  "stale_locator": {
+    "exit_code": 1,
+    "rejected": true,
+    "unchanged": true
+  },
+  "stale_code": {
+    "exit_code": 1,
+    "rejected": true,
+    "unchanged": true
+  },
+  "audit_byte_identical": true,
+  "csv_sha256": "2ecd796b54ce844c6a298fc14611bc1a293c022d601cee15fcaf92519b704dc2"
+}

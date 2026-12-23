@@ -23,6 +23,25 @@ def scope(row):
     return row['site_id'], urldefrag(row['url'])[0], row['section_name']
 
 
+def check_section_boundaries(sources_path, sections_path):
+    def load(path):
+        with Path(path).open(encoding="utf-8-sig", newline="") as stream:
+            return list(csv.DictReader(stream))
+    def indexed(rows):
+        result = {}
+        for row in rows:
+            key = (row["site_id"], row["url"].split("#")[0], row["section_name"])
+            if key in result:
+                raise ValueError(f"Повтор раздела: {key}")
+            locator = row["section_locator"]
+            if locator.lstrip().startswith("{"):
+                locator = json.loads(locator)
+            result[key] = (row["split"], locator, row["sha256"])
+        return result
+    if indexed(load(sources_path)) != indexed(load(sections_path)):
+        raise ValueError("Границы разделов источника и эталонного манифеста отличаются")
+
+
 def inspect_handover(gold_path, sources_path, dataset_path, predictions, state_db_path=None, sections_path=None):
     issues, warnings, inputs = [], [], {}
     def record(label, path):

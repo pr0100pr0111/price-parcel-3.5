@@ -92,7 +92,7 @@ def validate(row):
 
 
 def place(row):
-    # Preserve path case and query: different model URLs must not collapse.
+
     return (row['site_id'], row['url'].split('#')[0], text(row['section_name']), str(int(row['row_order'])))
 
 
@@ -139,7 +139,7 @@ def match_rows(gold, predictions):
         candidates[i] = [j for score,j in sorted(scores, key=lambda x:(-x[0],x[1])) if score >= .6]
     owners = {}
     locked = set()
-    # Prefer identical service names before resolving less certain alternatives.
+
     for i, g in enumerate(gold):
         for j in candidates[i]:
             if j not in owners and text(g['service_name']) == text(predictions[j]['service_name']):
@@ -155,7 +155,7 @@ def match_rows(gold, predictions):
                 owners[j] = i
                 return True
         return False
-    # Process constrained rows first. Ties preserve file order.
+
     for i in sorted(candidates, key=lambda i:len(candidates[i])):
         if i not in locked:
             assign(i, set())
@@ -180,6 +180,22 @@ def summary(counts):
     return result
 
 
+def summarize_sites(by_site, method, version):
+    summaries = []
+    for split in ['train','holdout']:
+        rows = [r for r in by_site if r['split']==split]
+        if not rows:
+            continue
+        keys = ['tp','gold_count','pred_count','exact_count']+[f+'_correct' for f in FIELDS]
+        result = summary({k:sum(r[k] for r in rows) for k in keys})
+        result.update(method=method,split=split,parser_version=version,sites=len(rows),
+                      parsed_sites_share=sum(r['site_success'] for r in rows)/len(rows))
+        for k in ['precision','recall','exact_row_acc','exact_row_precision','exact_row_recall',*METRICS.values(),
+                  *(f+'_'+metric for f in FIELDS for metric in ('precision','recall'))]:
+            result['macro_'+k] = sum(r[k] for r in rows)/len(rows)
+        summaries.append(result)
+    return summaries
+
 def evaluate(gold, predictions, method, version='unversioned'):
     check_gold(gold)
     scopes = {(g['site_id'],g['url'].split('#')[0],text(g['section_name'])) for g in gold}
@@ -191,7 +207,7 @@ def evaluate(gold, predictions, method, version='unversioned'):
             continue
         if row['split'] != splits[row['site_id']]:
             raise ValueError('Выборка предсказания не совпадает с эталоном')
-        place(row)  # validate locator before matching
+        place(row)
         included.append(row)
     by_site, errors = [], []
     for site in sorted(splits):
@@ -228,19 +244,7 @@ def evaluate(gold, predictions, method, version='unversioned'):
                 error(None,p,'extra_or_duplicate_row')
         row = summary(counts)
         row.update(method=method,site_id=site,split=splits[site],rows_count=len(gs),
-                   parser_version=version,site_success=(row['recall']>=.8 and row['precision']>=.9))
+                   parser_version=version,site_success=(row['exact_row_recall']>=.8 and row['exact_row_precision']>=.9))
         by_site.append(row)
-    summaries = []
-    for split in ['train','holdout']:
-        rows = [r for r in by_site if r['split']==split]
-        if not rows:
-            continue
-        keys = ['tp','gold_count','pred_count','exact_count']+[f+'_correct' for f in FIELDS]
-        result = summary({k:sum(r[k] for r in rows) for k in keys})
-        result.update(method=method,split=split,parser_version=version,sites=len(rows),
-                      parsed_sites_share=sum(r['site_success'] for r in rows)/len(rows))
-        for k in ['precision','recall','exact_row_acc','exact_row_precision','exact_row_recall',*METRICS.values(),
-                  *(f+'_'+metric for f in FIELDS for metric in ('precision','recall'))]:
-            result['macro_'+k] = sum(r[k] for r in rows)/len(rows)
-        summaries.append(result)
+    summaries = summarize_sites(by_site, method, version)
     return by_site, summaries, errors, excluded

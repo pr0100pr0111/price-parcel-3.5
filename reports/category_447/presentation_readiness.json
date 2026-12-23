@@ -26,23 +26,23 @@
     },
     "report_md": {
       "path": "reports/final_report.md",
-      "sha256": "d2685907653f573096a637e1ef7e4cb20cdc569694a488d20fff6f36b8cc125f"
+      "sha256": "a8c22c5efb6b7285c602f3d71741fe8aae41c35cf98d46a0ad11d50e7aa864df"
     },
     "report_pdf": {
       "path": "Price_Parcel_отчет.pdf",
-      "sha256": "d57cc95b32653d4750c8c024bd6e53af43bf745d37aaede8b3b1d94c92840365"
+      "sha256": "f35c266f93fdb44d1d1b98c6a4cebae498292043544340e443b2e7cd6f4d324c"
     },
     "slides_pdf": {
       "path": "Price_Parcel_защита.pdf",
-      "sha256": "500704063ae50f86807a7c68edd80c2bccd3353b5df9d563fa9f401857fc168e"
+      "sha256": "a7eff2519e56bb0e877c9aa2762536da7d5b355c9f338275d10a60c1024948d2"
     }
   },
   "category_offer_count": 447,
   "reviewed_category_count": 113,
-  "methods": "A1.4.3/B1.2.0",
-  "core_tests": 62,
+  "methods": "A1.4.4/B1.2.1",
+  "core_tests": 67,
   "A_tests": 71,
-  "B_tests": 3,
+  "B_tests": 4,
   "dashboard_smoke": 4,
   "category_dashboard_test": true,
   "collector_offline_restart_pages": 326,

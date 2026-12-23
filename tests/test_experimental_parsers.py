@@ -27,5 +27,12 @@ class ExperimentalParserTests(unittest.TestCase):
         self.assertEqual((a['price_type'], a['amount']), ('exact', '790'))
         self.assertEqual((b['price_type'], b['amount'], b['currency']), ('missing', '', ''))
 
+class ProductionBlockTests(unittest.TestCase):
+    def test_from_split_by_html_comment(self):
+        from Parcel_A.parcel import parse_html as production_parse
+        html = '<div id="x"><div class="row"><span>Замена экрана</span><span>от</span><!-- comment --><span>2 990 ₽</span></div></div>'
+        rows = production_parse(html, 'example', 'train', 'https://example.org/a', 'Ремонт', locator={'root':'#x','rows':'.row'})
+        self.assertEqual((rows[0]['price_type'], rows[0]['amount']), ('from', '2990'))
+
 if __name__ == '__main__':
     unittest.main()

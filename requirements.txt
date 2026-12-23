@@ -1,7 +1,4 @@
-# зависимости дашборда, ставим один раз в venv проекта
-streamlit>=1.50.0 # нужен параметр width="stretch" у таблиц, в старых версиях его нет
+streamlit>=1.50.0
 pandas>=2.0.0
-
-# Accepted parser A and local archive-quality pipeline.
 -r Parcel_A/requirements.txt
 requests>=2.31

@@ -43,6 +43,11 @@ class CollectorResumeTests(unittest.TestCase):
                 self.assertEqual(collector.main(), 1)
                 phase[0] = 'resume'
                 self.assertEqual(collector.main(), 0)
+                with patch.object(sys, 'argv', ['collector', '--limit', '10', '--delay', '5']), \
+                        patch('time.sleep') as wait:
+                    phase[0] = 'empty'
+                    self.assertEqual(collector.main(), 0)
+                    wait.assert_not_called()
         self.assertEqual([url for stage, url in calls if stage == 'resume'], [selected[0]['url']])
 
 

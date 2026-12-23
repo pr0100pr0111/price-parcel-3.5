@@ -38,7 +38,7 @@ SLASH = re.compile(
 )
 CONDITION_START = re.compile(r"^(?:при|без|с|только|для|если|за|бесплатно)\b", re.I)
 NOTE_SELECTOR = ".scr3_table_descr p, .footnote, .price-footnote, [data-footnote]"
-# Для карточек берём текст из отдельных HTML-элементов, без кнопок, сроков и гарантий.
+
 BLOCK_FIELDS = {
     "asc": ("[itemprop=name]", "[itemprop=price]", None),
     "pedant": (".service__name", ".price__value", None),
@@ -71,7 +71,7 @@ def own_rows(root, selector):
 
 
 def direct_cells(row):
-    # Незакрытый tr может содержать следующий tr. Берём только его собственные ячейки.
+
     return row.find_all(("td", "th"), recursive=False)
 
 
@@ -98,7 +98,7 @@ def table_fields(row, columns):
     price = visible_text(cells[price_index]) if len(cells) > price_index else ""
     if not name or (name.casefold() in HEADER_LABELS and PRICE_HEADER.match(price)):
         return None
-    # Строка с одной объединённой ячейкой обычно представляет заголовок группы.
+
     if len(cells) == 1 and cells[0].has_attr("colspan"):
         return None
     condition = visible_text(cells[condition_index]) if condition_index is not None and (
@@ -165,7 +165,7 @@ def normalize_cell(price, condition):
         result["condition"] = join_conditions(price, condition)
         return result
 
-    # Цена выделена по HTML-структуре; начинаем с первого совпадения в ценовом поле.
+
     matches = find_prices(price, default_currency="RUB", bare=True)
     if not matches or matches[0].start() != 0:
         return None

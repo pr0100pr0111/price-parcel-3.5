@@ -1,7 +1,7 @@
 import re
 from decimal import Decimal
 
-# Тире задаём escape-кодами (ASCII): код не ломается, если редактор или чат заменит длинное тире на дефис
+
 DASHES = "-\u2010\u2011\u2012\u2013\u2014\u2212"
 DASH_CLASS = "[" + DASHES + "]"
 
@@ -21,7 +21,7 @@ MISSING = re.compile(rf"^(?:{DASH_CLASS}+|нет данных|н/?д|н/?а|не
 
 
 DEFAULT_UNIT = "услуга"
-DEFAULT_CURRENCY = "RUB"  # все прайсы категории - российские, рублёвые
+DEFAULT_CURRENCY = "RUB"
 
 
 def clean_text(value):
@@ -44,7 +44,7 @@ def currency_code(value):
 
 
 def find_prices(text, default_currency="", bare=False):
-    # Число без валюты допускается только в явно заданном ценовом поле
+
     text = clean_text(text)
     matches = []
     position = 0
@@ -76,7 +76,7 @@ def normalize_price(match, suffix="", default_currency=""):
         if special.lower().startswith("бесплатн"):
             result.update(price_type="cond_free" if condition else "free", amount="0", currency=default_currency or DEFAULT_CURRENCY)
         else:
-            # цены нет: сумма и валюта пустые, формулировку сохраняем в условии (docs/labeling_guide.md)
+
             result["warnings"].append("non_numeric_price")
             result["condition"] = clean_text(special + " " + condition)
         return result

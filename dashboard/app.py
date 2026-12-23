@@ -2,9 +2,11 @@ from pathlib import Path
 import json
 import os
 import sys
+import zipfile
 
 import pandas as pd
 import streamlit as st
+from priceparcel.evaluation import summarize_sites
 
 st.set_page_config(page_title="Кейс 05: прайсы", layout="wide")
 
@@ -12,13 +14,13 @@ PROJECT = Path(__file__).resolve().parents[1]
 
 
 def data_dir_from_args():
-    # вариант 1: python run_app.py --data-dir путь
+
     args = sys.argv[1:]
     if "--data-dir" in args:
         i = args.index("--data-dir")
         if i + 1 < len(args):
             return Path(args[i + 1])
-    # вариант 2: PP_DATA_DIR=путь python run_app.py
+
     env = os.environ.get("PP_DATA_DIR")
     if env:
         return Path(env)
@@ -58,7 +60,20 @@ summary = load_csv(FOLDER, "metrics_summary.csv")
 errors = load_csv(FOLDER, "errors_catalog.csv")
 benchmarks = load_csv(FOLDER, "benchmarks.csv")
 restarts = load_csv(FOLDER, "restart_checks.csv")
-archive = load_csv(PROJECT / "data", "archive_stats.csv")
+def load_archive():
+    archive_path = PROJECT / "data" / "archive_320.zip"
+    if not archive_path.exists():
+        return pd.DataFrame()
+    with zipfile.ZipFile(archive_path) as bundle:
+        with bundle.open("data/archive.csv") as stream:
+            pages = pd.read_csv(stream, encoding="utf-8-sig")
+        with bundle.open("data/selected.csv") as stream:
+            selected = pd.read_csv(stream, encoding="utf-8-sig")
+    pages["selected"] = pages["page_id"].isin(selected["page_id"]).astype(int)
+    return pages.groupby(["site_id", "split"], as_index=False).agg(
+        downloaded=("page_id", "count"), selected=("selected", "sum"))
+
+archive = load_archive()
 manifest = load_json(FOLDER / "evaluation_manifest.json")
 build = load_json(FOLDER / "build_manifest.json")
 
@@ -131,7 +146,7 @@ def filtered(table):
         return table
     if "site_id" in table.columns:
         table = table[table["site_id"].astype(str).isin(site_ids)]
-    if "method" in table.columns and methods:
+    if "method" in table.columns:
         table = table[table["method"].astype(str).isin(methods)]
     if split_option != "Все" and "split" in table.columns:
         table = table[table["split"].astype(str) == split_option]
@@ -145,11 +160,9 @@ with tabs[0]:
     if table.empty:
         st.info("Нет данных: data/archive_stats.csv")
     else:
-        col1, col2, col3, col4 = st.columns(4)
-        col1.metric("Найдено", int(table["found_urls"].sum()))
-        col2.metric("Скачано", int(table["downloaded"].sum()))
-        col3.metric("Разобрано", int(table["parsed"].sum()))
-        col4.metric("Отклонено", int(table["rejected"].sum()))
+        col1, col2 = st.columns(2)
+        col1.metric("Сохранено HTML", int(table["downloaded"].sum()))
+        col2.metric("Выбрано разделов", int(table["selected"].sum()))
         st.dataframe(table, width="stretch", hide_index=True)
 
 with tabs[1]:
@@ -157,7 +170,18 @@ with tabs[1]:
         st.info("Не готово: нет метрик финального или промежуточного прогона.")
     else:
         st.markdown("**Метрики по строкам (micro), средние по сайтам (macro) и доля успешных сайтов**")
-        table = filtered(summary)
+        selected_sites = filtered(by_site)
+        rows = []
+        required = {"parser_version", "exact_count", "site_success", "service_name_correct"}
+        if required.issubset(selected_sites.columns):
+            for (method, version), group in selected_sites.groupby(["method", "parser_version"]):
+                rows.extend(summarize_sites(group.to_dict("records"), method, version))
+            table = pd.DataFrame(rows)
+        elif set(site_ids) == set(site_options):
+            st.warning("Старый формат данных не поддерживает пересчёт по сайтам.")
+            table = filtered(summary)
+        else:
+            table = pd.DataFrame()
         if table.empty:
             st.info("Нет данных: metrics_summary.csv")
         else:

@@ -86,7 +86,7 @@ def worker(args):
         c.write_sources_csv = write_and_stop
         sys.argv = ['collector', '--delay', '0']
         raise SystemExit(c.main())
-    # Parser checkpointing below belongs to this audit harness, not to the methods.
+
     jobs = parser_jobs(args.scope, archive, sources)
     if args.worker == 'a':
         sys.path.insert(0, str(snapshots / 'parcel_a/Parcel_A'))

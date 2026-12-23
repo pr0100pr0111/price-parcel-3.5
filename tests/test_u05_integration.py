@@ -49,7 +49,7 @@ class U05IntegrationTests(unittest.TestCase):
         restart=folder/'restart.csv';restart.write_text('method,identical\nregex,True\nhtml,True\n')
         output=folder/'dashboard'
         command=[sys.executable,str(ROOT/'tools/build_dashboard_inputs.py'),'--final','--out',str(output),
-            '--gold',str(fixture.gold),'--dataset',str(fixture.dataset_path),'--sections',str(sources),
+            '--gold',str(fixture.gold),'--dataset',str(fixture.dataset_path),'--sections',str(sources),'--parser-sources',str(sources),
             '--inputs-dir',str(folder),'--review-source',str(fixture.source),'--review-folder',str(folder),
             '--predictions-a',str(prediction),'--predictions-b',str(prediction),'--version-a','fixture-v1','--version-b','fixture-v1',
             '--benchmarks',str(benchmark),'--restart',str(restart),'--evaluator',str(ROOT)]
@@ -67,7 +67,7 @@ class U05IntegrationTests(unittest.TestCase):
             snapshot=path/'nested/snapshot.csv';forms=path/'forms'
             command=[sys.executable,str(ROOT/'tools/review_25.py'),'prepare','--gold',str(gold.relative_to(ROOT)),
                 '--snapshot',str(snapshot.relative_to(ROOT.parent)),'--out',str(forms.relative_to(ROOT.parent))]
-            # Run from ROOT.parent: all user-provided relative paths resolve there.
+
             command[command.index('--gold')+1]=str(gold.relative_to(ROOT.parent))
             result=subprocess.run(command,cwd=ROOT.parent,capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)

@@ -66,12 +66,12 @@ def texts(at, attr):
     return " ".join(getattr(x, "value", "") for x in getattr(at, attr))
 
 
-# 1. каталога финального расчёта нет -> не готово, без падений
+
 with tempfile.TemporaryDirectory() as tmp:
     at = run(Path(tmp) / "empty")
     assert "не готово" in texts(at, "info").lower()
 
-# 2. PROVISIONAL: метрики, ошибки, manifest и оба метода в benchmarks/restart
+
 with tempfile.TemporaryDirectory() as tmp:
     folder = make(Path(tmp) / "provisional")
     at = run(folder)
@@ -80,13 +80,13 @@ with tempfile.TemporaryDirectory() as tmp:
     assert len(at.dataframe) >= 5
     assert any("method" in list(df.value.columns) for df in at.dataframe)
 
-# 3. HISTORICAL: старый eval-v3 явно помечен
+
 with tempfile.TemporaryDirectory() as tmp:
     folder = make(Path(tmp) / "eval-v3", historical=True)
     at = run(folder)
     assert "HISTORICAL" in texts(at, "warning")
 
-# 4. FINAL: только явный final_evaluation=true даёт финальный статус
+
 with tempfile.TemporaryDirectory() as tmp:
     folder = make(Path(tmp) / "final", final=True)
     at = run(folder)

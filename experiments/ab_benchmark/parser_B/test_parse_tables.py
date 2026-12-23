@@ -41,6 +41,13 @@ class PriceTableTests(unittest.TestCase):
         )
         self.assertTrue(all(r["price_type"] == "exact" and not r["amount_max"] for r in rows))
 
+    def test_paid_diagnostic_and_free_with_repair(self):
+        rows = self.parse("""<table><tr><td>Диагностика (в случае ремонта бесплатно)</td>
+                           <td>от 500 руб.</td></tr></table>""")
+        self.assertEqual([(r["service_name"], r["price_type"], r["amount"], r["condition"]) for r in rows],
+                         [("Диагностика (при ремонте)", "cond_free", "0", "при ремонте"),
+                          ("Диагностика (без ремонта)", "from", "500", "без ремонта")])
+
     def test_unmarked_footnote_applies_to_section(self):
         rows = self.parse("""
             <div><table><tr><td>Замена</td><td>500 ₽</td></tr></table>

@@ -8,7 +8,7 @@ else:
     from normalization import clean_text
 
 
-# Границы текстовых блоков и признаки сносок/старых цен.
+
 BLOCKS = "div p li article section main dt dd ul ol table tbody thead tfoot br".split()
 FOOTNOTE = re.compile(r"^(?P<marker>\*+|\[\d+\])\s*(?P<body>\S.*)")
 NOTE_CLASS = re.compile(r"footnote|price[-_]?note|table[-_]?descr|table[-_]?note", re.I)
@@ -33,7 +33,7 @@ def join_text(parts):
     for part in parts:
         if not part:
             continue
-        # Некоторые сайты пишут название и число в отдельных span.
+
         if text and text[-1].isalpha() and part[0].isdigit():
             text += " "
         text += part
@@ -53,7 +53,7 @@ def text_pair(node):
 
     raw_parts = []
     active_parts = []
-    # HTML - дерево. Повторяем ту же функцию для каждого дочернего элемента.
+
     for child in node.children:
         raw, active = text_pair(child)
         raw_parts.append(raw)
@@ -133,14 +133,14 @@ def selected_rows(soup, locator, explicit_note):
     chosen = root.select(locator.get("rows", "tr"))
     rows = []
     if root.name == "table":
-        # Не включаем строки вложенных таблиц.
+
         own_rows = []
         for node in chosen:
             if node.find_parent("table") is root:
                 own_rows.append(node)
         chosen = own_rows
 
-        # Заголовок нужен даже тогда, когда манифест исключает его из среза.
+
         for tr in root.select("tr"):
             cells = table_cells(tr)
             if not cells:
@@ -163,7 +163,7 @@ def selected_rows(soup, locator, explicit_note):
                 continue
             rows.append(table_text(cells, "row"))
         else:
-            # Для карточек собираем видимые фрагменты текста.
+
             raw = clean_text(node.get_text(" ", strip=True))
             chunks = []
             for fragment in node.strings:
@@ -175,7 +175,7 @@ def selected_rows(soup, locator, explicit_note):
                         old = True
                         break
                 text = clean_text(str(fragment))
-                # Структурная разметка явно обозначает цену, без неё голое число не считается ценой.
+
                 is_price = any(isinstance(parent, Tag) and parent.get("itemprop") == "price"
                                for parent in fragment.parents if parent is not node)
                 if is_price and re.fullmatch(r"\d[\d\s]*", text):
@@ -220,7 +220,7 @@ def walk_html(node, rows, buffer):
             if all_header_cells(cells):
                 kind = "header"
             rows.append(table_text(cells, kind))
-        # В невалидном HTML следующий tr иногда вложен в предыдущий.
+
         for child in node.children:
             if isinstance(child, Tag) and child.name == "tr":
                 walk_html(child, rows, buffer)
@@ -261,7 +261,7 @@ def extract_rows(html, section_selector=None, locator=None, explicit_note=""):
         try:
             html = html.decode("utf-8-sig")
         except UnicodeDecodeError:
-            pass  # BeautifulSoup самостоятельно определит другую кодировку.
+            pass
     soup = BeautifulSoup(html, "html.parser")
     for tag in soup.select("head, script, style, template, noscript, [hidden], [aria-hidden=true]"):
         if tag.parent is not None:
