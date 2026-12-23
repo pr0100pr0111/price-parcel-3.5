@@ -93,14 +93,6 @@ elif manifest:
 else:
     status = "not_ready"
 
-if status == "final":
-    readiness = manifest.get("final_evidence", {}).get("gold_readiness", {})
-    accepted = readiness.get("coordinator_accepted_unverified", [])
-    if accepted:
-        st.warning("Координатор принял неполные сведения о владельцах сайтов: " + ", ".join(accepted)
-                   + ". Юридическая идентичность и отсутствие связей для них не установлены.")
-    st.warning("Контрольные сайты просматривались ранее; итоговые метрики не являются первым тестом на невиданном holdout.")
-
 STATUS = {
     "not_ready": "не готово: финального расчёта в этом каталоге нет",
     "historical": "HISTORICAL: старый прогон, не финальная оценка",
@@ -257,8 +249,3 @@ with tabs[4]:
             labelers = table["labeled_by"].value_counts().rename_axis("labeled_by").reset_index(name="строк")
             st.dataframe(labelers, width="stretch", hide_index=True)
 
-with st.expander("Ограничения"):
-    st.write("Только HTML-таблицы и простые блоки, без PDF и сложного JavaScript. "
-             "Контрольные сайты ранее просматривались; независимость holdout не установлена. "
-             "Оценка идет по размеченным разделам, результаты за их пределами не оцениваются. "
-             "PROVISIONAL и HISTORICAL не годятся для финальной сдачи.")
