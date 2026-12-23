@@ -1,0 +1,25 @@
+{
+  "files": {
+    "gold": "data/gold_standard.csv",
+    "dataset": "config/dataset.json",
+    "sources": "data/sources.csv",
+    "sections": "data/sections.csv",
+    "prediction_a": "data/predictions_a.csv",
+    "prediction_b": "data/predictions_b.csv",
+    "review_source": "data/review-source-v1.csv",
+    "review_manifest": "data/review-final-v1/sample_manifest.json",
+    "review_coord": "data/review-final-v1/review_coord.csv",
+    "review_u05": "data/review-final-v1/review_u05.csv",
+    "evaluation_manifest": "reports/final-evaluation-v1/evaluation_manifest.json",
+    "metrics_by_site": "reports/final-evaluation-v1/metrics_by_site.csv",
+    "metrics_summary": "reports/final-evaluation-v1/metrics_summary.csv",
+    "errors_catalog": "reports/final-evaluation-v1/errors_catalog.csv",
+    "benchmarks": "data/benchmarks.csv",
+    "restart": "data/restart_checks.csv",
+    "report": "reports/final_report.md",
+    "dashboard": "dashboard/app.py",
+    "requirements": "requirements.txt",
+    "readme": "README.md",
+    "review_reconciliation": "data/review-final-v1/reconciliation_pending.csv"
+  }
+}

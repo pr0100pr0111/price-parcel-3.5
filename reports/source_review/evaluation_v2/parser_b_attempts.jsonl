@@ -1,0 +1,30 @@
+{"event": "start", "pages": 28, "workers": 2, "version": "1.2.0", "method": "B"}
+{"event": "saved", "position": 0, "url": "https://www.printservis.ru/id/remont_telefonov_planshety/", "rows": 53}
+{"event": "saved", "position": 1, "url": "https://tvoy-servis.ru/remont-planshetov/", "rows": 29}
+{"event": "saved", "position": 3, "url": "https://remont-telefonov-spb.ru/prices/", "rows": 14}
+{"event": "saved", "position": 2, "url": "https://kompyuternaya.spb.ru/uslugi/remont-telefonov", "rows": 15}
+{"event": "saved", "position": 4, "url": "https://remont-telefonov-spb.ru/prices/", "rows": 14}
+{"event": "saved", "position": 5, "url": "https://remont-telefonov-spb.ru/prices/", "rows": 14}
+{"event": "saved", "position": 6, "url": "https://remont-telefonov-spb.ru/prices/", "rows": 14}
+{"event": "saved", "position": 7, "url": "https://remont-telefonov-spb.ru/prices/", "rows": 14}
+{"event": "saved", "position": 9, "url": "https://usbshop44.ru/remont-telefonov-noutbukov-planshetov/remont-planshetov", "rows": 11}
+{"event": "saved", "position": 8, "url": "https://usbshop44.ru/remont-telefonov-noutbukov-planshetov", "rows": 12}
+{"event": "saved", "position": 10, "url": "https://gostsc.ru/tablet/price-repair-tablet.html", "rows": 18}
+{"event": "saved", "position": 11, "url": "https://www.ritmservice.ru/direction/telefon-remont/", "rows": 12}
+{"event": "saved", "position": 12, "url": "https://askon55.ru/price/", "rows": 5}
+{"event": "saved", "position": 13, "url": "https://repairmobile.ru/phones/", "rows": 0}
+{"event": "saved", "position": 14, "url": "https://helpservis.ru/prajs-list-na-remont-telefonov-planshetov-i-navigatorov", "rows": 0}
+{"event": "saved", "position": 15, "url": "https://pedant-novosibirsk.ru/remont-iphone-13-13mini-13pro-13promax/", "rows": 3}
+{"event": "saved", "position": 17, "url": "https://click-s.ru/", "rows": 16}
+{"event": "saved", "position": 16, "url": "https://click-s.ru/", "rows": 21}
+{"event": "saved", "position": 18, "url": "https://pedant-novosibirsk.ru/remont-iphone-12-12mini-12pro-12promax/", "rows": 3}
+{"event": "saved", "position": 19, "url": "https://pedant-novosibirsk.ru/remont-iphone-14-14plus-14pro-14promax/", "rows": 3}
+{"event": "saved", "position": 21, "url": "https://www.aiti-nn.ru/price.html", "rows": 12}
+{"event": "saved", "position": 20, "url": "https://kompyuternaya.spb.ru/uslugi/remont-planshetov", "rows": 7}
+{"event": "saved", "position": 22, "url": "https://www.aiti-nn.ru/price.html", "rows": 12}
+{"event": "saved", "position": 23, "url": "https://www.aiti-nn.ru/price.html", "rows": 16}
+{"event": "saved", "position": 24, "url": "https://astraservice.ru/remont-planshetov/", "rows": 11}
+{"event": "saved", "position": 26, "url": "https://www.dilaxy.ru/remont-telefonov/remont-apple-iphone/iphone-13.html", "rows": 17}
+{"event": "page_error", "position": 25, "url": "https://kzn.asc-rem.ru/remont-planshetov", "error": "ValueError: asc: нет правил для структуры блока div"}
+{"event": "saved", "position": 27, "url": "https://rabit.ru/tablet/", "rows": 0}
+{"event": "finished", "saved": 27, "processed": 28, "errors": 1, "rows": 346, "empty": 3, "output": "/Users/osama/Documents/Codex/2026-12-06/x20/work/source-review-v2-run/predictions_b.csv"}

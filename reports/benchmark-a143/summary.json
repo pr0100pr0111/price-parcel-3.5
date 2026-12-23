@@ -1,0 +1,18 @@
+{
+  "versions": {
+    "A": "1.4.3",
+    "B": "1.2.0"
+  },
+  "registered_pid_memory_sampling": true,
+  "failed_original_sysctl_run_excluded": true,
+  "table_rows": 16,
+  "runs_per_cell": 3,
+  "checks": 12,
+  "same_machine": true,
+  "all_within_method_outputs_identical": true,
+  "A_320_duplicate_keys": 18,
+  "B_320_errors": 132,
+  "B_320_empty": 52,
+  "evidence_zip_sha256": "7ff02f9e72842dba489c3a292f0980f0099d59f6365852587b640dc9930be4d5",
+  "final_quality": false
+}

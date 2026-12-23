@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>    
+    <title>Ремонт планшетов цены  - ГОСТ.Сервис</title>
+<base href="/" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="robots" content="index, follow" />
+<meta name="keywords" content="" />
+<meta name="description" content="" />
+<style>
+li.adresline {
+    font-size:18px;
+}
+a.linktel:hover {
+    text-decoration:none;
+}
+a.topadresline:hover {
+    color:#ffffff;
+}
+</style>
+<link href="bitrix/css/global.css"  type="text/css"  rel="stylesheet" />
+<link href="bitrix/css/reset.css"  type="text/css"  rel="stylesheet" />
+<link href="bitrix/css/company.css"  type="text/css"  rel="stylesheet" />
+
+
+<link href="bitrix/js/main/core/css/core.css"  type="text/css"  rel="stylesheet" />
+<link href="bitrix/templates/css/bootstrap.css"  type="text/css"  rel="stylesheet" />
+<link href="bitrix/templates/css/bootstrap-responsive.css"  type="text/css"  rel="stylesheet" />
+<link href="bitrix/templates/css/fancybox/jquery.fancybox.css"  type="text/css"  rel="stylesheet" />
+<link href="bitrix/components/boxsol_adaptive/boxsol.slider/templates/.default/style.css"  type="text/css"  rel="stylesheet" />
+<link href="bitrix/components/boxsol_adaptive/boxsol.slider/templates/jcarousel/style.css"  type="text/css"  rel="stylesheet" />
+<script type="text/javascript">if(!window.BX)window.BX={message:function(mess){if(typeof mess=='object') for(var i in mess) BX.message[i]=mess[i]; return true;}};</script>
+<script type="text/javascript">(window.BX||top.BX).message({'JS_CORE_LOADING':'Загрузка...','JS_CORE_NO_DATA':'- Нет данных -','JS_CORE_WINDOW_CLOSE':'Закрыть','JS_CORE_WINDOW_EXPAND':'Развернуть','JS_CORE_WINDOW_NARROW':'Свернуть в окно','JS_CORE_WINDOW_SAVE':'Сохранить','JS_CORE_WINDOW_CANCEL':'Отменить','JS_CORE_H':'ч','JS_CORE_M':'м','JS_CORE_S':'с','JSADM_AI_HIDE_EXTRA':'Скрыть лишние','JSADM_AI_ALL_NOTIF':'Показать все','JSADM_AUTH_REQ':'Требуется авторизация!','JS_CORE_WINDOW_AUTH':'Войти','JS_CORE_IMAGE_FULL':'Полный размер'});</script>
+<script type="text/javascript">(window.BX||top.BX).message({'LANGUAGE_ID':'ru','FORMAT_DATE':'http://gostsc.ru','FORMAT_DATETIME':'DD.MM.YYYY HH:MI:SS','COOKIE_PREFIX':'BITRIX_SM','SERVER_TZ_OFFSET':'10800','SITE_ID':'ad','USER_ID':'','SERVER_TIME':'1442920431','USER_TZ_OFFSET':'0','USER_TZ_AUTO':'Y','bitrix_sessid':'67f732eee219955f9d7f478b25090e64'});</script>
+
+
+<script type="text/javascript" src="bitrix/js/main/core/core.js" ></script>
+<script type="text/javascript" src="bitrix/js/main/core/core_ajax.js" ></script>
+<script type="text/javascript" src="bitrix/js/main/session.js" ></script>
+
+<script type="text/javascript">
+bxSession.Expand(86400, '67f732eee219955f9d7f478b25090e64', false, '3b5036b7bc0c441c476de69648048b7c');
+</script>
+
+<script type="text/javascript" src="bitrix/templates/js/jquery.js" ></script>
+<script type="text/javascript" src="bitrix/templates/js/jquery.easing.1.3.js" ></script>
+<script type="text/javascript" src="bitrix/templates/js/bootstrap.js" ></script>
+<script type="text/javascript" src="bitrix/templates/js/jquery.fancybox.pack.js" ></script>
+<script type="text/javascript" src="bitrix/templates/js/jquery.fancybox-media.js" ></script>
+<script type="text/javascript" src="bitrix/templates/js/custom.js" ></script>
+<script type="text/javascript" src="bitrix/templates/js/portfolio/jquery.quicksand.js" ></script>
+<script type="text/javascript" src="bitrix/templates/js/portfolio/setting.js" ></script>
+<script type="text/javascript" src="bitrix/templates/js/validate.js" ></script>
+<script type="text/javascript" src="bitrix/templates/js/jquery.cookie.js" ></script>
+<script type="text/javascript" src="bitrix/templates/colorpicker/js/colorpicker.js" ></script>
+<script type="text/javascript" src="bitrix/templates/js/optionspanel.js" ></script>
+<script type="text/javascript" src="bitrix/templates/components/bitrix/menu/box_top_menu/script.js-14231119850.js" ></script>
+<script type="text/javascript" src="bitrix/components/boxsol_adaptive/boxsol.slider/templates/.default/script.js" ></script>
+<script type="text/javascript" src="bitrix/components/boxsol_adaptive/boxsol.slider/templates/jcarousel/script.js" ></script>
+<script type="text/javascript" src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+<script type="text/javascript">
+        ymaps.ready(init);
+
+        function init () {
+            var myMap = new ymaps.Map('map', {
+                    center: [55.706447, 37.657520],
+                    zoom: 15
+                }, {
+                    searchControlProvider: 'yandex#search'
+                }),
+                objectManager = new ymaps.ObjectManager({
+                    // Чтобы метки начали кластеризоваться, выставляем опцию.
+                    clusterize: true,
+                    // ObjectManager принимает те же опции, что и кластеризатор.
+                    gridSize: 32
+                });
+        
+            // Чтобы задать опции одиночным объектам и кластерам,
+            // обратимся к дочерним коллекциям ObjectManager.
+            objectManager.objects.options.set('preset', 'islands#blueDotIcon');
+            objectManager.clusters.options.set('preset', 'islands#blueClusterIcons');
+            myMap.geoObjects.add(objectManager);
+        
+            $.ajax({
+                url: "data.json"
+            }).done(function(data) {
+                objectManager.add(data);
+            });
+        
+        }
+    </script>
+
+    <link href="bitrix/templates/css/style.css"  rel="stylesheet"/>
+    <link href="bitrix/templates/css/styles_1.1.css"  rel="stylesheet"/>
+    <!-- Theme skin -->
+    <link id="t-colors" href="bitrix/templates/skins/default.css"  rel="stylesheet"/>
+    <!-- boxed bg -->
+    <link id="bodybg" href="bitrix/templates/bodybg/bg1.css"  rel="stylesheet" type="text/css"/>
+
+    <!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+    <script src="https://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!-- Fav and touch icons -->
+    <link rel="apple-touch-icon-precomposed" sizes="144x144"
+          href="bitrix/templates/ico/apple-touch-icon-144-precomposed.png" />
+    <link rel="apple-touch-icon-precomposed" sizes="114x114"
+          href="bitrix/templates/ico/apple-touch-icon-114-precomposed.png" />
+    <link rel="apple-touch-icon-precomposed" sizes="72x72"
+          href="bitrix/templates/ico/apple-touch-icon-72-precomposed.png" />
+    <link rel="apple-touch-icon-precomposed" href="bitrix/templates/ico/apple-touch-icon-57-precomposed.png" />
+    <link rel="shortcut icon" href="bitrix/templates/ico/favicon.png" />
+
+<style type="text/css">
+.tablebodytext{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+    <!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function (d, w, c) {
+        (w[c] = w[c] || []).push(function() {
+            try {
+                w.yaCounter32851187 = new Ya.Metrika({
+                    id:32851187,
+                    clickmap:true,
+                    trackLinks:true,
+                    accurateTrackBounce:true,
+                    webvisor:true
+                });
+            } catch(e) { }
+        });
+
+        var n = d.getElementsByTagName("script")[0],
+            s = d.createElement("script"),
+            f = function () { n.parentNode.insertBefore(s, n); };
+        s.type = "text/javascript";
+        s.async = true;
+        s.src = "https://mc.yandex.ru/metrika/watch.js";
+
+        if (w.opera == "[object Opera]") {
+            d.addEventListener("DOMContentLoaded", f, false);
+        } else { f(); }
+    })(document, window, "yandex_metrika_callbacks");
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/32851187" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<div id="panel"></div>
+<div id="mySignup" class="modal styled hide fade" tabindex="-1" role="dialog" aria-labelledby="mySignupModalLabel" aria-hidden="true">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true"><i class="icon-remove"></i></button>
+        <h4 id="mySignupModalLabel"><i class="icon-question-sign icon-2x" id="question-form"></i>
+            <strong>Задать вопрос</strong></h4>
+    </div>
+
+    <div class="modal-body">
+        <form action="/" method="POST" class="form-horizontal">
+<input type="hidden" name="sessid" id="sessid" value="67f732eee219955f9d7f478b25090e64" />            <!-- Name input-->
+            <div class="control-group">
+                <label class="control-label" for="inputEmail">
+Имя<span>*</span>                </label>
+                <div class="controls">
+                    <input type="text" name="user_name"  id="inputEmail" placeholder="Иванов Иван" value="">
+                </div>
+            </div>
+
+            <!-- Email input -->
+            <div class="control-group">
+                <label class="control-label" for="inputSignupPassword">
+E-mail<span>*</span>                </label>
+                <div class="controls">
+                    <input type="text" id="inputSignupPassword" placeholder="example@mail.ru" name="user_email" value="">
+                </div>
+            </div>
+
+            <!-- Phone input -->
+            <div class="control-group">
+                <label class="control-label" for="inputPhone">
+Телефон<span>*</span>                </label>
+                <div class="controls">
+                    <input type="text" id="inputPhone" placeholder="8 (999) 123 3210" name="PHONE" value="">
+                </div>
+            </div>
+
+            <!-- Textarea -->
+            <div class="control-group">
+                <label class="control-label" for="inputSignupPassword2">
+Вопрос<span>*</span>                </label>
+                <div class="controls">									
+                    <textarea  id="inputSignupPassword2" rows="5" name="MESSAGE" placeholder="Содержание вопроса"></textarea>
+                </div>
+            </div>		
+
+                        <!-- CAPTCHA input -->
+                <div class="control-group">
+                    <label class="control-label" for="inputCaptcha">
+                        Защита от автоматических сообщений                    </label>
+                    <div class="controls">
+                        <input type="hidden" name="captcha_sid" value="07df2cef753965f43e5dd34eba128e72">
+                        <img class="control-group" src="bitrix/tools/captcha.php-captcha_sid=07df2cef753965f43e5dd34eba128e72.jpg"  width="180" height="40" alt="CAPTCHA">
+                        <input type="text" id="inputCaptcha" name="captcha_word" placeholder="Введите слово на картинке" value="">
+                    </div>
+                </div>
+            
+            <div class="control-group">
+                <div class="controls">
+                    <input type="hidden" name="PARAMS_HASH" value="1ab2b6a0969d6b9725117095a1bda4f0">
+                    <button type="submit" class="btn" name="submit" value="Отправить">Отправить</button>
+                </div>									
+            </div>	
+        </form>
+    </div>
+</div>
+<div id="wrapper" class="wide">
+<div class="hidden-top">
+        <div class="hidden-top-inner container">
+            <div class="row">  
+                <div class="span10 aligncenter hidden-xs hidden-md">
+                    <ul class="">
+                        <li>г. Москва, ул. Автозаводская, 11</li>
+                        <li><a href="/contact.html" class="topadresline">[схема проезда]</a></li>
+						<li class="adresline"><i class="icon-phone-sign"></i><span class=""><a href="tel:+74993909233" class="topadresline">+7 (499) 390 92 33</a></span></li>
+					</ul>
+                </div>
+                <div class="span2">
+                    <ul>
+                      <li><i id="question-icon" class="icon-question-sign"></i><a class="modal-question-link" data-placement="bottom" title="Хотите оформить заявку ?" href="/feedback/callback.html" data-toggle="modal">Обратный звонок</a></li>
+                    </ul>                  
+                </div>
+            </div>
+        </div>
+    </div>  
+<header>
+        <div class="container">            
+            <div class="row nomargin">
+                <div class="span4">
+                    <div class="logo">
+                        <a href="index.htm" >
+                            <img src="include/logo.png" alt="Сервисный центр" />
+						</a>                        
+                    </div>
+                </div>
+
+                <!-- start top menu -->
+                <div class="span8">
+                    <div class="navbar navbar-static-top">
+                        <div class="navigation">
+                        <nav>
+                        <ul class="nav topnav">
+							<li class="active">
+								<a href="/" >Главная</a>
+                            </li>
+                            <li class="dropdown ">
+								<a href="/" >Ремонт<i class="icon-angle-down"></i></a>
+								<ul class="dropdown-menu">
+									<li><a href="/pc/price-repair-pc.html" alt="Ремонт компьютеров">Ремонт компьютеров</a></li>
+<li><a href="/notebook/price-repair-notebook.html" alt="Ремонт ноутбуков">Ремонт ноутбуков</a></li>
+<li><a href="/monitor/price-repair-monitor.html" alt="Ремонт мониторов">Ремонт мониторов</a></li>
+<li><a href="/tv/price-repair-tv.html" alt="Ремонт телевизоров">Ремонт телевизоров</a></li>
+<li><a href="/monoblock/price-repair-monoblock.html" alt="Ремонт моноблоков">Ремонт моноблоков</a></li>
+<li><a href="/tablet/price-repair-tablet.html" alt="Ремонт планшетов">Ремонт планшетов</a></li>
+<li><a href="/proector/price-repair-proector.html" alt="Ремонт проекторов">Ремонт проекторов</a></li>
+<li><a href="/printer/price-repair-printer.html" alt="Ремонт принтеров">Ремонт принтеров</a></li>
+<!--<li><a href="/office/price-repair-kopir.html" alt="Ремонт копиров">Ремонт копиров</a></li>
+<li><a href="/office/price-repair-shredder.html" alt="Ремонт шредеров">Ремонт шредеров</a></li>
+<li><a href="/office/price-repair-pereplet.html" alt="Ремонт переплетчиков">Ремонт переплетчиков</a></li>-->
+<li><a href="/multimedia/price-repair-audio.html" alt="Ремонт аудиотехники">Ремонт аудиотехники</a></li>
+								</ul>
+							</li> 
+							<!--
+							<li class="dropdown ">
+								<a href="#" >Мультимедиа<i class="icon-angle-down"></i></a>
+								<ul class="dropdown-menu">
+									<li><a href="#" alt="">Ремонт телефонов</a></li>
+<li><a href="#" alt="">Ремонт фотоаппаратов</a></li>
+<li><a href="#" alt="">Ремонт видеокамер</a></li>
+<li><a href="#" alt="">Ремонт игровых приставок</a></li>
+<li><a href="#" alt="">Ремонт планшетов</a></li>
+<li><a href="#" alt="">Ремонт фотообъективов</a></li>
+<li><a href="#" alt="">Ремонт аудио-аппаратуры</a></li>
+<li><a href="#" alt="">Ремонт винтажной аудиотехники</a></li>
+<li><a href="#" alt="">Ремонт видеомагнитофонов</a></li>
+<li><a href="#" alt="">Ремонт домашних кинотеатров</a></li>
+<li><a href="#" alt="">Ремонт музыкальных центров</a></li>
+<li><a href="#" alt="">Ремонт проигрывателей</a></li>
+<li><a href="#" alt="">Ремонт радиоаппаратуры</a></li>
+<li><a href="#" alt="">Ремонт ресиверов</a></li>
+<li><a href="#" alt="">Ремонт электроники</a></li>
+								</ul>
+							</li>
+							-->
+							<li class="dropdown ">
+								<a href="/recovery/data-recovery.html" >Восстановление данных<i class="icon-angle-down"></i></a>
+								<ul class="dropdown-menu">
+									<li><a href="/recovery/recovery-hdd.html" alt="">Восстановление с HDD жестких дисков</a></li>
+<li><a href="/recovery/recovery-flash.html" alt="">Восстановление с USB флешек</a></li>
+<li><a href="/recovery/recovery-sd.html" alt="">Восстановление с SD карт памяти</a></li>
+<li><a href="/recovery/recovery-ssd.html" alt="">Восстановление с SSD дисков</a></li>
+<li><a href="/recovery/recovery-raid.html" alt="">Восстановление с RAID массивов</a></li>
+								</ul>
+							</li>
+							<!--
+                            <li >
+								<a href="/index.html" >Услуги</a>
+                            </li>
+                            <li >
+                                <a href="/price.html" >Цены</a>
+                            </li>
+                            <li >
+                                <a href="#" >Отзывы</a>
+                            </li>
+                            -->
+                            <li >
+                                <a href="/contact.html" >Контакты</a>
+                            </li>
+                        </ul>
+                        </nav>
+                        </div>
+                        <!-- end navigation -->
+                    </div>
+                </div>
+                <!-- end top menu -->
+            </div>
+        </div>
+    </header>
+    <!-- end header -->
+<section class="callaction" style="padding-top: 0px;">
+<div class="container">
+	<div class="row" style="margin-bottom: 0px;">
+		<div class="span12">
+			<div class="big-cta">
+				<div class="cta-text">
+					<h4>Диагностика и ремонт <span class="highlight"><strong>планшетов</strong></span></h4>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</section>
+   
+<section id="content" style="padding-top: 10px;">
+        <!-- show map component on contacts page only-->
+                <div class="container">             
+ <div class="row" style="margin-bottom: 0px;">
+<div class="span12">
+<h5>сертифицированный <strong>сервисный центр</strong></h5>
+
+<div class=" jcarousel-skin-tango">
+<div class="jcarousel-container jcarousel-container-horizontal" style="position: relative; display: block;">
+<div class="jcarousel-clip jcarousel-clip-horizontal" style="position: relative;">
+<ul id="mycarousel-5" class="jcarousel-skin-tango recent-jcarousel clients"><li><a href="/tablet/price-repair-tablet-apple.html" alt=" apple"><img src="upload/brends/apple.png" class="client-logo" alt=" apple" /></a></li><li><a href="/tablet/price-repair-tablet-sony.html" alt=" sony"><img src="upload/brends/sony.png" class="client-logo" alt=" sony" /></a></li><li><a href="/tablet/price-repair-tablet-acer.html" alt=" acer"><img src="upload/brends/acer.png" class="client-logo" alt=" acer" /></a></li><li><a href="/tablet/price-repair-tablet-htc.html" alt=" htc"><img src="upload/brends/htc.png" class="client-logo" alt=" htc" /></a></li><li><a href="/tablet/price-repair-tablet-samsung.html" alt=" samsung"><img src="upload/brends/samsung.png" class="client-logo" alt=" samsung" /></a></li><li><a href="/tablet/price-repair-tablet-asus.html" alt=" asus"><img src="upload/brends/asus.png" class="client-logo" alt=" asus" /></a></li><li><a href="/tablet/price-repair-tablet-lenovo.html" alt=" lenovo"><img src="upload/brends/lenovo.png" class="client-logo" alt=" lenovo" /></a></li><li><a href="/tablet/price-repair-tablet-lg.html" alt=" lg"><img src="upload/brends/lg.png" class="client-logo" alt=" lg" /></a></li><li><a href="/tablet/price-repair-tablet-huawei.html" alt=" huawei"><img src="upload/brends/huawei.png" class="client-logo" alt=" huawei" /></a></li><li><a href="/tablet/price-repair-tablet-microsoft.html" alt=" microsoft"><img src="upload/brends/microsoft.png" class="client-logo" alt=" microsoft" /></a></li><li><a href="/tablet/price-repair-tablet-fujitsu.html" alt=" fujitsu"><img src="upload/brends/fujitsu.png" class="client-logo" alt=" fujitsu" /></a></li><li><a href="/tablet/price-repair-tablet-panasonic.html" alt=" panasonic"><img src="upload/brends/panasonic.png" class="client-logo" alt=" panasonic" /></a></li><li><a href="/tablet/price-repair-tablet-getac.html" alt=" getac"><img src="upload/brends/getac.png" class="client-logo" alt=" getac" /></a></li><li><a href="/tablet/price-repair-tablet-hp.html" alt=" hp"><img src="upload/brends/hp.png" class="client-logo" alt=" hp" /></a></li></ul>
+</div>
+<div class="jcarousel-prev jcarousel-prev-horizontal jcarousel-prev-disabled jcarousel-prev-disabled-horizontal" style="display: block;" disabled="disabled"></div>
+<div class="jcarousel-next jcarousel-next-horizontal" style="display: block;"></div>
+</div></div>
+			<script type="text/javascript">
+    $("#mycarousel-5").jcarousel();
+</script>                    
+
+
+ <script type="text/javascript">
+    $('#mycarousel-5/').jcarousel();
+</script>                    
+</div></div>
+          
+            <!-- /main services block inlude area-->
+            <div class="row">
+                <div class="span8">
+<br />   
+
+<!-- --------------------------------------------->
+  <style>
+        p.hint strong {
+            font-weight: bold;
+        }
+        h1 {
+color: rgb(255, 255, 255);
+display: block;
+font-family: Arial, Helvetica, sans-serif;
+font-size: 28px;
+height: 84px;
+line-height: 28px;
+margin-top: 16px;
+
+   } 
+   h2 {
+       font-size: 18px;
+       height: 18px;
+       margin-top: 30px;
+   }
+    </style>
+
+    
+<div class="global-content">
+<div class="category-hero digital">
+                <div class="image">
+                    <img class="" src="/upload/media/maintablet.png" alt="">                </div>
+                <div class="description">
+                    <div class="text">
+                        <noindex>
+                            <div class="button">
+                                <a class="nounderline" href="/feedback/order.html">Оформить заявку</a>
+                            </div>
+                        </noindex>
+                        <div class="heading">
+                            <h1>Ремонт и настройка планшетов</h1>
+                        </div>
+                        <div class="value">	
+                        от 250&nbsp;р.</div>
+                    </div>
+                </div>
+            </div>
+            
+
+<!--
+<noindex>
+	<div class="features">
+		<ul>
+							
+			<li>	
+				<img src="/upload/images/mega_icon.png" alt="МЕГА гарантия — страховка на 1 год"><a class="underline" href="/waranty.html">МЕГА гарантия — страховка на 1 год</a>
+			</li>
+				
+							
+			<li>	
+				<img src="/upload/images/fast_icon.png" alt="Срочный ремонт"><a class="underline" href="/fast.html">Срочный ремонт</a>
+			</li>
+				
+							
+			<li>	
+				<img src="/upload/images/diagnostics_icon.png" alt="Срочная диагностика"><a class="underline" href="/diagnostics.html">Срочная диагностика</a>
+			</li>
+		</ul>
+	</div>
+</noindex>
+-->	
+
+    <div class="details-text">
+    <h2>Ремонт планшетов — просто!</h2>
+    <img src="/upload/pics/tablet.png" align="right">
+    <p>Срочно ремонтируем любые планшеты: от айпадов до бюджетных моделей. Диагностируем на месте: расскажем и покажем, что не так, и сколько будет стоить ремонт. Некогда ехать в сервисный центр? Мы сами заберем планшет, а после ремонта бережно вернем его вам. Не допустим ни пылинки под стеклом, ни царапинки на корпусе. Всегда в наличии любые запчасти и оборудование для ремонта планшетных компьютеров любых производителей. Мы выполняем ремонт планшетов по лучшим ценам.</p>
+</div>
+
+    	<div class="pricelist-promo">
+		<h3>Гарантия честных цен</h3>
+		<p>В отличие от других сервисных компаний, у нас нет скрытых позиций в прайс-листе и мы никогда не берем деньги за диагностику. Честные цены&nbsp;— <a href="/company/feedback/reviews" class="underline">довольные клиенты</a>.</p>
+	</div> 
+    
+	
+<h2>Цены на ремонт планшетов</h2>
+        <div class="pricelist">
+                        <table>
+                <tbody>
+                <tr>
+                    <th class="service">Вид работ</th>
+                    <th class="price">Стоимость</th>
+					<th class="order"></th>
+                </tr><tr class="service-0"><td class="service">Диагностика<span class="hint"></span></td><td class="price">0 р.</td><td class="order"></td></tr><tr class="service-1"><td class="service">Доставка в сервис<span class="hint"></span></td><td class="price">0 р.</td><td class="order"></td></tr><tr class="service-0"><td class="service">Замена стекла (тачскрина)<span class="hint"></span></td><td class="price">1500 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr><tr class="service-1"><td class="service">Замена дисплея<span class="hint"></span></td><td class="price">1500 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr><tr class="service-0"><td class="service">Замена аккумулятора<span class="hint"></span></td><td class="price">0 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr><tr class="service-1"><td class="service">Замена камеры<span class="hint"></span></td><td class="price">300 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr><tr class="service-0"><td class="service">Замена корпуса (задней крышки)<span class="hint"></span></td><td class="price">500 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr><tr class="service-1"><td class="service">Замена кнопок<span class="hint"></span></td><td class="price">500 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr><tr class="service-0"><td class="service">Замена шлейфов<span class="hint"></span></td><td class="price">1000 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr><tr class="service-1"><td class="service">Замена материнской платы<span class="hint"></span></td><td class="price">1550 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr><tr class="service-0"><td class="service">Замена динамика<span class="hint"></span></td><td class="price">500 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr><tr class="service-1"><td class="service">Замена микрофона<span class="hint"></span></td><td class="price">500 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr><tr class="service-0"><td class="service">Замена разъема mini-USB<span class="hint"></span></td><td class="price">1500 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr><tr class="service-1"><td class="service">Замена разъема гарнитуры<span class="hint"></span></td><td class="price">1500 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr><tr class="service-0"><td class="service">Замена разъема питания<span class="hint"></span></td><td class="price">1000 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr><tr class="service-1"><td class="service">Замена разъема SIM-карты<span class="hint"></span></td><td class="price">1500 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr><tr class="service-0"><td class="service">Замена вибромотора<span class="hint"></span></td><td class="price">500 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr><tr class="service-1"><td class="service">Замена GSM/Wi-Fi антенны<span class="hint"></span></td><td class="price">300 р.</td><td class="order"><a href="/feedback/order.html">Оформить заявку</a></td></tr></tbody>
+            </table>
+            </div>
+
+    <div class="brands">
+        <ul style="margin-left: 0px";><li><a href="/tablet/price-repair-tablet-apple.html" alt="Ремонт и настройка планшетов apple"><img src="upload/brends/apple.png" class="client-logo" alt="Ремонт и настройка планшетов apple" /></a></li><li><a href="/tablet/price-repair-tablet-sony.html" alt="Ремонт и настройка планшетов sony"><img src="upload/brends/sony.png" class="client-logo" alt="Ремонт и настройка планшетов sony" /></a></li><li><a href="/tablet/price-repair-tablet-acer.html" alt="Ремонт и настройка планшетов acer"><img src="upload/brends/acer.png" class="client-logo" alt="Ремонт и настройка планшетов acer" /></a></li><li><a href="/tablet/price-repair-tablet-htc.html" alt="Ремонт и настройка планшетов htc"><img src="upload/brends/htc.png" class="client-logo" alt="Ремонт и настройка планшетов htc" /></a></li><li><a href="/tablet/price-repair-tablet-samsung.html" alt="Ремонт и настройка планшетов samsung"><img src="upload/brends/samsung.png" class="client-logo" alt="Ремонт и настройка планшетов samsung" /></a></li><li><a href="/tablet/price-repair-tablet-asus.html" alt="Ремонт и настройка планшетов asus"><img src="upload/brends/asus.png" class="client-logo" alt="Ремонт и настройка планшетов asus" /></a></li><li><a href="/tablet/price-repair-tablet-lenovo.html" alt="Ремонт и настройка планшетов lenovo"><img src="upload/brends/lenovo.png" class="client-logo" alt="Ремонт и настройка планшетов lenovo" /></a></li><li><a href="/tablet/price-repair-tablet-lg.html" alt="Ремонт и настройка планшетов lg"><img src="upload/brends/lg.png" class="client-logo" alt="Ремонт и настройка планшетов lg" /></a></li><li><a href="/tablet/price-repair-tablet-huawei.html" alt="Ремонт и настройка планшетов huawei"><img src="upload/brends/huawei.png" class="client-logo" alt="Ремонт и настройка планшетов huawei" /></a></li><li><a href="/tablet/price-repair-tablet-microsoft.html" alt="Ремонт и настройка планшетов microsoft"><img src="upload/brends/microsoft.png" class="client-logo" alt="Ремонт и настройка планшетов microsoft" /></a></li><li><a href="/tablet/price-repair-tablet-fujitsu.html" alt="Ремонт и настройка планшетов fujitsu"><img src="upload/brends/fujitsu.png" class="client-logo" alt="Ремонт и настройка планшетов fujitsu" /></a></li><li><a href="/tablet/price-repair-tablet-panasonic.html" alt="Ремонт и настройка планшетов panasonic"><img src="upload/brends/panasonic.png" class="client-logo" alt="Ремонт и настройка планшетов panasonic" /></a></li><li><a href="/tablet/price-repair-tablet-getac.html" alt="Ремонт и настройка планшетов getac"><img src="upload/brends/getac.png" class="client-logo" alt="Ремонт и настройка планшетов getac" /></a></li><li><a href="/tablet/price-repair-tablet-hp.html" alt="Ремонт и настройка планшетов hp"><img src="upload/brends/hp.png" class="client-logo" alt="Ремонт и настройка планшетов hp" /></a></li></ul>
+    </div>
+    </div>
+    </div>
+    
+    
+
+
+<div class="span4">
+<aside class="right-sidebar">
+<!-- table -->
+<div class="row" style="margin-bottom: 10px;"> 
+
+	
+	
+				
+    <div class="span12; width: 100%;">	
+    <h4 style="margin-bottom:inherit" align=center><a href="tel:+74993909233">+7 (499) 390 92 33</a></h4>
+
+	</div>
+	</div>
+
+
+<table class="table table-striped table-bordered" style="border-collapse: collapse; margin-bottom: 5px;">
+<tbody>
+<tr>
+	<td>
+		Ремонт и обслуживание
+	</td>
+</tr>
+</tbody>
+</table>
+<ul>
+	<li><a href="/pc/price-repair-pc.html" alt="Ремонт компьютеров">Ремонт компьютеров</a></li>
+<li><a href="/notebook/price-repair-notebook.html" alt="Ремонт ноутбуков">Ремонт ноутбуков</a></li>
+<li><a href="/monitor/price-repair-monitor.html" alt="Ремонт мониторов">Ремонт мониторов</a></li>
+<li><a href="/tv/price-repair-tv.html" alt="Ремонт телевизоров">Ремонт телевизоров</a></li>
+<li><a href="/monoblock/price-repair-monoblock.html" alt="Ремонт моноблоков">Ремонт моноблоков</a></li>
+<li><a href="/tablet/price-repair-tablet.html" alt="Ремонт планшетов">Ремонт планшетов</a></li>
+<li><a href="/proector/price-repair-proector.html" alt="Ремонт проекторов">Ремонт проекторов</a></li>
+<li><a href="/printer/price-repair-printer.html" alt="Ремонт принтеров">Ремонт принтеров</a></li>
+<!--<li><a href="/office/price-repair-kopir.html" alt="Ремонт копиров">Ремонт копиров</a></li>
+<li><a href="/office/price-repair-shredder.html" alt="Ремонт шредеров">Ремонт шредеров</a></li>
+<li><a href="/office/price-repair-pereplet.html" alt="Ремонт переплетчиков">Ремонт переплетчиков</a></li>-->
+<li><a href="/multimedia/price-repair-audio.html" alt="Ремонт аудиотехники">Ремонт аудиотехники</a></li>
+</ul>
+
+<!--
+<table class="table table-striped table-bordered" style="border-collapse: collapse; margin-bottom: 5px;">
+<tbody>
+<tr>
+	<td>
+		Мультимедиа
+	</td>
+</tr>
+</tbody>
+</table>
+<ul>
+	<li><a href="#" alt="">Ремонт телефонов</a></li>
+<li><a href="#" alt="">Ремонт фотоаппаратов</a></li>
+<li><a href="#" alt="">Ремонт видеокамер</a></li>
+<li><a href="#" alt="">Ремонт игровых приставок</a></li>
+<li><a href="#" alt="">Ремонт планшетов</a></li>
+<li><a href="#" alt="">Ремонт фотообъективов</a></li>
+<li><a href="#" alt="">Ремонт аудио-аппаратуры</a></li>
+<li><a href="#" alt="">Ремонт винтажной аудиотехники</a></li>
+<li><a href="#" alt="">Ремонт видеомагнитофонов</a></li>
+<li><a href="#" alt="">Ремонт домашних кинотеатров</a></li>
+<li><a href="#" alt="">Ремонт музыкальных центров</a></li>
+<li><a href="#" alt="">Ремонт проигрывателей</a></li>
+<li><a href="#" alt="">Ремонт радиоаппаратуры</a></li>
+<li><a href="#" alt="">Ремонт ресиверов</a></li>
+<li><a href="#" alt="">Ремонт электроники</a></li>
+</ul>
+-->
+
+<table class="table table-striped table-bordered" style="border-collapse: collapse; margin-bottom: 5px;">
+<tbody>
+<tr>
+	<td>
+		Восстановление данных
+	</td>
+</tr>
+</tbody>
+</table>
+<ul>
+	<li><a href="/recovery/recovery-hdd.html" alt="">Восстановление с HDD жестких дисков</a></li>
+<li><a href="/recovery/recovery-flash.html" alt="">Восстановление с USB флешек</a></li>
+<li><a href="/recovery/recovery-sd.html" alt="">Восстановление с SD карт памяти</a></li>
+<li><a href="/recovery/recovery-ssd.html" alt="">Восстановление с SSD дисков</a></li>
+<li><a href="/recovery/recovery-raid.html" alt="">Восстановление с RAID массивов</a></li>
+</ul>
+
+<table class="table table-striped table-bordered" style="border-collapse: collapse; margin-bottom: 5px;">
+<tbody>
+<tr>
+	<td>
+		Преимущества
+	</td>
+</tr>
+</tbody>
+</table>
+<ul>
+	<li>Бесплатная доставка курьером</li>
+	<li>Диагностика в день обращения </li>
+	<li>Удобное расположение</li>
+	<li>1 минута от м. Автозаводская</li>
+	<li>Большая база дисков-доноров </li>
+	<li>Оплата только за результат </li>
+	<li>Круглосуточное восстановление </li>
+	<li>Гарантия конфидициальности </li>
+	<li>Современное оборудование </li>
+	<li>Чистая комната Класса 100 </li>
+	<li>Любые формы оплаты </li>
+</ul>
+<table class="table table-striped table-bordered" style="border-collapse: collapse; margin-bottom: 5px;">
+<tbody>
+<tr>
+	<td>
+		Контакты
+	</td>
+</tr>
+</tbody>
+</table>
+<div align="center">
+	<p>
+	</p>
+	<h4 style="margin-bottom:inherit"><a href="tel:+74993909233">+7 (499) 390 92 33</a></h4>
+	<p>
+	</p>
+	<p>
+		<img src="img/metro.png"  alt="метро"> Автозаводская
+	</p>
+	<p>
+		г. Москва, ул. Автозаводская, 11
+	</p>
+	<p>
+		<img alt="часы работы" src="img/timework.png" > пн - пт 10:00 - 20:00 <br />
+		<img alt="часы работы" src="img/timework.png" > сб - вс 11:00 - 17:00
+	</p>
+	<p>
+		<a href="/contact.html">схема проезда</a>
+	</p>
+
+	<p>
+		<a href="/contact.html"><img alt="карта проезда" src="img/map_mini.png" ></a>
+	</p>
+</div>
+<br>                       
+                    </aside>
+                </div>
+            </div>
+<div class="row">
+                <div class="span8">
+
+	<div style="margin-top:30px; margin-left:10%;"><strong><h6>Схема работы Сервисного Центра</h6></strong></div>
+	<ul class="nav nav-tabs">
+	    <li class="active"><a href="#one">Бесплатный выезд</a></li>
+	    <li class=""><a href="#two">Диагностика</a></li>                       
+	    <li class=""><a href="#three">Согласование</a></li>
+	    <li class=""><a href="#four">Выполнение работ</a></li>
+	    <li class=""><a href="#five">Доставка</a></li>
+	</ul> 
+	<div class="tab-content">
+	    <div class="tab-pane active" id="one">                           
+	        <p>
+	            Вы оставляете заявку на ремонт на сайте или по телефону. Менеджер согласовывает с Вами бесплатную доставку оборудования в сервис или предлагает привезти оборудование самостоятельно и получить скидку по <a href="/discount.html">Акции</a>.
+	        </p>
+	    </div>
+	    <div class="tab-pane" id="two">
+	        <p>
+	            Диагностика оборудования производится сервис-инженером в день обращения. После выявления причины неисправности мастер составляет техническое заключение.
+	        </p>
+	    </div>
+	    <div class="tab-pane" id="three">
+	        <p>
+	            На основании ТЗ менеджер составляет смету выполнения работ и согласовывает с Вами сроки и стоимость. 
+	        </p>
+	    </div>
+	    <div class="tab-pane" id="four">
+	        <p>
+	           Сервис-инженер приступает к выполнению работ. Среднее время выполнения работ обычно составляет 1-2 дня.
+	        </p>
+	    </div>   
+	    <div class="tab-pane" id="five">
+	        <p>
+	           По завершению работ вы получаете уведомление о готовности по СМС или телефону. При необходимости вы можете заказать обратную доставку оборудования.
+	        </p>
+	    </div>
+	</div>
+
+
+<div style="margin-top:30px; margin-left:10%;"><strong><h6>Наши Гарантия:</h6></strong></div>
+<p><i>Мы оставляем Вам договор, бланк строгой отчетности и гарантийные документы, которые обеспечивают гарантию на все выполненные нами работы и установленные комплектующие до 2-х лет.</i></p>
+
+
+<!-- ПРЕИМУЩСТВА -->
+<div style="width:100%; ">
+					<div style="margin-top:30px; margin-left:10%;"><strong><h6>Наши преимущества:</h6></strong></div>
+<div style="margin-left:5%;">
+<p><i id="question-icon" class="icon-ok icon-2x"></i> Бесплатная доставка курьером по Москве и области</p>
+<p><i id="question-icon" class="icon-ok icon-2x"></i> Удобное расположение - 5 минут пешком от метро Перово</p>
+<p><i id="question-icon" class="icon-ok icon-2x"></i> Диагностика оборудования в день обращения</p>
+<p><i id="question-icon" class="icon-ok icon-2x"></i> Оплата только по факту выполнения работ</p>
+<p><i id="question-icon" class="icon-ok icon-2x"></i> Специализированный сервисный центр</p>
+<p><i id="question-icon" class="icon-ok icon-2x"></i> Оснащение мастерской всем необходимым современным оборудованием</p>
+<p><i id="question-icon" class="icon-ok icon-2x"></i> Работа с юридическими лицами</p>
+<p><i id="question-icon" class="icon-ok icon-2x"></i> Гарантия на выполнение работ до от 6 месяцев до 2 лет</p>
+</div> 
+				</div>
+<!-- end ПРЕИМУЩЕСТВА-->
+
+</div>
+
+<div class="span4">
+	<h4>Хотите скидку?</h4>
+	<span class="pullquote-left">
+	    Акция <b>«Доставь сам!»</b> - при условии самостоятельной доставки ремонтируемого оборудования предоставляется скидка 10%.
+<hr />
+Акция <b>«Получи купон»</b> - купон на скидку для себя или своих знакомых можно распечатать <a href="#">здесь</a>. <br />
+<ul>
+<li>Купон предъявляется на момент обращения клиента при сдаче оборудования в ремонт.</li>
+<li>Скидки по акциям «Доставь сам!» и «Получи купон» не суммируются.</li>
+<li>На доставку оборудования и услуги по его диагностике действия скидок не распространяется.</li>
+</ul>
+<hr />
+<b>Дисконтная карта</b><br />
+После выполнения нашими специалистами первого заказа клиенту выдается дисконтная карта, которой он может воспользоваться при всех последующих обращениях.
+	</span> 
+</div> 
+            </div>
+    </div>
+        <script type="text/javascript">
+        jQuery(document).ready(function($) {
+            $('#t_options').stop(false, true).animate({left:'0px'}, 400, 'easeOutExpo');
+            function close_t_panel() {
+                $('#t_options').stop(false, true).animate({left:'-230px'}, 400, 'easeOutExpo');
+            }
+            setTimeout(close_t_panel, 2200);
+        });
+    </script>
+</div>
+</div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="row">
+            
+<div class="span3"> 
+  <div class="widget"> 
+    <h5 class="widgetheading">Полезные ссылки</h5>
+   
+    <ul class="link-list"> 
+      <li><a href="/pc/price-repair-pc.html" alt="Ремонт компьютеров">Ремонт компьютеров</a></li>
+<li><a href="/notebook/price-repair-notebook.html" alt="Ремонт ноутбуков">Ремонт ноутбуков</a></li>
+<li><a href="/monitor/price-repair-monitor.html" alt="Ремонт мониторов">Ремонт мониторов</a></li>
+<li><a href="/tv/price-repair-tv.html" alt="Ремонт телевизоров">Ремонт телевизоров</a></li>
+<li><a href="/monoblock/price-repair-monoblock.html" alt="Ремонт моноблоков">Ремонт моноблоков</a></li>
+<li><a href="/tablet/price-repair-tablet.html" alt="Ремонт планшетов">Ремонт планшетов</a></li>
+<li><a href="/proector/price-repair-proector.html" alt="Ремонт проекторов">Ремонт проекторов</a></li>
+<li><a href="/printer/price-repair-printer.html" alt="Ремонт принтеров">Ремонт принтеров</a></li>
+<!--<li><a href="/office/price-repair-kopir.html" alt="Ремонт копиров">Ремонт копиров</a></li>
+<li><a href="/office/price-repair-shredder.html" alt="Ремонт шредеров">Ремонт шредеров</a></li>
+<li><a href="/office/price-repair-pereplet.html" alt="Ремонт переплетчиков">Ремонт переплетчиков</a></li>-->
+<li><a href="/multimedia/price-repair-audio.html" alt="Ремонт аудиотехники">Ремонт аудиотехники</a></li>
+     </ul>
+     
+
+   </div>
+ </div>
+            
+<div class="span3">
+    <div class="widget">
+        <h5 class="widgetheading">Карта проезда</h5>
+        <p>
+		<a href="/contact.html"><img alt="карта проезда" width="250" height="250" src="img/map_mini.png"  ></a>
+	    </p>
+
+    </div>
+</div>
+            
+<div class="span3" xmlns="http://www.w3.org/1999/xhtml"> 
+  <div class="widget"> 
+    <h5 class="widgetheading">О нас</h5>
+   
+    <p>Специализированный сервисный центр <b>ГОСТ.Сервис</b> основан в 2000 году.
+      <br />
+     Профессиональное сервисное обслуживание компьютеров, ноутбуков, мониторов, телевизоров, проекторов, принтеров, копиров, оргтехники, шредеров, переплетчиков, аудиотехники, а также восстановленеи данных с цифровых носителей информации.
+     Главным нашим преимуществом является качество выполнения ремонтных работ и комфорт клиента.
+      <br /><br />
+      <i>* Информация, размещенная на сайте, не является публичной офертой</i>
+     </p>
+   </div>
+ </div>
+            <div class="span3">
+    <div class="widget">
+        <h5 class="widgetheading">Контакты</h5>
+        <address>
+			<strong>ГОСТ.Сервис</strong><br>
+					г. Москва, ул. Автозаводская, 11<br>
+					Вход со двора
+			</address>				
+			<p>
+			<i class="icon-phone"></i> <a href="tel:+74993909233">+7 (499) 390 92 33</a><br />
+
+			</p>
+    </div>
+</div>
+        </div>
+    </div>
+    <div id="sub-footer">
+        <div class="container">
+            <div class="row nomargin">
+                <div class="span6">
+                    <div class="copyright">
+                        <p>
+                            <span>&copy;</span> 
+                            <a href="http://gostsc.ru/"  target="_blank" title="Разработано с любовью">Разработано в ГОСТ.Сервис</a>                         
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="span6">
+
+</div>            </div>
+        </div>
+    </div>
+</footer>
+
+</div>
+<script src="//code.jivo.ru/widget/yXRLZSrzmT" async></script>
+</body>
+</html>

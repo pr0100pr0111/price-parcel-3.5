@@ -1,0 +1,39 @@
+{
+  "automated_checks_passed": false,
+  "issues": [
+    "missing_or_empty:evaluation_manifest",
+    "missing_or_empty:metrics_by_site",
+    "missing_or_empty:metrics_summary",
+    "missing_or_empty:errors_catalog",
+    "gold_readiness:Не подтверждены владельцы размеченных сайтов: aiti_nn, dilaxy, gostsc, pedant, remont_telefonov_spb, repairmobile, tvoy_servis, usbshop44"
+  ],
+  "file_sha256": {
+    "gold": "e16a1f0160032b7484d7ca37edbf71bee0af64065a8e6402d4e500aecc2656b9",
+    "dataset": "dcc067be2e93c26eece8f397a50a8cc2768105c768d32f156153357c57c0b234",
+    "sources": "1d0351ba0a22725e97d88d841a779122cacb54e7d17edfd6786dcba3d785ac44",
+    "sections": "f6bea23cd3bb5e728cb82ab56491f03d9f55cbea65fc0d4e579423a28ca7697c",
+    "prediction_a": "810e67eb5a2cc052a9ecb06b2d8cc750f4b614c3beba929df61b19813fbb879e",
+    "prediction_b": "bda060ce7190020c8b4fe9a9acd2bbecd284f9952064c378739942efbad3bc7c",
+    "review_source": "b555e973d0a198bf1b4e78b46486fd3208d472ce444e43a8bf760c9ec242fa36",
+    "review_manifest": "454d604df77f9195adbf53fb46f8b731296b229e3132303d65b7c64243cbae1d",
+    "review_coord": "7f4934a9d78c5f199416bba28a69a18f706b9e6767a5469952864708efbf13fc",
+    "review_u05": "cd3963691e2c90db39fa010ed8deb8406ae95d62cc7e84cc9b672c459f0a93b8",
+    "benchmarks": "71947eabe410aec2c0d2de3923083baeb10838f36d180a85d9ea42b296d655de",
+    "restart": "e31753615706aba6dd1787e6fc9117481c685c016f71789bb9a6b33c4352bd27",
+    "report": "b72ab938f9ef253d2d3f7d75cbc3995f4adcea7edf7c05030b48a2fbab15ed3d",
+    "dashboard": "0147c26cb68b6fc8e59f63004d3220c585d94577081c398a999a5df96d9997c7",
+    "requirements": "467e28e80e0b5350bb7a3152546c88b800afb6f0b230b07b77cf1298ea85f0db",
+    "readme": "6783899bb1eb345bb6dbff77d0520bd424837baebc4162d796cc1c618f43169e",
+    "review_base_gold": "b555e973d0a198bf1b4e78b46486fd3208d472ce444e43a8bf760c9ec242fa36",
+    "review_exclusions": "73aefbe1161f861d23bd8ef23fb4fa483b691873060be127d41aa915cf067a27",
+    "review_reconciliation": "7a84819e5079f16f3c41e27d316e020663864d60548c00cae691375150c9ae0a"
+  },
+  "required_manual_checks": [
+    "Big Data: реальные объёмы, одинаковое окружение, память всех процессов, объяснение замеров",
+    "Минимум 15 актуальных ошибок: достоверные причины и последствия",
+    "Доказательства владельцев и история использования holdout",
+    "Чистая установка всего проекта, дашборд, содержательный отчёт и готовые слайды",
+    "Открытый PR в main, biqiboqi с write и назначением ревьюером"
+  ],
+  "note": "Pass is not approval of scientific conclusions or human participation. Nothing deleted or changed."
+}

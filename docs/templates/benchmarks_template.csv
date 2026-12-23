@@ -1,0 +1,3 @@
+﻿volume_pages,mode,workers,seconds,peak_ram_mb,pages_per_sec,parser_version,run_date
+50,1 процесс,1,4.2,68,11.9,v1,2026-12-09
+50,Multiprocessing,4,2.1,195,23.8,v1,2026-12-09

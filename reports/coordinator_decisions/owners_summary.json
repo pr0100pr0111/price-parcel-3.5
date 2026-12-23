@@ -1,0 +1,16 @@
+{
+  "web_search_date_scope": "Current session: official-domain searches for usbshop44, aiti_nn, gostsc, quantumservice, repairmobile, printservis, remont_telefonov_spb, pedant. No new unambiguous owner-to-price linkage established by these searches.",
+  "archive_identities_verified": 8,
+  "assigned_identities_verified": 7,
+  "status_counts": {
+    "insufficient_evidence": 17,
+    "published_service_identity_verified": 7,
+    "published_service_identity_verified_unassigned": 1,
+    "personal_data_operator_only": 2,
+    "platform_rightsholder_only": 1
+  },
+  "duplicate_inn_in_verified_identities": [],
+  "all_sites_independent": false,
+  "ownership_flags_changed": false,
+  "limitations": "No duplicates among established identities is not proof of no affiliation. No business registry/domain ownership certification performed."
+}

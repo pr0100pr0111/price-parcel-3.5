@@ -1,0 +1,4 @@
+beautifulsoup4==4.15.0
+soupsieve==4.1.6
+psutil==7.2.2
+typing_extensions==4.16.0

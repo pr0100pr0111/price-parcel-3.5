@@ -1,0 +1,3 @@
+﻿row_key,field,reviewer1_value,reviewer2_value,final_value,resolution_reason
+astar|1,price_type,free,cond_free,cond_free,Указано условие 'при дальнейшем ремонте' — по инструкции это условный ноль
+astar|6,condition,,диапазон 1500-3000,диапазон 1500-3000,Диапазоны фиксируем как price_type=from с нижней границей и указанием диапазона в condition

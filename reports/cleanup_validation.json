@@ -1,0 +1,23 @@
+{
+  "submission-clean-baseline": {
+    "predictions_byte_identical": true,
+    "hashes": [
+      "fd668ca19e3e542065cd5db5718ba17a81b9f0ef485309d79b4dd394599f35df",
+      "bda060ce7190020c8b4fe9a9acd2bbecd284f9952064c378739942efbad3bc7c"
+    ]
+  },
+  "submission-clean-v2": {
+    "predictions_byte_identical": true,
+    "hashes": [
+      "c2ef1f7c8a4a99526a23dec81947500d355cbcbb7531037418bdccfed9bbb2a9",
+      "bda060ce7190020c8b4fe9a9acd2bbecd284f9952064c378739942efbad3bc7c"
+    ]
+  },
+  "frozen_parser_code_matches_benchmark": true,
+  "core_tests": 55,
+  "a_tests": 71,
+  "b_tests": 3,
+  "dashboard_smoke_scenarios": 4,
+  "clean_index_checkout_verified": true,
+  "scientific_final_ready": false
+}

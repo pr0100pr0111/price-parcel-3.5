@@ -1,0 +1,14 @@
+{
+  "basis": "Координатор сообщил: «я проверил, вроде все норм. Проставь что надо было проставить».",
+  "labeled_by": "u01",
+  "confirmed_rows": 35,
+  "needs_human_review": 2,
+  "reason_pending": "Согласованный стандарт требует оставить варианты 1400/1800 без объяснения смысла в needs_human_review.",
+  "before_sha256": "3e20acde84afe63eff2409f00ddc8042e7c83cc9e0956ec008c5f37f20045172",
+  "after_sha256": "ba58d2453931a0b0320ca04c202a99aaae268d3fc06e5ec3da28763e0c515243",
+  "fields_changed": [
+    "labeled_by",
+    "annotation_status"
+  ],
+  "independent_25_percent_review_completed": false
+}

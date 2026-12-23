@@ -1,0 +1,27 @@
+{
+  "mode": "FINAL",
+  "note": "A 1.4.4 / B 1.2.1; real attempts on all 28 sections; B exit 2 denotes explicit partial errors",
+  "built_at": "2026-12-23T19:35:32",
+  "evaluator": "/Users/osama/Documents/Codex/2026-12-06/x20/work/price-parcel-3.5",
+  "gold_sha256": "e16a1f0160032b7484d7ca37edbf71bee0af64065a8e6402d4e500aecc2656b9",
+  "predictions": {
+    "regex": "bf6ddd6c12fdbeb9ab9cf9937de0dbf0433220e5b2de2a8003072c5294555402",
+    "html": "f1a5f8e045214f723a6261a7c3070a895266d9387e93fad1fbe2b9fc58f053a6"
+  },
+  "sections_sha256": "f6bea23cd3bb5e728cb82ab56491f03d9f55cbea65fc0d4e579423a28ca7697c",
+  "sources_sha256": "1d0351ba0a22725e97d88d841a779122cacb54e7d17edfd6786dcba3d785ac44",
+  "versions": {
+    "regex": "1.4.4",
+    "html": "1.2.1"
+  },
+  "evaluation": {
+    "final_evaluation": true,
+    "methods": [
+      "html",
+      "regex"
+    ],
+    "gold_rows": 447
+  },
+  "benchmarks_sha256": "e967cfdcd9e7bf266377f8005ea1f3317d30ac05e0755472bda14fbf26344f0c",
+  "restart_sha256": "095a987d494b127aad8fba75ecb6ec937aac9853ed2c9c6ce111568c553b2162"
+}

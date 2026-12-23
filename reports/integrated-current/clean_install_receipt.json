@@ -1,0 +1,22 @@
+{
+  "python": "Python 3.12.16",
+  "fresh_environment_install": true,
+  "quality_pipeline_completed": true,
+  "csv_matches": {
+    "A": true,
+    "B": true
+  },
+  "sha256": {
+    "a/predictions_a.csv": "fd668ca19e3e542065cd5db5718ba17a81b9f0ef485309d79b4dd394599f35df",
+    "predictions_b.csv": "bda060ce7190020c8b4fe9a9acd2bbecd284f9952064c378739942efbad3bc7c",
+    "pipeline.json": "c27c9b4fca1e6c53d7bcf9addafa387330c89dae862ed6f7385c203208cf0892"
+  },
+  "tests": {
+    "core": 55,
+    "A": 71,
+    "B": 3
+  },
+  "final_scientific_approval": false,
+  "dashboard_scenarios_passed": 4,
+  "dashboard_actual_dataset_passed": true
+}

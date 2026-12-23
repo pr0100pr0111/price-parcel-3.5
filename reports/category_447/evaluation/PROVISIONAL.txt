@@ -1,0 +1,2 @@
+PROVISIONAL: evaluate --strict-contract без --final.
+Это не финальные метрики и не допуск к сдаче.
