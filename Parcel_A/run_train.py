@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -220,6 +221,22 @@ def atomic_csv(path, rows, audit=False):
     os.replace(temporary, path)
 
 
+def checkpoint_sections(checkpoint):
+    return checkpoint.with_name(checkpoint.stem + "_sections")
+
+
+def read_checkpoint(checkpoint):
+    state = json.loads(checkpoint.read_text(encoding="utf-8"))
+    directory = checkpoint_sections(checkpoint)
+    if directory.exists():
+        for path in directory.glob("*.json"):
+            index = int(path.stem)
+            if not 0 <= index < state["total_sections"]:
+                raise ValueError("Некорректный номер раздела в контрольной точке")
+            state["results"][str(index)] = json.loads(path.read_text(encoding="utf-8"))
+    return state
+
+
 def collect_results(state):
     records = []
     log = []
@@ -273,7 +290,7 @@ def run(sources=None, pilot=None, output=None, resume=False, restart=False,
         output.parent.mkdir(parents=True, exist_ok=True)
         checkpoint = side_file(output, "_checkpoint.json")
         if resume:
-            state = json.loads(checkpoint.read_text(encoding="utf-8"))
+            state = read_checkpoint(checkpoint)
             if state["signature"] != signature or state["total_sections"] != len(sections):
                 raise ValueError("Изменились входные данные или код. Требуется --restart")
 
@@ -287,9 +304,13 @@ def run(sources=None, pilot=None, output=None, resume=False, restart=False,
                         raise ValueError(f"Сохранённый HTML изменился. Требуется --restart: {error}") from error
         elif checkpoint.exists() and not restart:
             raise ValueError("Checkpoint уже есть. Используйте --resume или --restart")
-
+        else:
+            directory = checkpoint_sections(checkpoint)
+            if directory.exists():
+                shutil.rmtree(directory)
 
         save_results(output, state)
+        checkpoint_sections(checkpoint).mkdir(parents=True, exist_ok=True)
 
     for index, section in enumerate(sections):
         key = str(index)
@@ -299,7 +320,7 @@ def run(sources=None, pilot=None, output=None, resume=False, restart=False,
         entry = process_section(section)
         state["results"][key] = entry
         if output is not None:
-            atomic_json(side_file(output, "_checkpoint.json"), state)
+            atomic_json(checkpoint_sections(checkpoint) / f"{index}.json", entry)
             for path, fields in ((output, CONTRACT), (side_file(output, "_audit.csv"), CONTRACT + EXTRA)):
                 with path.open("a", encoding="utf-8", newline="") as stream:
                     writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")

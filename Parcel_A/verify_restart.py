@@ -9,7 +9,7 @@ import sys
 import time
 from pathlib import Path
 
-from .run_train import source_sections
+from .run_train import source_sections, read_checkpoint
 
 
 def read_json(path):
@@ -31,7 +31,7 @@ def stop_process(command, output_dir):
             deadline = time.monotonic() + 60
             while process.poll() is None:
                 if checkpoint.exists():
-                    state = read_json(checkpoint)
+                    state = read_checkpoint(checkpoint)
                     if len(state["results"]) >= 3:
                         process.kill()
                         break
@@ -43,11 +43,11 @@ def stop_process(command, output_dir):
                 process.kill()
             code = process.wait()
 
-    state = read_json(checkpoint)
+    state = read_checkpoint(checkpoint)
     count = len(state["results"])
     if code != -9 or not 0 < count < state["total_sections"]:
         raise RuntimeError("Процесс не был остановлен посреди обработки")
-    shutil.copyfile(checkpoint, output_dir / "stopped_before_resume.json")
+    (output_dir / "stopped_before_resume.json").write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copyfile(output_dir / "stopped.csv", output_dir / "stopped_partial.csv")
     return {
         "exit_code": code,

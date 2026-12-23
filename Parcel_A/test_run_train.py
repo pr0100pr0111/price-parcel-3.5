@@ -86,6 +86,26 @@ class TrainRunnerTests(unittest.TestCase):
         with self.output.open(encoding="utf-8", newline="") as file:
             self.assertEqual(len(list(csv.DictReader(file))), 3)
 
+    def test_checkpoint_stores_sections_independently_and_resumes(self):
+        def interrupted(section):
+            if section["site_id"] == "site1":
+                raise KeyboardInterrupt()
+            return process_section(section)
+
+        with patch("run_train.process_section", side_effect=interrupted):
+            with self.assertRaises(KeyboardInterrupt):
+                run(self.sources, output=self.output)
+        checkpoint = self.root / "result_checkpoint.json"
+        journal = self.root / "result_checkpoint_sections"
+        snapshot = json.loads(checkpoint.read_text(encoding="utf-8"))
+        self.assertEqual(snapshot["results"], {})
+        self.assertEqual([p.name for p in journal.glob("*.json")], ["0.json"])
+        (journal / "1.json.tmp").write_text('{"incomplete":', encoding="utf-8")
+        offers, _ = run(self.sources, output=self.output, resume=True)
+        self.assertEqual([row["site_id"] for row in offers], ["site0", "site1", "site2"])
+        with self.output.open(encoding="utf-8", newline="") as stream:
+            self.assertEqual(len(list(csv.DictReader(stream))), 3)
+
     def test_changed_manifest_requires_restart(self):
         run(self.sources, output=self.output)
         self.rows[0]["section_name"] = "Other"
