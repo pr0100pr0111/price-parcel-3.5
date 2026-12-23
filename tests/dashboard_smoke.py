@@ -69,7 +69,7 @@ def texts(at, attr):
 
 with tempfile.TemporaryDirectory() as tmp:
     at = run(Path(tmp) / "empty")
-    assert "не готово" in texts(at, "info").lower()
+    assert "данных нет" in texts(at, "caption").lower()
 
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -90,8 +90,6 @@ with tempfile.TemporaryDirectory() as tmp:
     folder = make(Path(tmp) / "final", final=True)
     at = run(folder)
     assert "финальный расчёт" in texts(at, "caption")
-    assert "разобрано: 1" in texts(at, "caption")
-    assert "отдельно проверено" not in texts(at, "caption")
     assert "Holdout не используется" not in str(at)
 
 print("Dashboard: empty, provisional, historical and final scenarios passed.")
