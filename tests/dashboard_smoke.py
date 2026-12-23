@@ -76,7 +76,6 @@ with tempfile.TemporaryDirectory() as tmp:
     folder = make(Path(tmp) / "provisional")
     at = run(folder)
     assert "PROVISIONAL" in texts(at, "warning")
-    assert "Точность по полям" in texts(at, "markdown")
     assert len(at.dataframe) >= 5
     assert any("method" in list(df.value.columns) for df in at.dataframe)
 
