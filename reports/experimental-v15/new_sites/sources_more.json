@@ -1,0 +1,33 @@
+[
+  {
+    "site_id": "fixitcentr",
+    "url": "https://www.fixitcentr.ru/smartfonov",
+    "robots_url": "https://www.fixitcentr.ru/robots.txt",
+    "observed_utc": "2026-12-23T11:29:22.606474+00:00",
+    "robots_http": 200,
+    "robots_allowed": true,
+    "http_status": 200,
+    "final_url": "https://www.fixitcentr.ru/smartfonov",
+    "content_type": "text/html; charset=UTF-8",
+    "bytes": 2384,
+    "sha256": "228e7542d282c001d64a7fb771f1f15b4a5a3a4176a9c08528bbbfa99d2bbb69",
+    "status": "browser_verification_interstitial",
+    "exclusion_reason": "Сервер вернул страницу проверки браузера вместо прайса; блокировка не обходилась."
+  },
+  {
+    "site_id": "masteroff",
+    "url": "https://center-masteroff.ru/mobile",
+    "robots_url": "https://center-masteroff.ru/robots.txt",
+    "observed_utc": "2026-12-23T11:29:31.709781+00:00",
+    "status": "error",
+    "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+  },
+  {
+    "site_id": "techreboot",
+    "url": "https://tech-reboot.ru/uslugi/remont-telefonov/",
+    "robots_url": "https://tech-reboot.ru/robots.txt",
+    "observed_utc": "2026-12-23T11:29:51.898694+00:00",
+    "status": "error",
+    "error": "<urlopen error _ssl.c:994: The handshake operation timed out>"
+  }
+]

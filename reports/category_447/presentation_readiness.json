@@ -26,11 +26,11 @@
     },
     "report_md": {
       "path": "reports/final_report.md",
-      "sha256": "f2db30cfd6f4ba88ab250e88f296447d68436f983b6996e33902191204c49d01"
+      "sha256": "d2685907653f573096a637e1ef7e4cb20cdc569694a488d20fff6f36b8cc125f"
     },
     "report_pdf": {
       "path": "Price_Parcel_отчет.pdf",
-      "sha256": "58d75a81d113ec576dda4eef74d310b83e4f8ea0319088b0501ca39182c670b4"
+      "sha256": "d57cc95b32653d4750c8c024bd6e53af43bf745d37aaede8b3b1d94c92840365"
     },
     "slides_pdf": {
       "path": "Price_Parcel_защита.pdf",
@@ -48,7 +48,8 @@
   "collector_offline_restart_pages": 326,
   "formal_final_ready": true,
   "remaining": [
-    "Заявка на проверку и назначение ревьюера в GitHub"
+    "Независимая разметка новых сайтов и проверка владельцев",
+    "Исправление оставшихся нарушений контракта и пустых разделов экспериментальных версий"
   ],
   "slides_pushed": false,
   "formal_final_projection_supported": true,
