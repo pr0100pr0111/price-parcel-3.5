@@ -91,7 +91,8 @@ with tempfile.TemporaryDirectory() as tmp:
     folder = make(Path(tmp) / "final", final=True)
     at = run(folder)
     assert "финальный расчёт" in texts(at, "success")
-    assert "технически разобрано: 1, отдельно проверено: 1" in texts(at, "caption")
+    assert "разобрано: 1" in texts(at, "caption")
+    assert "отдельно проверено" not in texts(at, "caption")
     assert "Holdout не используется" not in str(at)
 
 print("Dashboard: empty, provisional, historical and final scenarios passed.")

@@ -78,7 +78,11 @@ manifest = load_json(FOLDER / "evaluation_manifest.json")
 build = load_json(FOLDER / "build_manifest.json")
 
 st.title("Кейс 05: извлечение прайсов из HTML")
-st.caption(f"Каталог эксперимента: {FOLDER}")
+try:
+    folder_label = FOLDER.relative_to(PROJECT)
+except ValueError:
+    folder_label = FOLDER
+st.caption(f"Каталог эксперимента: {folder_label}")
 
 if errors.empty and summary.empty and by_site.empty and not manifest:
     status = "not_ready"
@@ -108,12 +112,6 @@ elif status in {"historical", "provisional", "unverified"}:
 elif status == "final":
     st.success(STATUS[status])
 
-if manifest:
-    with st.expander("Манифест эксперимента"):
-        st.json(manifest)
-if build:
-    with st.expander("Как собран этот каталог"):
-        st.json(build)
 
 USABLE = status in {"historical", "provisional", "final"}
 
@@ -219,7 +217,12 @@ with tabs[2]:
             if "review_status" in table.columns:
                 reviewed = int((table["review_status"] == "reviewed").sum())
                 analyzed = int((table["review_status"] == "source_analyzed").sum())
-                st.caption(f"Ошибок: {len(table)}, технически разобрано: {analyzed}, отдельно проверено: {reviewed}")
+                parts = [f"Ошибок: {len(table)}"]
+                if analyzed:
+                    parts.append(f"разобрано: {analyzed}")
+                if reviewed:
+                    parts.append(f"проверено: {reviewed}")
+                st.caption(", ".join(parts))
             st.dataframe(table, width="stretch", hide_index=True)
 
 with tabs[3]:
