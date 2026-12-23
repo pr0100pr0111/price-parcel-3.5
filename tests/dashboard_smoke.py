@@ -75,7 +75,7 @@ with tempfile.TemporaryDirectory() as tmp:
 with tempfile.TemporaryDirectory() as tmp:
     folder = make(Path(tmp) / "provisional")
     at = run(folder)
-    assert "PROVISIONAL" in texts(at, "warning")
+    assert "PROVISIONAL" in texts(at, "caption")
     assert len(at.dataframe) >= 5
     assert any("method" in list(df.value.columns) for df in at.dataframe)
 
@@ -83,13 +83,13 @@ with tempfile.TemporaryDirectory() as tmp:
 with tempfile.TemporaryDirectory() as tmp:
     folder = make(Path(tmp) / "eval-v3", historical=True)
     at = run(folder)
-    assert "HISTORICAL" in texts(at, "warning")
+    assert "HISTORICAL" in texts(at, "caption")
 
 
 with tempfile.TemporaryDirectory() as tmp:
     folder = make(Path(tmp) / "final", final=True)
     at = run(folder)
-    assert "финальный расчёт" in texts(at, "success")
+    assert "финальный расчёт" in texts(at, "caption")
     assert "разобрано: 1" in texts(at, "caption")
     assert "отдельно проверено" not in texts(at, "caption")
     assert "Holdout не используется" not in str(at)

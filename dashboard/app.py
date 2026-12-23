@@ -87,16 +87,14 @@ except ValueError:
     shown = FOLDER
 st.caption(f"Каталог: {shown}")
 
-if state == "empty":
-    st.info("Не готово: данных пока нет.")
-elif state == "historical":
-    st.warning("HISTORICAL: старый расчёт")
-elif state == "provisional":
-    st.warning("PROVISIONAL: промежуточный расчёт")
-elif state == "final":
-    st.success("финальный расчёт")
-else:
-    st.warning("Нет манифеста финального расчёта")
+STATE_TEXT = {
+    "empty": "данных нет",
+    "historical": "HISTORICAL",
+    "provisional": "PROVISIONAL",
+    "final": "финальный расчёт",
+    "unverified": "нет манифеста",
+}
+st.caption(STATE_TEXT[state])
 
 USABLE = state in {"historical", "provisional", "final"}
 
@@ -109,20 +107,20 @@ def all_values(column, *tables):
     return sorted(values)
 
 
-site_options = all_values("site_id", gold, by_site, errors, archive)
-site_ids = st.sidebar.multiselect("Сайты", site_options, site_options)
-method_options = all_values("method", summary, by_site, errors, benchmarks, restarts)
-methods = st.sidebar.multiselect("Методы", method_options, method_options)
+site_options = ["Все"] + all_values("site_id", gold, by_site, errors, archive)
+site_choice = st.sidebar.selectbox("Сайт", site_options)
+method_options = ["Все"] + all_values("method", summary, by_site, errors, benchmarks, restarts)
+method_choice = st.sidebar.selectbox("Метод", method_options)
 split_option = st.sidebar.radio("Выборка", ["Все", "train", "holdout"])
 
 
 def filtered(table):
     if table.empty:
         return table
-    if "site_id" in table.columns:
-        table = table[table["site_id"].astype(str).isin(site_ids)]
-    if "method" in table.columns:
-        table = table[table["method"].astype(str).isin(methods)]
+    if "site_id" in table.columns and site_choice != "Все":
+        table = table[table["site_id"].astype(str) == site_choice]
+    if "method" in table.columns and method_choice != "Все":
+        table = table[table["method"].astype(str) == method_choice]
     if split_option != "Все" and "split" in table.columns:
         table = table[table["split"].astype(str) == split_option]
     return table
