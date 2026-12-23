@@ -202,7 +202,8 @@ with tabs[2]:
                 table = table[table["error_type"] == chosen_type]
             if "review_status" in table.columns:
                 reviewed = int((table["review_status"] == "reviewed").sum())
-                st.caption(f"Ошибок: {len(table)}, разобрано: {reviewed}")
+                analyzed = int((table["review_status"] == "source_analyzed").sum())
+                st.caption(f"Ошибок: {len(table)}, технически разобрано: {analyzed}, отдельно проверено: {reviewed}")
             st.dataframe(table, width="stretch", hide_index=True)
 
 with tabs[3]:
@@ -234,6 +235,6 @@ with tabs[4]:
 
 with st.expander("Ограничения"):
     st.write("Только HTML-таблицы и простые блоки, без PDF и сложного JavaScript. "
-             "Holdout не используется для настройки правил. "
+             "Контрольные сайты ранее просматривались; независимость holdout не установлена. "
              "Оценка идет по размеченным разделам, результаты за их пределами не оцениваются. "
              "PROVISIONAL и HISTORICAL не годятся для финальной сдачи.")

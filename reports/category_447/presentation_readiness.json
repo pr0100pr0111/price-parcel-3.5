@@ -26,11 +26,11 @@
     },
     "report_md": {
       "path": "reports/final_report.md",
-      "sha256": "6b33014da4b9cd087309abf14ad519c366b9ec7e07f3ac02d9ba09e8f111a5cb"
+      "sha256": "f2db30cfd6f4ba88ab250e88f296447d68436f983b6996e33902191204c49d01"
     },
     "report_pdf": {
       "path": "Price_Parcel_отчет.pdf",
-      "sha256": "e26199e7feb826675b349e86a47acf1f31a557dcfbe0271c5bf7e368e326f344"
+      "sha256": "58d75a81d113ec576dda4eef74d310b83e4f8ea0319088b0501ca39182c670b4"
     },
     "slides_pdf": {
       "path": "Price_Parcel_защита.pdf",

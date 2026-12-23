@@ -14,5 +14,6 @@
   "decision": "accept_incomplete_evidence",
   "limitations": "Утверждение координатора о достаточности имеющихся сведений. ИНН и юридический исполнитель ряда сайтов отдельно не установлены; взаимная аффилированность не исключена. Указанные candidate-группы являются рабочими допущениями.",
   "false_ownership_verified_retained": true,
-  "holdout_previously_viewed": true
+  "holdout_previously_viewed": true,
+  "subsequent_coordinator_statement": "В 8 сайтах все правильно и четко."
 }

@@ -47,7 +47,8 @@ def make(folder, final=False, historical=False):
           "A,s,train,1,1,1,1.0,1.0,1.0,True\n")
     write(folder / "errors_catalog.csv",
           "error_id,site_id,url,row_order,method,error_type,raw_text,review_status\n"
-          "A-1,s,https://e.test,1,A,condition,Диагностика,reviewed\n")
+          "A-1,s,https://e.test,1,A,condition,Диагностика,reviewed\n"
+          "A-2,s,https://e.test,2,A,price,Замена,source_analyzed\n")
     name = "eval-v3" if historical else "experiment"
     manifest = {"final_evaluation": final, "methods": ["A", "B"], "gold_rows": 1,
                 "gold_sha256": "0", "strict_contract": final}
@@ -90,5 +91,7 @@ with tempfile.TemporaryDirectory() as tmp:
     folder = make(Path(tmp) / "final", final=True)
     at = run(folder)
     assert "финальный расчёт" in texts(at, "success")
+    assert "технически разобрано: 1, отдельно проверено: 1" in texts(at, "caption")
+    assert "Holdout не используется" not in str(at)
 
 print("Dashboard: empty, provisional, historical and final scenarios passed.")

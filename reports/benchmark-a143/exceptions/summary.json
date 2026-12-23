@@ -1,0 +1,12 @@
+{
+  "source": "reports/benchmark-a143/evidence.zip",
+  "run_a": "A-320-w1-r3",
+  "run_b": "B-320-w1-r3",
+  "a_rows": 5852,
+  "a_duplicate_extra_rows": 18,
+  "a_duplicate_key_groups": 17,
+  "a_rows_requiring_review": 35,
+  "b_page_errors": 132,
+  "b_empty_sections": 52,
+  "interpretation": "Конфликтующие строки не удалены: каждая группа требует проверки. Ошибки и пустые разделы не считаются успешно извлечёнными."
+}
