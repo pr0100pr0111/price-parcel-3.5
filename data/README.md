@@ -6,6 +6,6 @@
 
 После сверки подтверждён новый эталон 454. Фиксированный исходный снимок и заполненные формы хранятся в `review-source-v1.csv` и `review-final-v1/`. Исторический эталон 438 хранится в reports/coordinator_delivery/baseline_438.csv.
 
-Актуальные базовые метрики находятся в `reports/integrated-current/`, актуальные — в `reports/reviewed-current/`. Оба расчёта PROVISIONAL. Для дашборда используйте `python run_app.py --data-dir reports/source_review/evaluation_v2` либо базовый каталог. Финальный режим блокируется при отсутствии настоящих подтверждений.
+Итоговый расчёт находится в `reports/final-evaluation-v1/`. Для дашборда используйте `python run_app.py --data-dir reports/final-evaluation-v1`. Исторические PROVISIONAL-прогоны остаются в `reports/integrated-current/` и `reports/reviewed-current/`.
 
 Профильный эталон без семи строк навигаторов и отдельная оценка: `reports/category_447/`. Большой архив `archive_320.zip` включает исходные 327 HTML и доказательства сборщика. Основной gold 454 сохранён для связности исходных форм проверки.
