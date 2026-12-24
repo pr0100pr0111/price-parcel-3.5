@@ -20,7 +20,7 @@ import psutil
 def command(source, state, output, workers):
     flag = "--sources" if source.name == "sources.csv" else "--manifest"
     return [
-        sys.executable, "-m", "parser_B.batch", flag, str(source), "--state", str(state),
+        sys.executable, "-m", "parsers.parser_b.batch", flag, str(source), "--state", str(state),
         "--output", str(output), "--workers", str(workers),
     ]
 

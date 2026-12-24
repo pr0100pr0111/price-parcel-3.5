@@ -50,8 +50,13 @@ def load_pages(sources, archive_root, split, limit=None):
     return pages
 
 
+def snapshot_dir(snapshot):
+    current = snapshot / "parsers/parser_a"
+    return current if current.is_dir() else snapshot / "Parcel_A"
+
+
 def external_a(snapshot):
-    package_dir = snapshot / "Parcel_A"
+    package_dir = snapshot_dir(snapshot)
     module = types.ModuleType(A_PACKAGE)
     module.__path__ = [str(package_dir)]
     sys.modules[A_PACKAGE] = module

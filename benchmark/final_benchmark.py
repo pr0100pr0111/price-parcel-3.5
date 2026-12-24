@@ -28,7 +28,7 @@ KEY_FIELDS = ("site_id", "split", "url", "section_name", "row_order", "service_n
 
 def command(root, source, a_snapshot, workers, pages, state_dir):
     args = [
-        sys.executable, "-m", "parser_B.batch", "--canonical", str(source),
+        sys.executable, "-m", "parsers.parser_b.batch", "--canonical", str(source),
         "--archive-root", str(root), "--split", "all", "--limit", str(pages),
         "--state", str(state_dir / "state.sqlite3"),
         "--output", str(state_dir / "predictions.csv"), "--workers", str(workers),

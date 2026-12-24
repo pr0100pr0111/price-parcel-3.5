@@ -59,11 +59,11 @@ def main():
     sources=a.sources.resolve()
     manifest_hash=hashlib.sha256(sources.read_bytes()).hexdigest()
     output.mkdir(parents=True)
-    code_a=run([sys.executable,'-m','Parcel_A.run_final','--sources',str(sources),'--root',str(workspace),
+    code_a=run([sys.executable,'-m','parsers.parser_a.run_final','--sources',str(sources),'--root',str(workspace),
         '--sources-sha256',manifest_hash,'--output-dir',str(output/'a')],ROOT,output/'a.log')
-    code_b=run([sys.executable,'-m','parser_B.batch','--canonical',str(sources),'--archive-root',str(workspace),
+    code_b=run([sys.executable,'-m','parsers.parser_b.batch','--canonical',str(sources),'--archive-root',str(workspace),
         '--split','all','--workers',str(a.workers),'--state',str(output/'b.sqlite3'),
-        '--output',str(output/'predictions_b.csv')],ROOT/'experiments/ab_benchmark',output/'b.log',allowed=(0,2))
+        '--output',str(output/'predictions_b.csv')],ROOT,output/'b.log',allowed=(0,2))
     from priceparcel.contract import check_contract
     check_contract(output/'a/predictions_a.csv','prediction')
     check_contract(output/'predictions_b.csv','prediction')

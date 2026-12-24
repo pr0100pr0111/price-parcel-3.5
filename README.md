@@ -72,8 +72,9 @@ python run_app.py --data-dir local_data/final-category-447/dashboard
 | Путь | Назначение |
 |---|---|
 | `collector/` | Сборщик с очередью 320 URL и восстановлением после ошибки |
-| `Parcel_A/` | Текстовый парсер и тесты |
-| `experiments/ab_benchmark/` | HTML-парсер, его закреплённый нормализатор, общий стенд |
+| `parsers/parser_a/` | Текстовый парсер и тесты |
+| `parsers/parser_b/` | HTML-парсер, его закреплённый нормализатор и тесты |
+| `benchmark/` | Общий стенд измерений A и B |
 | `priceparcel/` | Контракт CSV, оценщик, независимая сверка |
 | `data/` | Подтверждённый эталон 454, HTML, манифесты, предсказания, замеры и архив 327 страниц |
 | `reports/category_447/` | Эталон 447, предсказания, исторический разбор ошибок и проверка 113/447 |
@@ -100,8 +101,8 @@ python run_app.py --data-dir local_data/final-category-447/dashboard
 
 ```bash
 python -m unittest discover -s tests -q
-python -m unittest discover -s Parcel_A -q
-(cd experiments/ab_benchmark && ../../.venv/bin/python -m unittest parser_B.test_parse_tables -q)
+python -m unittest discover -s parsers/parser_a -q
+python -m unittest parsers.parser_b.test_parse_tables -q
 python tests/dashboard_smoke.py
 python -m priceparcel check-contract --kind gold --csv data/gold_standard.csv
 ```

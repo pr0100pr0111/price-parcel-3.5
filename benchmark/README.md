@@ -2,7 +2,7 @@
 
 Реестры и архивы хранятся в локальной SQLite. Из корня проекта выполните `python -m priceparcel.store export`. Для ручных команд добавьте к путям данных префикс `local_data/work/`. Пути к коду и зависимостям прежние.
 
-Основа стенда из parse_b ecd18526cc8e253c44868aeb2b6e9b878f7b339f. B 1.2.0 и его нормализатор изолированы от корневого Parcel_A 1.4.3: нельзя подменять нормализатор B импортом нового A. Алгоритмы извлечения не менялись.
+Основа стенда из parse_b ecd18526cc8e253c44868aeb2b6e9b878f7b339f. У B 1.2.1 собственный нормализатор в `parsers/parser_b/`. A 1.4.4 использует свою копию в `parsers/parser_a/`. Алгоритмы извлечения не менялись.
 
 Уточнение обвязки координатора: batch публикует PID родителя, ProcessPoolExecutor workers, resource tracker и forkserver в атомарный служебный JSON. final_benchmark опрашивает RSS известных PID каждые 10 мс. Это устраняет необходимость системного перечисления процессов, запрещённого sandbox macOS. Наличие PID регистрируется после создания workers; короткие пики между регистрацией и опросами могут быть пропущены. Сумма RSS может повторно учитывать разделяемые страницы. Это sampled RSS, не PSS и не точный аппаратный максимум. Обвязка опирается на внутренние поля multiprocessing для Python 3.12; среда закреплена. Нельзя называть эти изменения изменением алгоритма A/B.
 
@@ -10,11 +10,11 @@
 
 ## Воспроизведение
 
-Создать окружение Python 3.12 и установить requirements.txt этого каталога. Затем, находясь в experiments/ab_benchmark, подставить абсолютные пути:
+Из корня проекта установите зависимости командой `python -m pip install -r benchmark/requirements.txt`. Выполните `python -m priceparcel.store export`. Команды ниже запускаются из корня проекта. Подставьте абсолютные пути, где COORD_ROOT — корень проекта.
 
 ```bash
-python -m parser_B.final_verify --archive-root ARCHIVE_ROOT --inputs-lock COORD_ROOT/local_data/work/handover/u02_order_fix/coordinator_inputs.json --reference-queue COORD_ROOT/local_data/work/handover/u02_order_fix/coordinator_benchmark_queue.csv --a-snapshot COORD_ROOT --output NEW_RUN/freeze.json
-python -m parser_B.final_benchmark --archive-root ARCHIVE_ROOT --sources ARCHIVE_ROOT/data/benchmark_sources.csv --a-snapshot COORD_ROOT --freeze NEW_RUN/freeze.json --repeats 3 --out NEW_RUN/results
+python -m benchmark.final_verify --archive-root ARCHIVE_ROOT --inputs-lock COORD_ROOT/local_data/work/handover/u02_order_fix/coordinator_inputs.json --reference-queue COORD_ROOT/local_data/work/handover/u02_order_fix/coordinator_benchmark_queue.csv --a-snapshot COORD_ROOT --output NEW_RUN/freeze.json
+python -m benchmark.final_benchmark --archive-root ARCHIVE_ROOT --sources ARCHIVE_ROOT/data/benchmark_sources.csv --a-snapshot COORD_ROOT --freeze NEW_RUN/freeze.json --repeats 3 --out NEW_RUN/results
 ```
 
 NEW_RUN создать заранее, results должен отсутствовать. ARCHIVE_ROOT — распакованный исправленный пакет №2. Для проверки границ здесь намеренно сохраняются исходные gold/sections 436+2: они используются лишь как контроль исходных хэшей, не для извлечения, настройки или финальных метрик. Текущий первичный эталон координатора 438 confirmed хранится отдельно в корневом data. Финальные метрики требуют человеческой сверки и владельцев.

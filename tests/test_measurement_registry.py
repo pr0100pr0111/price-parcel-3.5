@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 class MeasurementRegistryTests(unittest.TestCase):
     def function(self):
-        source=Path(__file__).resolve().parents[1]/'experiments/ab_benchmark/parser_B/batch.py'
+        source=Path(__file__).resolve().parents[1]/'parsers/parser_b/batch.py'
         tree=ast.parse(source.read_text())
         node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='register_measurement_pids')
         namespace={'os':os,'json':json,'Path':Path}

@@ -9,7 +9,7 @@ from collections import Counter
 from importlib.metadata import version
 from pathlib import Path
 
-from . import canonical, parse_tables
+from parsers.parser_b import canonical, parse_tables
 
 
 DELIVERY_HASHES = {
@@ -75,10 +75,12 @@ def verify(root, lock, queue, snapshot):
             require(checked[path] == expected, f"{path}: неверный SHA-256 HTML")
 
     base = Path(__file__).resolve().parents[1]
-    require(all((snapshot / "Parcel_A" / name).is_file()
+    parser_a = canonical.snapshot_dir(snapshot)
+    require(all((parser_a / name).is_file()
                 for name in ("parcel.py", "normalization.py", "html_reader.py")), "Неполный снимок A")
-    code = [*sorted((base / "parser_B").glob("*.py")), base / "Parcel_A/normalization.py"]
-    external = sorted((snapshot / "Parcel_A").glob("*.py")) + [snapshot / "Parcel_A" / "patterns.json"]
+    code = [*sorted((base / "parsers/parser_b").glob("*.py")),
+            *sorted((base / "benchmark").glob("*.py"))]
+    external = sorted(parser_a.glob("*.py")) + [parser_a / "patterns.json"]
     return {
         "input_lock_sha256": sha(lock), "reference_queue_sha256": sha(queue),
         "snapshot_commits": inputs["branches"], "input_files": hashes,

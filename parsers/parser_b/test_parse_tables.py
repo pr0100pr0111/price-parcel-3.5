@@ -1,6 +1,6 @@
 import unittest
 
-from parser_B.parse_tables import FIELDS, parse_prices
+from parsers.parser_b.parse_tables import FIELDS, parse_prices
 
 
 class PriceTableTests(unittest.TestCase):

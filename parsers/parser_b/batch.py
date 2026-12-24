@@ -124,9 +124,9 @@ def export(checkpoint, output):
 def initialize(checkpoint, pages, a_snapshot, version):
     base = Path(__file__).resolve().parents[1]
     paths = [Path(__file__), Path(canonical.__file__), Path(parse_tables.__file__),
-             base / "Parcel_A/normalization.py"]
+             base / "parser_b/normalization.py"]
     if a_snapshot is not None:
-        paths.extend(sorted((a_snapshot / "Parcel_A").glob("*.py")))
+        paths.extend(sorted(canonical.snapshot_dir(a_snapshot).glob("*.py")))
     code_hashes = [(path.name, digest(path.read_bytes())) for path in paths]
     signature = digest(json.dumps(
         (version, code_hashes, pages), default=str, sort_keys=True,
@@ -199,7 +199,7 @@ def main():
     parser.add_argument("--archive-root", type=Path)
     parser.add_argument("--split", choices=("all", "train", "holdout"))
     parser.add_argument("--limit", type=int)
-    parser.add_argument("--a-snapshot", type=Path, help="Снимок A с каталогом Parcel_A")
+    parser.add_argument("--a-snapshot", type=Path, help="Снимок A с каталогом parsers/parser_a или Parcel_A")
     parser.add_argument("--pilot", type=Path, help="Дополнительные train-разделы click_s")
     parser.add_argument("--state", required=True, type=Path, help="SQLite-файл контрольных точек")
     parser.add_argument("--output", type=Path, default=Path("predictions_b.csv"))
@@ -218,8 +218,8 @@ def main():
         parser.error("--limit должен быть положительным")
     if args.a_snapshot is not None:
         args.a_snapshot = args.a_snapshot.resolve()
-        if not (args.a_snapshot / "Parcel_A/parcel.py").is_file():
-            parser.error("--a-snapshot должен содержать Parcel_A/parcel.py")
+        if not (canonical.snapshot_dir(args.a_snapshot) / "parcel.py").is_file():
+            parser.error("--a-snapshot должен содержать parsers/parser_a/parcel.py или Parcel_A/parcel.py")
     if args.pilot and not args.sources:
         parser.error("--pilot используется вместе с --sources")
     if args.workers < 1:

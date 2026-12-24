@@ -13,9 +13,9 @@ from bs4 import BeautifulSoup
 from soupsieve import SelectorSyntaxError
 
 if not __package__:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from Parcel_A.normalization import NUMBER, clean_text, find_prices, normalize_price
+from parsers.parser_b.normalization import NUMBER, clean_text, find_prices, normalize_price
 
 
 PARSER_VERSION = "1.2.1"

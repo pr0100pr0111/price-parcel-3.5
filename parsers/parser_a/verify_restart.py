@@ -99,7 +99,7 @@ def main():
     out.mkdir(parents=True, exist_ok=False)
     root = args.root or args.sources.resolve().parent.parent
     copied_sources, damaged = copy_train(args.sources, out / "train_copy", root)
-    prefix = [sys.executable, "-m", "Parcel_A.run_train", "--sources", str(copied_sources),
+    prefix = [sys.executable, "-m", "parsers.parser_a.run_train", "--sources", str(copied_sources),
               "--root", str(out / "train_copy"), "--split", "train"]
     if args.pilot:
         prefix += ["--pilot", str(args.pilot.resolve())]
@@ -183,9 +183,9 @@ def main():
         copied_sources.write_bytes(original)
 
     code_copy = out / "code_copy"
-    shutil.copytree(Path(__file__).resolve().parent, code_copy / "Parcel_A",
+    shutil.copytree(Path(__file__).resolve().parent, code_copy / "parsers/parser_a",
                     ignore=shutil.ignore_patterns("__pycache__", "reports", "*.csv"))
-    adapter = code_copy / "Parcel_A" / "adapter.py"
+    adapter = code_copy / "parsers/parser_a" / "adapter.py"
     with adapter.open("a", encoding="utf-8") as file:
         file.write("\n# changed code for checkpoint test\n")
     stale_code = reject("stale_code", code_copy)
