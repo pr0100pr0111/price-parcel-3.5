@@ -154,7 +154,8 @@ def parser_jobs(scope, archive, sources):
                 section_locator=json.loads(row['section_locator']), source_sha256=row['sha256'],
                 html_path=str(archive/row['archive_path']), footnote=''))
     else:
-        manifest = json.loads((ROOT / 'data/pilot/sections_u01.json').read_text())
+        from priceparcel.store import export
+        manifest = json.loads((export() / 'data/pilot/sections_u01.json').read_text())
         path = archive / next(row['archive_path'] for row in sources if row['site_id'] == manifest['site_id'] and row['url'] == manifest['url'] and row['status']=='downloaded')
         jobs = [dict(section, site_id=manifest['site_id'], url=manifest['url'],
                      source_sha256=manifest['source_sha256'], html_path=str(path)) for section in manifest['sections']]

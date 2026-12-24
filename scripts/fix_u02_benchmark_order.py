@@ -10,7 +10,8 @@ import sys
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-FIX=ROOT/'handover/u02_order_fix'
+sys.path.insert(0,str(ROOT))
+from priceparcel.store import export
 ORIGINAL_ZIP_SHA='e742cdf3e9f2475bde67cb732de0856f04bf9cb9d5138f958875b593e54c6f48'
 
 
@@ -37,6 +38,7 @@ def main():
     a=p.parse_args();out=a.out.resolve()
     if out.exists():p.error('Choose a new output directory')
     if digest(a.source_zip)!=ORIGINAL_ZIP_SHA:p.error('Source ZIP is not pinned u02 commit 677e39f')
+    FIX=export()/'handover/u02_order_fix'
     queue=read(FIX/'coordinator_benchmark_queue.csv')
     inputs=json.loads((FIX/'coordinator_inputs.json').read_text())
     if digest(FIX/'coordinator_benchmark_queue.csv')!=inputs['files']['data/benchmark_queue.csv']:

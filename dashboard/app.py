@@ -10,7 +10,9 @@ import streamlit as st
 
 st.set_page_config(page_title="Кейс 05: прайсы", layout="wide")
 
-ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from priceparcel.store import export, logical
+ROOT = export()
 
 
 def data_dir_from_args():
@@ -25,7 +27,7 @@ def data_dir_from_args():
     return None
 
 
-FOLDER = (data_dir_from_args() or (ROOT / "reports" / "final-evaluation-v1")).expanduser().resolve()
+FOLDER = logical((data_dir_from_args() or (ROOT / "reports" / "final-evaluation-v1")).expanduser(), ROOT)
 
 
 def load_csv(folder, name):

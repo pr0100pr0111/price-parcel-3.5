@@ -23,14 +23,12 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from priceparcel.store import LOCAL, inputs
 GOLD = ROOT / "data/gold_standard.csv"
-if not GOLD.is_file():
-    GOLD = ROOT / "reports/coordinator_delivery/review_source_candidate_438.csv"
-SNAPSHOT = ROOT / "data/review-source-v1.csv"
-SAMPLE = ROOT / "data/review-final-v1"
+SNAPSHOT = LOCAL / "review-source-v1.csv"
+SAMPLE = LOCAL / "review-final-v1"
 SOURCES = ROOT / "data/evaluation_sources.csv"
-if not SOURCES.is_file():
-    SOURCES = ROOT / "handover/u03_coordinator/evaluation_sources.csv"
 SECTIONS = ROOT / "data/sections.csv"
 LABELERS = {"u01", "u02", "u03", "u04", "u05"}
 
@@ -213,8 +211,11 @@ def main():
         if name == "verify":
             q.add_argument("--gold", default=str(GOLD))
             q.add_argument("--snapshot", default=str(SNAPSHOT))
-            q.add_argument("--out", default=str(ROOT / "reports" / "review-final-v1.json"))
+            q.add_argument("--out", default=str(LOCAL / "review-final-v1.json"))
     args = p.parse_args()
+    inputs(args)
+    if args.cmd == 'verify' and Path(args.snapshot) == SNAPSHOT and not SNAPSHOT.exists():
+        args.snapshot = ROOT / "data/review-source-v1.csv"
     if args.cmd == "check":
         return cmd_check(args)
     if args.cmd == "prepare":

@@ -39,6 +39,9 @@ def main():
     p.add_argument('--sources',type=Path,default=ROOT/'data/evaluation_sources.csv')
     p.add_argument('--sections',type=Path,default=ROOT/'data/sections.csv')
     a=p.parse_args()
+    from priceparcel.store import export, inputs
+    workspace = export()
+    inputs(a)
     if a.workers<1:p.error('workers must be positive')
     if sys.version_info<(3,10):p.error('Full pipeline requires Python 3.10+; benchmark environment is Python 3.12')
     output=a.out.expanduser().resolve()
@@ -49,16 +52,16 @@ def main():
         from priceparcel.final_gate import final_gate
         try:
             check_section_boundaries(a.sources, a.sections)
-            final_gate(a.gold.resolve(),ROOT/'config/dataset.json',a.review_folder,a.review_source,
+            final_gate(a.gold.resolve(),workspace/'config/dataset.json',a.review_folder,a.review_source,
                        a.review_base_gold,a.review_exclusions)
         except (ValueError, KeyError, OSError) as error:
             p.error(str(error))
     sources=a.sources.resolve()
     manifest_hash=hashlib.sha256(sources.read_bytes()).hexdigest()
     output.mkdir(parents=True)
-    code_a=run([sys.executable,'-m','Parcel_A.run_final','--sources',str(sources),'--root',str(ROOT),
+    code_a=run([sys.executable,'-m','Parcel_A.run_final','--sources',str(sources),'--root',str(workspace),
         '--sources-sha256',manifest_hash,'--output-dir',str(output/'a')],ROOT,output/'a.log')
-    code_b=run([sys.executable,'-m','parser_B.batch','--canonical',str(sources),'--archive-root',str(ROOT),
+    code_b=run([sys.executable,'-m','parser_B.batch','--canonical',str(sources),'--archive-root',str(workspace),
         '--split','all','--workers',str(a.workers),'--state',str(output/'b.sqlite3'),
         '--output',str(output/'predictions_b.csv')],ROOT/'experiments/ab_benchmark',output/'b.log',allowed=(0,2))
     from priceparcel.contract import check_contract
@@ -68,7 +71,7 @@ def main():
         '--predictions-a',str(output/'a/predictions_a.csv'),'--predictions-b',str(output/'predictions_b.csv'),
         '--version-a','1.4.4','--version-b','1.2.1','--evaluator',str(ROOT),
         '--gold',str(a.gold.resolve()),'--sections',str(a.sections.resolve()), '--parser-sources', str(sources),
-        '--sources',str(ROOT/'data/sources.csv'),'--dataset',str(ROOT/'config/dataset.json'),
+        '--sources',str(workspace/'data/sources.csv'),'--dataset',str(workspace/'config/dataset.json'),
         '--note','A 1.4.4 / B 1.2.1; real attempts on all 28 sections; B exit 2 denotes explicit partial errors']
     if a.final:
         command.extend(['--final','--review-source',str(a.review_source.resolve()),'--review-folder',str(a.review_folder.resolve())])

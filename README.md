@@ -10,6 +10,9 @@ Python 3.12, macOS или Linux. Из корня репозитория:
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+# Один раз восстановить БД из локальной копии
+python -m priceparcel.store restore local_data/original.zip
+python -m priceparcel.store verify
 python reproduce.py --out ../priceparcel-run --gold reports/category_447/gold_447.csv --sections reports/category_447/sections_447.csv --sources reports/category_447/evaluation_sources_447.csv --benchmarks data/benchmarks.csv --restart data/restart_checks.csv
 python run_app.py --data-dir ../priceparcel-run/dashboard
 # Готовый итоговый расчёт с оговорками
@@ -22,6 +25,37 @@ python run_app.py --data-dir reports/final-evaluation-v1
 python run_app.py --data-dir reports/integrated-current
 python run_app.py --data-dir reports/final-evaluation-v1
 ```
+
+## Локальная SQLite
+
+Git содержит код, правила, инструкции, схему и отчёт. **База и архивы не передаются с Git.** Для сдачи отдельно предоставьте проверяющему файл `local_data/priceparcel.sqlite3` и его SHA-256 по согласованному каналу. Проверьте сумму до подключения. Восстановление не обращается к сайтам. При отсутствии обеих копий запросите одну у координатора.
+
+Если получена готовая база, вместо восстановления из ZIP выполните следующие команды из корня проекта.
+
+```bash
+sha256sum /path/to/priceparcel.sqlite3
+python -m priceparcel.store attach /path/to/priceparcel.sqlite3
+python -m priceparcel.store verify
+python -m priceparcel.store backup local_data/copy.sqlite3
+sha256sum local_data/priceparcel.sqlite3 local_data/copy.sqlite3
+```
+
+Команда `attach` проверяет и копирует локальный файл в новый каталог хранения. Если файл уже лежит по штатному пути, достаточно `verify`. Копирование через SQLite может изменить служебный заголовок, поэтому для каждой копии вычисляйте собственную сумму. В macOS используйте `shasum -a 256`. Восстановление из `original.zip` создаёт новую БД транзакционно. Повторный запуск сверяет существующую базу с тем же архивом без перезаписи. В архив входят исходные файлы и `inventory.json` с размерами, хэшами и найденными в коде ссылками. Вложенный `data/archive_320.zip` содержит только часть данных и для восстановления всей базы недостаточен.
+
+Пути данных ниже и в исторических инструкциях указаны относительно выгрузки `local_data/work/`. Основной сценарий автоматически создаёт её из SQLite. Для ручного просмотра и прямых вызовов парсеров выполните следующие команды.
+
+```bash
+python -m priceparcel.store export
+python -m priceparcel check-contract --kind gold --csv data/gold_standard.csv
+python -m priceparcel check-contract --kind prediction --csv reports/final-evaluation-v1/predictions_a.csv
+python -m priceparcel check-contract --kind prediction --csv reports/final-evaluation-v1/predictions_b.csv
+python scripts/check_category_review.py --out local_data/category-check.json
+python scripts/check_submission.py --root . --spec config/submission_category_447.json --out local_data/submission.json
+```
+
+Для A передавайте `--root local_data/work`, для B указывайте абсолютный путь к той же папке в `--archive-root`. Манифест находится в `local_data/work/reports/category_447/evaluation_sources_447.csv`. Исходные скрипты и правила остались в проекте. Выходы новых запусков храните отдельно, например в `local_data/runs/`. Выгрузка защищена от перезаписи изменённых файлов. Если она изменена, сохраните её под другим именем перед повторным запуском. Для отдельной копии используйте `python -m priceparcel.store export local_data/inspection`.
+
+Полный запуск с проверкой 447 строк приведён в [инструкции](docs/coordinator_final_run.md#профильное-подмножество-447). Описание таблиц и контрольных проверок находится в [справке](docs/sqlite.md).
 
 ## Структура
 
@@ -44,7 +78,7 @@ python run_app.py --data-dir reports/final-evaluation-v1
 
 В эталоне 454 обнаружены семь предложений о навигаторах. Для категории смартфонов и планшетов создан отдельный набор 447. В ранее проверенной двумя участниками выборке осталось 113 профильных строк (25,28%). Исходные формы и проверка подмножества сохранены. Метрики и команды запуска — [оценка категории](reports/category_447/README.md).
 
-В репозитории находится `data/archive_320.zip` с 327 сохранёнными HTML, источниками, сборщиком и исходными свидетельствами. Команды и ограничения сетевого сбора — [сборщик](collector/README.md). Локальный офлайн-тест восстановления проверил 326 хэшей.
+В SQLite сохранён `data/archive_320.zip` с 327 сохранёнными HTML, источниками, сборщиком и исходными свидетельствами. Команды и ограничения сетевого сбора — [сборщик](collector/README.md). Локальный офлайн-тест восстановления проверил 326 хэшей.
 
 ## Результаты
 

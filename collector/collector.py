@@ -7,6 +7,7 @@ import csv
 import json
 import sqlite3
 import time
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -19,7 +20,9 @@ from urllib3.util.retry import Retry
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "staging"
-CONFIG_FILE = PROJECT_ROOT / "config" / "dataset.json"
+sys.path.insert(0, str(PROJECT_ROOT))
+from priceparcel.store import connect, registry
+from contextlib import closing
 STATE_DB = DATA_DIR / "archive_state.sqlite3"
 SOURCES_CSV = DATA_DIR / "sources.csv"
 HTML_DIR = DATA_DIR / "html"
@@ -33,8 +36,8 @@ def now_utc() -> str:
 
 def load_sites() -> tuple[str, list[dict[str, Any]]]:
     """Load and validate the dataset manifest."""
-    with CONFIG_FILE.open("r", encoding="utf-8") as file:
-        dataset = json.load(file)
+    with closing(connect()) as db:
+        dataset = registry(db)
 
     by_site = {s["site_id"]: s for s in dataset["sites"]}
     sites = [

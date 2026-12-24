@@ -1,0 +1,21 @@
+{
+  "category": "Ремонт мобильной цифровой техники: смартфоны и планшеты",
+  "status": "coordinator_accepted_reviewed_sources",
+  "note": "454 confirmed; 114 independently reviewed per coordinator statement. Nine published identities; eight incomplete identities accepted by coordinator, affiliation not excluded. Holdout previously viewed.",
+  "owner_assessment": {
+    "decision": "accept_incomplete_evidence",
+    "reviewed_by": "u01",
+    "accepted_sites": [
+      "aiti_nn",
+      "dilaxy",
+      "gostsc",
+      "pedant",
+      "remont_telefonov_spb",
+      "repairmobile",
+      "tvoy_servis",
+      "usbshop44"
+    ],
+    "statement": "Оставшихся 8 владельцев я проверил, мне они кажутся достаточно достоверными.",
+    "limitations": "Утверждение координатора о достаточности имеющихся сведений. ИНН и юридический исполнитель ряда сайтов отдельно не установлены; взаимная аффилированность не исключена. Указанные candidate-группы являются рабочими допущениями."
+  }
+}

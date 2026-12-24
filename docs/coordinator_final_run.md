@@ -2,7 +2,7 @@
 
 Финальная сдача выполнена: итоговый проект объединён в main (коммит 82ac56f). Ниже сохранён порядок работ и команды.
 
-Эталон 454 и формы 114 уже находятся в data. По сообщению координатора u01 и u02 независимо сверили выборку и подтвердили её. Проверка документов: reports/source_review/review_completion_active.json. Прогон с этими входами находится в reports/reviewed-current и помечен PROVISIONAL.
+После подключения SQLite пути данных относятся к автоматической выгрузке `local_data/work/`. Эталон 454 и формы 114 находятся в её каталоге data. По сообщению координатора u01 и u02 независимо сверили выборку и подтвердили её. Проверка документов: reports/source_review/review_completion_active.json. Прогон с этими входами находится в reports/reviewed-current и помечен PROVISIONAL.
 
 1. Завершить установление девяти владельцев и проверить связи между train и holdout. Сведения и ограничения: reports/coordinator_decisions/owner_followup.md и reports/source_review/readiness_after_owner_followup.json. Не утверждать, что просмотренный holdout был невидимым.
 2. После обоснованного обновления config/dataset.json выполнить финальный прогон в новый каталог:
@@ -30,10 +30,10 @@ python reproduce.py --final --out ../final-category-447 --gold reports/category_
 
 Координатор принял неполные сведения по восьми сайтам. Решение и ограничения: `reports/coordinator_decisions/owner_acceptance.json`, все восемь флагов `ownership_verified` остались false. Итоговая проверка отражает принятие как решение координатора, а не как установленную юридическую идентичность. История просмотра holdout и фильтрации категорий раскрыта в отчёте.
 
-Итоговый прогон находится в `reports/final-evaluation-v1/`. Каталог содержит исходный `errors_catalog_raw.csv`, а `errors_catalog.csv` дополнен 17 привязанными к тем же записям разборами. При новом прогоне обогащение выполняется один раз:
+Итоговый прогон находится в `reports/final-evaluation-v1/`. Каталог содержит исходный `errors_catalog_raw.csv`, а `errors_catalog.csv` дополнен 15 привязанными к тем же записям разборами. При новом прогоне обогащение выполняется один раз:
 
 ```bash
-python scripts/attach_error_analysis.py --evaluation /path/to/final-run/dashboard --analyses reports/category_447/analyzed_errors.csv
+python scripts/attach_error_analysis.py --evaluation /path/to/final-run/dashboard --analyses reports/final-evaluation-v1/analyzed_errors.csv
 python scripts/check_submission.py --root . --spec config/submission_category_447.json --out /tmp/priceparcel-submission-check.json
 python run_app.py --data-dir reports/final-evaluation-v1
 ```

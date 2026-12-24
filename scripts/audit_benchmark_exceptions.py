@@ -7,8 +7,11 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / 'reports/benchmark-a143/evidence.zip'
-OUT = ROOT / 'reports/benchmark-a143/exceptions'
+import sys
+sys.path.insert(0,str(ROOT))
+from priceparcel.store import export
+EVIDENCE = export() / 'reports/benchmark-a143/evidence.zip'
+OUT = ROOT / 'local_data/benchmark-a143/exceptions'
 KEY = ('site_id', 'split', 'url', 'section_name', 'row_order', 'service_name')
 
 

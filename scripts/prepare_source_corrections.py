@@ -1,6 +1,11 @@
 import csv,json,hashlib,copy
 from pathlib import Path
-R=Path(__file__).resolve().parents[1];O=R/'reports/source_review';O.mkdir(exist_ok=True)
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from priceparcel.store import export, LOCAL
+R=export()
+O=LOCAL/'source_review'
+O.mkdir(exist_ok=True)
 if hashlib.sha256((R/'reports/coordinator_delivery/baseline_438.csv').read_bytes()).hexdigest()!='63d7fdef95d488d74c6288021a158353c3e0e66d179f30522e31c9a0577aa422':
  raise ValueError('These source-review decisions apply only to the frozen 438-row input')
 def read(p):return list(csv.DictReader(p.open(encoding='utf-8')))
@@ -66,7 +71,7 @@ sections=read(R/'data/sections.csv')
 for s in sections:
  if s['site_id']=='helpservis':loc=json.loads(s['section_locator']);loc['end']=None;s['section_locator']=json.dumps(loc,ensure_ascii=False)
 write(O/'sections_v2.csv',sections)
-manifest=json.loads((O/'source_manifest.json').read_text());manifest.update({'kind':'model_source_review_not_human_independent_review','original_rows_inspected':len(gold),'candidate_rows':len(expanded),'rows_reopened':len(changes),'added_offers':len(additions),'candidate_sha256':hashlib.sha256((O/'gold_candidate_v2.csv').read_bytes()).hexdigest(),'human_review_forms_modified':False,'original_gold_modified':False,'benchmark_inputs_modified':False,'limitations':['Review sheets display selected DOM text; CSS/JS execution of original remote sites is not evaluated.','Original money values matched visible source; source scope and conditions have findings.','Apple note applicability remains for human confirmation; no unstated default model range inferred.','Six navigator offers and diagnostic context require confirmation of category scope before final acceptance.']})
+manifest=json.loads((R/'reports/source_review/source_manifest.json').read_text());manifest.update({'kind':'model_source_review_not_human_independent_review','original_rows_inspected':len(gold),'candidate_rows':len(expanded),'rows_reopened':len(changes),'added_offers':len(additions),'candidate_sha256':hashlib.sha256((O/'gold_candidate_v2.csv').read_bytes()).hexdigest(),'human_review_forms_modified':False,'original_gold_modified':False,'benchmark_inputs_modified':False,'limitations':['Review sheets display selected DOM text; CSS/JS execution of original remote sites is not evaluated.','Original money values matched visible source; source scope and conditions have findings.','Apple note applicability remains for human confirmation; no unstated default model range inferred.','Six navigator offers and diagnostic context require confirmation of category scope before final acceptance.']})
 for s in manifest['sections']:s['review_status']='source_compared_with_findings' if s['site_id'] in ['tvoy_servis','kompyuternaya_spb','ritmservice','usbshop44','repairmobile','helpservis','dilaxy'] else 'source_compared_no_material_difference_observed'
 (O/'review_receipt.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 print({k:manifest[k] for k in ['original_rows_inspected','candidate_rows','rows_reopened','added_offers']})

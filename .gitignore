@@ -16,3 +16,11 @@ __pycache__/
 /reports/source_review/pages/
 /reports/source_review/candidate/pages/
 /reports/slides*.pdf
+
+/local_data/
+/local_data.bak*/
+/local_data_backup*/
+*.sqlite3-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal

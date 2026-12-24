@@ -8,7 +8,8 @@ from priceparcel.contract import GOLD
 from priceparcel.evaluation import write_csv
 from priceparcel.review_completion import check_review_projection
 
-ROOT = Path(__file__).resolve().parents[1]
+from priceparcel.store import export
+ROOT = export()
 
 
 class ReviewProjectionTests(unittest.TestCase):

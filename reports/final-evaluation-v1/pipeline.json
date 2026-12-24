@@ -1,9 +1,0 @@
-{
-  "mode": "FINAL",
-  "A_exit_code": 0,
-  "B_exit_code": 2,
-  "sources_sha256": "097caaeb778e6440172404175eafb75563db789ea1510675a7ad7a3963d6e9bf",
-  "gold_sha256": "e16a1f0160032b7484d7ca37edbf71bee0af64065a8e6402d4e500aecc2656b9",
-  "sections_sha256": "f6bea23cd3bb5e728cb82ab56491f03d9f55cbea65fc0d4e579423a28ca7697c",
-  "note": "Partial B errors are preserved, not repaired or hidden. Human independence is not asserted."
-}

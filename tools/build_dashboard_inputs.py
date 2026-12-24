@@ -18,8 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_GOLD = ROOT/'data/gold_standard.csv'
-if not DEFAULT_GOLD.is_file():
-    DEFAULT_GOLD = ROOT/'reports/coordinator_delivery/review_source_candidate_438.csv'
+
 DEFAULT_SECTIONS = ROOT/'data/sections.csv'
 
 
@@ -73,6 +72,9 @@ def main():
     p.add_argument('--final', action='store_true')
     p.add_argument('--note', default='', help='короткое пояснение к прогону')
     a = p.parse_args()
+    sys.path.insert(0,str(ROOT))
+    from priceparcel.store import inputs
+    inputs(a)
 
     out = Path(a.out)
     if out.exists():

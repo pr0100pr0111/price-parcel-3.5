@@ -62,8 +62,9 @@ class U05IntegrationTests(unittest.TestCase):
         self.assertFalse((output/'PROVISIONAL.txt').exists())
 
     def test_review_relative_paths_and_snapshot_binding(self):
-        with tempfile.TemporaryDirectory(dir=ROOT.parent) as temp:
-            path=Path(temp);gold=ROOT/'reports/coordinator_delivery/review_source_candidate_438.csv'
+        with tempfile.TemporaryDirectory(dir=ROOT) as temp:
+            from priceparcel.store import export
+            path=Path(temp);gold=export()/'reports/coordinator_delivery/review_source_candidate_438.csv'
             snapshot=path/'nested/snapshot.csv';forms=path/'forms'
             command=[sys.executable,str(ROOT/'tools/review_25.py'),'prepare','--gold',str(gold.relative_to(ROOT)),
                 '--snapshot',str(snapshot.relative_to(ROOT.parent)),'--out',str(forms.relative_to(ROOT.parent))]

@@ -48,6 +48,8 @@ w.add_argument('--source-gold', required=True)
 w.add_argument('--gold', required=True)
 w.add_argument('--out', required=True)
 a = p.parse_args()
+from .store import inputs
+inputs(a)
 final_evidence = None
 if a.command == 'check-review-completion':
     from .review_completion import check_review_completion

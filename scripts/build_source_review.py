@@ -3,11 +3,16 @@ import argparse,csv,html,json,hashlib,copy
 from pathlib import Path
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0,str(ROOT))
+from priceparcel.store import export, inputs, LOCAL
+ROOT = export()
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--gold',type=Path,default=ROOT/'reports/coordinator_delivery/baseline_438.csv')
 p.add_argument('--sources',type=Path,default=ROOT/'handover/u03_coordinator/evaluation_sources.csv')
-p.add_argument('--out',type=Path,default=ROOT/'reports/source_review')
+p.add_argument('--out',type=Path,default=LOCAL/'source_review')
 a=p.parse_args()
+inputs(a)
 OUT=a.out/'pages'
 OUT.mkdir(parents=True,exist_ok=True)
 sources=list(csv.DictReader(a.sources.open(encoding='utf-8')))

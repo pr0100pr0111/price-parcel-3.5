@@ -20,6 +20,10 @@ def main():
     parser.add_argument('--evaluation', required=True, type=Path)
     parser.add_argument('--analyses', required=True, type=Path)
     args = parser.parse_args()
+    import sys
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+    from priceparcel.store import inputs
+    inputs(args)
     folder = args.evaluation
     source = folder / 'errors_catalog.csv'
     raw = folder / 'errors_catalog_raw.csv'
