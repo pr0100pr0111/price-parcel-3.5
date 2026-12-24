@@ -26,7 +26,7 @@
     },
     "report_md": {
       "path": "reports/final_report.md",
-      "sha256": "a8c22c5efb6b7285c602f3d71741fe8aae41c35cf98d46a0ad11d50e7aa864df"
+      "sha256": "a18d7036194103b617d6d7c9a979a1d6113015c764992583faec1c95d1c964d1"
     },
     "report_pdf": {
       "path": "Price_Parcel_отчет.pdf",
@@ -40,20 +40,20 @@
   "category_offer_count": 447,
   "reviewed_category_count": 113,
   "methods": "A1.4.4/B1.2.1",
-  "core_tests": 67,
-  "A_tests": 71,
+  "core_tests": 63,
+  "A_tests": 72,
   "B_tests": 4,
   "dashboard_smoke": 4,
   "category_dashboard_test": true,
   "collector_offline_restart_pages": 326,
   "formal_final_ready": true,
   "remaining": [
-    "Независимая разметка новых сайтов и проверка владельцев",
-    "Исправление оставшихся нарушений контракта и пустых разделов экспериментальных версий"
+    "Независимая разметка новых сайтов и проверка владельцев"
   ],
   "slides_pushed": false,
   "formal_final_projection_supported": true,
   "owner_identity_unverified": 8,
   "owner_assessment": "Неполные сведения приняты координатором; юридическая идентификация и отсутствие связей не доказаны.",
-  "holdout_limitation": "Ранее просматривался; результат ретроспективный."
+  "holdout_limitation": "Ранее просматривался; результат ретроспективный.",
+  "cleanup_note": "Экспериментальные версии удалены. Повторно проверены основной код и данные. PDF отчёта и слайды не пересоздавались, их сохранённые хэши относятся к прежним внешним файлам."
 }

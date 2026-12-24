@@ -1,6 +1,0 @@
-User-Agent: *
-Disallow: /stats/
-Disallow: /bitrix/
-Disallow: /*?*
-Host: www.iskraservice.ru
-Sitemap: https://www.iskraservice.ru/sitemap.xml
