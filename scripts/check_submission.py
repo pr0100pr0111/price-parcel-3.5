@@ -8,7 +8,7 @@ from priceparcel.submission import verify_submission
 
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--root',required=True,type=Path)
-p.add_argument('--spec',default='config/submission_files.json',type=Path)
+p.add_argument('--spec',default='config/submission_category_447.json',type=Path)
 p.add_argument('--out',required=True,type=Path)
 a=p.parse_args()
 if a.out.exists():p.error('Choose a new report path')

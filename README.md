@@ -50,7 +50,7 @@ python -m priceparcel check-contract --kind gold --csv data/gold_standard.csv
 python -m priceparcel check-contract --kind prediction --csv reports/final-evaluation-v1/predictions_a.csv
 python -m priceparcel check-contract --kind prediction --csv reports/final-evaluation-v1/predictions_b.csv
 python scripts/check_category_review.py --out local_data/category-check.json
-python scripts/check_submission.py --root . --spec config/submission_category_447.json --out local_data/submission.json
+python scripts/check_submission.py --root . --out local_data/submission.json
 ```
 
 Для A передавайте `--root local_data/work`, для B указывайте абсолютный путь к той же папке в `--archive-root`. Манифест находится в `local_data/work/reports/category_447/evaluation_sources_447.csv`. Исходные скрипты и правила остались в проекте. Выходы новых запусков храните отдельно, например в `local_data/runs/`. Выгрузка защищена от перезаписи изменённых файлов. Если она изменена, сохраните её под другим именем перед повторным запуском. Для отдельной копии используйте `python -m priceparcel.store export local_data/inspection`.
