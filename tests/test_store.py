@@ -1,5 +1,6 @@
 """Integration checks against the delivered snapshot, without generating evidence."""
 from contextlib import closing
+import csv
 import hashlib
 from pathlib import Path
 import tempfile
@@ -18,10 +19,21 @@ class SnapshotTests(unittest.TestCase):
             self.assertEqual(len(paths.keys() - screening), 160)
             if screening.intersection(paths):
                 self.assertTrue(screening.issubset(paths))
-                self.assertEqual(db.execute(
-                    "SELECT records FROM artifacts WHERE path=?",
-                    ('data/pilot/screening/docs/templates/sources_template.csv',)
-                ).fetchone(), (14,))
+
+                def read_rows(path):
+                    with (out / path).open(encoding="utf-8-sig", newline="") as stream:
+                        return list(csv.DictReader(stream))
+
+                rows = read_rows("data/pilot/screening/docs/templates/sources_template.csv")
+                self.assertIn(len(rows), (14, 22))  # Earlier snapshots have only the pilot.
+                journal = {row["url"] for row in rows}
+                self.assertEqual(len(journal), len(rows))
+                if len(rows) == 22:
+                    final = {r["url"]: r["split"] for r in read_rows("data/sources.csv")}
+                    self.assertEqual(journal, set(final) | {"https://quantumservice.ru/pricelist"})
+                    if "split" in rows[0]:
+                        for row in rows:
+                            self.assertEqual(row["split"], final.get(row["url"], ""), row["url"])
             for path, sha in paths.items():
                 self.assertEqual(hashlib.sha256((out/path).read_bytes()).hexdigest(), sha, path)
             file = out/'data/gold_standard.csv'
