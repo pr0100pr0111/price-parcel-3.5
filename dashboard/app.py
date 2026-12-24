@@ -161,7 +161,17 @@ STATE_TEXT = {
 }
 
 st.title("Дашборд кейса 05: сравнение и анализ работы двух парсеров на одних данных")
-st.markdown("<style>h1 { color: #FC3F1D; }</style>", unsafe_allow_html=True)
+st.markdown(
+    """
+    <style>
+    #MainMenu {visibility: hidden;}
+    [data-testid="stToolbar"] {visibility: hidden;}
+    header[data-testid="stHeader"] {background: transparent;}
+    h1 { color: #FC3F1D; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 try:
     shown = FOLDER.relative_to(ROOT)
 except ValueError:
@@ -269,7 +279,7 @@ else:
         },
         index=["Точность", "Полнота", "Полные строки"],
     )
-    st.bar_chart(chart, color=CHART_COLORS)
+    st.bar_chart(chart, color=CHART_COLORS, x_label="Метрика", y_label="Процент")
     st.caption("Точность и полнота — в процентах; «полные строки» — доля строк, где совпали все поля.")
     if a is not None and b is not None:
         left, right = st.columns(2)
@@ -300,13 +310,35 @@ with tab_compare:
         "и при этом бесполезным: если он молчит на новых сайтах, точность не спасает."
     )
 
+    st.markdown("**Что происходит внутри**")
+    inside_a, inside_b = st.columns(2)
+    with inside_a:
+        st.markdown(
+            "**A · regex**\n\n"
+            "- BeautifulSoup разбирает HTML на таблицы, блоки и строки.\n"
+            "- Зачёркнутые старые цены отбрасываются; заголовки и сноски собираются отдельно.\n"
+            "- Цены и типы ищутся шаблонами по тексту: «от», «до», диапазон, «бесплатно», «по запросу».\n"
+            "- Нормализация приводит валюту, единицы, варианты и условия к общему виду.\n"
+            "- Не зависит от CSS-классов и конкретной таблицы — поэтому хорошо находит новые сайты, "
+            "но иногда цепляет лишнее."
+        )
+    with inside_b:
+        st.markdown(
+            "**B · HTML**\n\n"
+            "- BeautifulSoup и CSS-селектор локатора находят нужную таблицу или блок.\n"
+            "- Строки превращаются в поля по заголовкам; для части нестандартных блоков есть отдельные селекторы под сайт.\n"
+            "- Дальше — та же нормализация цен, вариантов и условий.\n"
+            "- Если таблица или селектор не совпал с вёрсткой, B возвращает 0 строк или ошибку страницы.\n"
+            "- Поэтому B силён на знакомых шаблонах, но не покрывает новые сайты."
+        )
+
     if sites_split.empty:
         st.info("Нет данных по сайтам.")
     else:
         site_chart = sites_split.pivot(index="site_id", columns="method", values="recall")
         site_chart = site_chart.rename(columns=METHOD_LABEL).fillna(0.0) * 100
         st.write("**Полнота по сайтам, %**")
-        st.bar_chart(site_chart, color=CHART_COLORS)
+        st.bar_chart(site_chart, color=CHART_COLORS, x_label="Сайт", y_label="Полнота, %")
         st.caption("Столбик — доля эталонных строк, которую парсер нашёл на сайте. 0% значит, что он не нашёл там ни одной строки.")
 
         site_rows = []
@@ -344,7 +376,7 @@ with tab_compare:
                 "B": float(b[column]) * 100,
             })
         st.write("**Полнота по полям, %**")
-        st.bar_chart(pd.DataFrame(field_rows).set_index("Поле"), color=CHART_COLORS)
+        st.bar_chart(pd.DataFrame(field_rows).set_index("Поле"), color=CHART_COLORS, x_label="Поле", y_label="Полнота, %")
         st.caption("Какую долю эталонных значений поля парсер нашёл. Например, 100% по «Сумме» — суммы найдены во всех эталонных строках.")
 
 with tab_errors:
@@ -371,7 +403,7 @@ with tab_errors:
                 .rename(columns=METHOD_LABEL)
             )
             st.write("**Ошибки по типам**")
-            st.bar_chart(error_chart, color=CHART_COLORS)
+            st.bar_chart(error_chart, color=CHART_COLORS, x_label="Тип ошибки", y_label="Ошибок")
             st.caption("Одна запись — одна ошибка каталога: пропуск строки, лишняя строка или неверный набор полей. Сравнивай типы, а не только общее число.")
 
             counts = split_errors.groupby("method").size()
@@ -395,10 +427,17 @@ with tab_speed:
             axis=1,
         )
         speed_order = ["A, 1 процесс", "A, 2 процесса", "B, 1 процесс", "B, 2 процесса"]
+        st.markdown("**Как мерили**")
+        st.markdown(
+            f"- {int(bench['volume_pages'].max())} реальных разделов с {benchmark_site_count() or '—'} сайтов; "
+            "объёмы 40 / 80 / 160 / 320; 1 и 2 процесса; 3 повтора.\n"
+            "- Время включает запуск, чтение и хэширование HTML, извлечение, checkpoint и запись CSV. "
+            "Память — пик RSS, суммарно по процессам."
+        )
         st.write("**Время работы, секунды**")
         time_chart = bench.pivot_table(index="volume_pages", columns="Подпись", values="seconds", aggfunc="mean")
         time_chart = time_chart[[c for c in speed_order if c in time_chart.columns]]
-        st.line_chart(time_chart, color=[SPEED_COLORS[c] for c in time_chart.columns])
+        st.line_chart(time_chart, color=[SPEED_COLORS[c] for c in time_chart.columns], x_label="Разделов", y_label="Секунды")
         st.caption("Точка — медиана трёх повторов; ниже — быстрее. Для каждого парсера две линии: 1 и 2 процесса.")
 
         memory_column = "peak_rss_mib" if "peak_rss_mib" in bench.columns else "peak_ram_mb"
@@ -406,7 +445,7 @@ with tab_speed:
             st.write("**Память, МиБ**")
             memory_chart = bench.pivot_table(index="volume_pages", columns="Подпись", values=memory_column, aggfunc="mean")
             memory_chart = memory_chart[[c for c in speed_order if c in memory_chart.columns]]
-            st.line_chart(memory_chart, color=[SPEED_COLORS[c] for c in memory_chart.columns])
+            st.line_chart(memory_chart, color=[SPEED_COLORS[c] for c in memory_chart.columns], x_label="Разделов", y_label="МиБ")
             st.caption("Пик RSS: сумма по процессам. Два процесса обрабатывают быстрее, но занимают больше памяти.")
 
         max_volume = int(bench["volume_pages"].max())
@@ -438,13 +477,25 @@ with tab_speed:
             b1 = final_bench[(final_bench["method"].astype(str) == "html") & (final_bench["workers"] == 1)]
             b2 = final_bench[(final_bench["method"].astype(str) == "html") & (final_bench["workers"] == 2)]
             if not a1.empty and not b1.empty and not a2.empty and not b2.empty:
-                st.markdown(
+                speed_a = a1.iloc[0]["seconds"] / a2.iloc[0]["seconds"]
+                speed_b = b1.iloc[0]["seconds"] / b2.iloc[0]["seconds"]
+                rows_a = int(a1.iloc[0]["rows"]) if "rows" in final_bench.columns else "—"
+                rows_b = int(b1.iloc[0]["rows"]) if "rows" in final_bench.columns else "—"
+                summary = (
                     f"На {max_volume} разделах A быстрее: {a1.iloc[0]['seconds']:.1f} против {b1.iloc[0]['seconds']:.1f} с "
                     f"в одном процессе и {a2.iloc[0]['seconds']:.1f} против {b2.iloc[0]['seconds']:.1f} с в двух. "
+                    f"Второй процесс ускоряет A в {speed_a:.2f} раза, B — в {speed_b:.2f}. "
+                    f"A выдал {rows_a} строк, B — {rows_b}. "
                     f"Цену удалось извлечь на {int(a1.iloc[0]['pages_with_prices'])} разделах A и "
                     f"{int(b1.iloc[0]['pages_with_prices'])} разделах B. "
                     f"У B: ошибок — {int(b1.iloc[0]['errors'])}, пустых разделов — {int(b1.iloc[0]['empty_pages'])}."
                 )
+                if "peak_rss_mib" in final_bench.columns:
+                    summary += (
+                        f" Пик памяти: A — {a1.iloc[0]['peak_rss_mib']:.0f} → {a2.iloc[0]['peak_rss_mib']:.0f} МиБ, "
+                        f"B — {b1.iloc[0]['peak_rss_mib']:.0f} → {b2.iloc[0]['peak_rss_mib']:.0f} МиБ."
+                    )
+                st.markdown(summary)
 
         if not restarts.empty and "identical" in restarts.columns:
             st.write("**Остановка и возобновление**")
