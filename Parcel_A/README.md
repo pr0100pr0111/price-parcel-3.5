@@ -11,10 +11,10 @@ patterns.json — шаблоны; parcel.py — извлечение; html_reade
 ```bash
 python -m pip install -r Parcel_A/requirements.txt
 python -m unittest discover -s Parcel_A -q
-python -m Parcel_A.run_final --sources handover/u03_coordinator/evaluation_sources.csv --root . --sources-sha256 46c90681aca29bbbc17c8a14630532f24ce571bc308994039dc8d1d3a8c733f6 --output-dir /path/to/new-a-quality
+python -m Parcel_A.run_final --sources local_data/work/handover/u03_coordinator/evaluation_sources.csv --root local_data/work --sources-sha256 46c90681aca29bbbc17c8a14630532f24ce571bc308994039dc8d1d3a8c733f6 --output-dir /path/to/new-a-quality
 ```
 
-Корень . содержит только необходимые оценочные HTML в data/html. Большой архив остаётся отдельным проверяемым пакетом. При ошибке страницы обработка продолжается, повтор с --resume дозаполняет пропуски; старые checkpoint для другого кода/HTML/локатора не принимаются. Смена путей может потребовать нового выходного каталога. Один output — один процесс.
+Оценочные HTML находятся в `local_data/work/data/html/`. Большой архив остаётся отдельным проверяемым пакетом. При ошибке страницы обработка продолжается, повтор с --resume дозаполняет пропуски; старые checkpoint для другого кода/HTML/локатора не принимаются. Смена путей может потребовать нового выходного каталога. Один output — один процесс.
 
 Метрики качества считает priceparcel, а не парсер. Независимая сверка людей и доказательства владельцев не подтверждаются кодом.
 

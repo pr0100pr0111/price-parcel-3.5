@@ -55,7 +55,17 @@ python scripts/check_submission.py --root . --spec config/submission_category_44
 
 Для A передавайте `--root local_data/work`, для B указывайте абсолютный путь к той же папке в `--archive-root`. Манифест находится в `local_data/work/reports/category_447/evaluation_sources_447.csv`. Исходные скрипты и правила остались в проекте. Выходы новых запусков храните отдельно, например в `local_data/runs/`. Выгрузка защищена от перезаписи изменённых файлов. Если она изменена, сохраните её под другим именем перед повторным запуском. Для отдельной копии используйте `python -m priceparcel.store export local_data/inspection`.
 
-Полный запуск с проверкой 447 строк приведён в [инструкции](docs/coordinator_final_run.md#профильное-подмножество-447). Описание таблиц и контрольных проверок находится в [справке](docs/sqlite.md).
+## Финальный запуск
+
+После подключения SQLite выберите новый каталог для результата. Команды проверяют отбор 447 предложений, запускают оба метода и добавляют 15 разборов только при совпадении записей ошибок. Исходный каталог ошибок сохраняется отдельно.
+
+```bash
+python reproduce.py --final --out local_data/final-category-447 --gold reports/category_447/gold_447.csv --sections reports/category_447/sections_447.csv --sources reports/category_447/evaluation_sources_447.csv --review-source data/review-source-v1.csv --review-folder data/review-final-v1 --review-base-gold data/gold_standard.csv --review-exclusions reports/category_447/excluded_navigator_offers.csv --benchmarks data/benchmarks.csv --restart data/restart_checks.csv
+python scripts/attach_error_analysis.py --evaluation local_data/final-category-447/dashboard --analyses reports/final-evaluation-v1/analyzed_errors.csv
+python run_app.py --data-dir local_data/final-category-447/dashboard
+```
+
+См. [структуру SQLite и восстановление очереди](docs/sqlite.md), [методику оценки и сверку](docs/evaluation.md) и [правила разметки](docs/labeling_guide.md).
 
 ## Структура
 
@@ -71,12 +81,12 @@ python scripts/check_submission.py --root . --spec config/submission_category_44
 | `reports/integrated-current/`, `reports/reviewed-current/` | Исторические предварительные оценки 438 и 454 |
 | `reports/source_review/` | История исправлений эталона и разбор 18 ошибок |
 | `reports/benchmark-a143/` | 48 нагрузочных запусков и доказательства перезапуска |
-| `handover/` | Зафиксированные версии и воспроизведение полного архива |
+| `local_data/work/handover/` | Очередь, манифесты и проверки передач из SQLite |
 | `dashboard/`, `tools/`, `scripts/`, `tests/` | Интерфейс, сборка результатов и проверки |
 
 ## Профильная оценка
 
-В эталоне 454 обнаружены семь предложений о навигаторах. Для категории смартфонов и планшетов создан отдельный набор 447. В ранее проверенной двумя участниками выборке осталось 113 профильных строк (25,28%). Исходные формы и проверка подмножества сохранены. Метрики и команды запуска — [оценка категории](docs/coordinator_final_run.md#профильное-подмножество-447).
+В эталоне 454 обнаружены семь предложений о навигаторах. Для категории смартфонов и планшетов создан отдельный набор 447. В ранее проверенной двумя участниками выборке осталось 113 профильных строк (25,28%). Исходные формы и проверка подмножества сохранены. Метрики и команды запуска — [оценка категории](#финальный-запуск).
 
 В SQLite сохранён `data/archive_320.zip` с 327 сохранёнными HTML, источниками, сборщиком и исходными свидетельствами. Команды и ограничения сетевого сбора — [сборщик](collector/README.md). Локальный офлайн-тест восстановления проверил 326 хэшей.
 
@@ -98,7 +108,7 @@ python -m priceparcel check-contract --kind gold --csv data/gold_standard.csv
 
 ## Сдача
 
-Текущий статус, обязательные документы и команды финального запуска: [чеклист](docs/submission_checklist.md), [финальный запуск](docs/coordinator_final_run.md), [протокол сверки](docs/final_review_protocol.md). Презентация передаётся отдельно. Итоговый проект объединён в main (коммит 82ac56f). Старые этапы и результаты доступны в истории Git до коммита `8021127`.
+К открытому PR приложите код, зависимости, данные со ссылками на источники, эталон, результаты, [отчёт](reports/final_report.md), слайды и дашборд или ссылку на него. Передайте базу и SHA-256 отдельно. В описании укажите вопрос исследования, проверку качества, результаты и ограничения. По условиям кейса ревьюер — `biqiboqi` с правом записи, слияние выполняется после одобрения.
 
 ## Вклад команды
 

@@ -13,7 +13,15 @@ class SnapshotTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, closing(connect()) as db:
             out = export(Path(tmp))
             paths = dict(db.execute('SELECT path,sha256 FROM artifacts WHERE parent IS NULL'))
-            self.assertEqual(len(paths), 160)
+            screening = {'data/pilot/screening/docs/sources.md',
+                         'data/pilot/screening/docs/templates/sources_template.csv'}
+            self.assertEqual(len(paths.keys() - screening), 160)
+            if screening.intersection(paths):
+                self.assertTrue(screening.issubset(paths))
+                self.assertEqual(db.execute(
+                    "SELECT records FROM artifacts WHERE path=?",
+                    ('data/pilot/screening/docs/templates/sources_template.csv',)
+                ).fetchone(), (14,))
             for path, sha in paths.items():
                 self.assertEqual(hashlib.sha256((out/path).read_bytes()).hexdigest(), sha, path)
             file = out/'data/gold_standard.csv'

@@ -13,7 +13,7 @@
 Создать окружение Python 3.12 и установить requirements.txt этого каталога. Затем, находясь в experiments/ab_benchmark, подставить абсолютные пути:
 
 ```bash
-python -m parser_B.final_verify --archive-root ARCHIVE_ROOT --inputs-lock COORD_ROOT/handover/u02_order_fix/coordinator_inputs.json --reference-queue COORD_ROOT/handover/u02_order_fix/coordinator_benchmark_queue.csv --a-snapshot COORD_ROOT --output NEW_RUN/freeze.json
+python -m parser_B.final_verify --archive-root ARCHIVE_ROOT --inputs-lock COORD_ROOT/local_data/work/handover/u02_order_fix/coordinator_inputs.json --reference-queue COORD_ROOT/local_data/work/handover/u02_order_fix/coordinator_benchmark_queue.csv --a-snapshot COORD_ROOT --output NEW_RUN/freeze.json
 python -m parser_B.final_benchmark --archive-root ARCHIVE_ROOT --sources ARCHIVE_ROOT/data/benchmark_sources.csv --a-snapshot COORD_ROOT --freeze NEW_RUN/freeze.json --repeats 3 --out NEW_RUN/results
 ```
 
