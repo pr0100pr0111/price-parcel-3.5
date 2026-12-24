@@ -160,7 +160,7 @@ STATE_TEXT = {
     "unverified": "нет манифеста",
 }
 
-st.title("Кейс 05: A и B — два парсера на одних данных")
+st.title("Дашборд кейса 05: сравнение и анализ работы двух парсеров на одних данных")
 st.markdown("<style>h1 { color: #FC3F1D; }</style>", unsafe_allow_html=True)
 try:
     shown = FOLDER.relative_to(ROOT)
@@ -381,35 +381,6 @@ with tab_errors:
             for method in ordered_methods:
                 parts.append(f"{method_name(method)} — {int(counts[method])} (пропущено строк: {int(missed.get(method, 0))})")
             st.caption("На этой выборке ошибок: " + "; ".join(parts) + ".")
-
-            choice_method = st.selectbox(
-                "Метод",
-                [m for m in ("regex", "html") if m in set(split_errors["method"].astype(str))],
-                format_func=method_name,
-            )
-            type_options = ["Все"] + sorted(split_errors["error_type"].dropna().astype(str).unique())
-            choice_type = st.selectbox("Тип ошибки", type_options)
-            detail = split_errors[split_errors["method"].astype(str) == choice_method]
-            if choice_type != "Все":
-                detail = detail[detail["error_type"].astype(str) == choice_type]
-            wanted = [c for c in ["site_id", "row_order", "error_type", "raw_text", "root_cause",
-                                  "import_impact", "review_status"] if c in detail.columns]
-            detail_view = detail[wanted].rename(columns={
-                "site_id": "Сайт",
-                "row_order": "Строка",
-                "error_type": "Тип ошибки",
-                "raw_text": "Текст из HTML",
-                "root_cause": "Причина",
-                "import_impact": "Что будет при импорте",
-                "review_status": "Разбор",
-            })
-            if "Разбор" in detail_view.columns:
-                detail_view["Разбор"] = detail_view["Разбор"].map({
-                    "source_analyzed": "разобрано",
-                    "pending": "ещё не разобрано",
-                }).fillna(detail_view["Разбор"])
-            st.dataframe(detail_view, width="stretch", hide_index=True)
-            st.caption("«Причина» и «Что будет при импорте» заполнены только у разобранных записей; остальные — из автоматического каталога.")
 
 with tab_speed:
     if benchmarks.empty:
