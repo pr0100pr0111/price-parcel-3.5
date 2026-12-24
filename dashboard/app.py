@@ -141,6 +141,25 @@ benchmarks = load_csv(FOLDER, "benchmarks.csv")
 restarts = load_csv(FOLDER, "restart_checks.csv")
 archive = load_archive()
 
+
+def benchmark_at_max(method, workers, column):
+    if benchmarks.empty or not {"volume_pages", "method", "workers", column} <= set(benchmarks.columns):
+        return None
+    rows = benchmarks[
+        (benchmarks["method"].astype(str) == method)
+        & (benchmarks["workers"] == workers)
+    ]
+    if rows.empty:
+        return None
+    return rows.loc[rows["volume_pages"].idxmax(), column]
+
+
+max_bench_volume = (
+    int(benchmarks["volume_pages"].max())
+    if not benchmarks.empty and "volume_pages" in benchmarks.columns
+    else None
+)
+
 if summary.empty and by_site.empty and errors.empty and not manifest:
     state = "empty"
 elif "eval-v" in FOLDER.name:
@@ -293,11 +312,20 @@ else:
             )
         with right:
             st.markdown("**B · HTML**")
+            b_extra = ""
+            if max_bench_volume is not None:
+                b_errors = benchmark_at_max("html", 1, "errors")
+                b_empty = benchmark_at_max("html", 1, "empty_pages")
+                if b_errors is not None and b_empty is not None:
+                    b_extra = (
+                        f"\n- Минус: на {max_bench_volume} разделах ошибок — {int(b_errors)}, "
+                        f"пустых разделов — {int(b_empty)}."
+                    )
             st.markdown(
                 f"- Плюс: точность {pct(b['precision'])} на том, что он нашёл.\n"
                 f"- Плюс: на знакомой структуре строки совпадают полностью.\n"
-                f"- Минус: полнота {pct(b['recall'])} — пропускает новые шаблоны.\n"
-                f"- Минус: на 320 разделах ошибок — 132, пустых разделов — 52."
+                f"- Минус: полнота {pct(b['recall'])} — пропускает новые шаблоны."
+                f"{b_extra}"
             )
 
 tab_compare, tab_errors, tab_speed, tab_required = st.tabs(
@@ -414,6 +442,44 @@ with tab_errors:
                 parts.append(f"{method_name(method)} — {int(counts[method])} (пропущено строк: {int(missed.get(method, 0))})")
             st.caption("На этой выборке ошибок: " + "; ".join(parts) + ".")
 
+            st.write("**Реальные ошибки**")
+            st.caption("Это фактические записи из errors_catalog.csv, а не примеры и не агрегаты. Одна запись — одна ошибка парсера.")
+            method_options = ["Все"] + [m for m in ("regex", "html") if m in set(split_errors["method"].astype(str))]
+            choice_method = st.selectbox(
+                "Парсер",
+                method_options,
+                format_func=lambda m: "Все" if m == "Все" else method_name(m),
+            )
+            type_options = ["Все"] + sorted(split_errors["error_type"].dropna().astype(str).unique())
+            choice_type = st.selectbox("Тип ошибки", type_options)
+            detail = split_errors.copy()
+            if choice_method != "Все":
+                detail = detail[detail["method"].astype(str) == choice_method]
+            if choice_type != "Все":
+                detail = detail[detail["error_type"].astype(str) == choice_type]
+            wanted = [c for c in ["site_id", "row_order", "error_type", "raw_text", "root_cause",
+                                  "import_impact", "review_status"] if c in detail.columns]
+            detail_view = detail[wanted].rename(columns={
+                "site_id": "Сайт",
+                "row_order": "Строка",
+                "error_type": "Тип ошибки",
+                "raw_text": "Текст из HTML",
+                "root_cause": "Причина",
+                "import_impact": "Что будет при импорте",
+                "review_status": "Разбор",
+            })
+            if "Разбор" in detail_view.columns:
+                detail_view["Разбор"] = detail_view["Разбор"].map({
+                    "source_analyzed": "разобрано",
+                    "pending": "ещё не разобрано",
+                    "reviewed": "проверено",
+                }).fillna(detail_view["Разбор"])
+            st.dataframe(detail_view, width="stretch", hide_index=True)
+            st.caption(
+                f"Показано {len(detail_view)} из {len(split_errors)} ошибок этой выборки. "
+                "«Причина» и «Что будет при импорте» заполнены у разобранных записей."
+            )
+
 with tab_speed:
     if benchmarks.empty:
         st.info("Нет данных: benchmarks.csv")
@@ -428,9 +494,12 @@ with tab_speed:
         )
         speed_order = ["A, 1 процесс", "A, 2 процесса", "B, 1 процесс", "B, 2 процесса"]
         st.markdown("**Как мерили**")
+        bench_volumes = " / ".join(str(int(v)) for v in sorted(bench["volume_pages"].unique()))
+        bench_workers = " и ".join(str(int(v)) for v in sorted(bench["workers"].unique()))
+        bench_repeats = int(bench["repeats"].max()) if "repeats" in bench.columns else "—"
         st.markdown(
             f"- {int(bench['volume_pages'].max())} реальных разделов с {benchmark_site_count() or '—'} сайтов; "
-            "объёмы 40 / 80 / 160 / 320; 1 и 2 процесса; 3 повтора.\n"
+            f"объёмы {bench_volumes}; процессов: {bench_workers}; повторов: {bench_repeats}.\n"
             "- Время включает запуск, чтение и хэширование HTML, извлечение, checkpoint и запись CSV. "
             "Память — пик RSS, суммарно по процессам."
         )
@@ -555,4 +624,8 @@ with tab_required:
     ]
     st.markdown("**Что требовалось по кейсу — и что получилось**")
     st.dataframe(pd.DataFrame(requirements, columns=["Что проверяем", "Результат"]), width="stretch", hide_index=True)
-    st.caption("Эталон — ручная разметка, с которой сравниваются парсеры; сверка 25% — сколько эталонных строк независимо проверили два участника; Big Data — нагрузочный прогон на 320 разделах с повторами.")
+    st.caption(
+        f"Эталон — ручная разметка, с которой сравниваются парсеры; сверка 25% — сколько эталонных строк независимо проверили два участника; "
+        f"Big Data — нагрузочный прогон на {max_bench_volume or '—'} разделах с повторами."
+    )
+    st.caption(f"Источник: {shown}; метрики — metrics_summary.csv / metrics_by_site.csv, ошибки — errors_catalog.csv.")
