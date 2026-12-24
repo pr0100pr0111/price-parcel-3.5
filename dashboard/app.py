@@ -138,7 +138,7 @@ manifest = {}
 manifest_path = FOLDER / "evaluation_manifest.json"
 if manifest_path.exists():
     try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8")) or {}
     except Exception:
         pass
 gold = load_csv(FOLDER, "gold_standard.csv")
@@ -506,7 +506,7 @@ with tab_speed:
                 "Смысл: остановить обработку и продолжить с сохранённого места — результат должен совпасть с непрерывным запуском."
             )
 with tab_required:
-    review = manifest.get("final_evidence", {}).get("independent_review", {})
+    review = (manifest.get("final_evidence") or {}).get("independent_review") or {}
     archive_pages = int(archive["downloaded"].sum()) if not archive.empty and "downloaded" in archive.columns else None
     archive_sections = int(archive["selected"].sum()) if not archive.empty and "selected" in archive.columns else None
     archive_sites = archive["site_id"].nunique() if not archive.empty and "site_id" in archive.columns else None
