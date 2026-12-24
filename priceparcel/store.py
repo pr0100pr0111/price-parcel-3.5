@@ -81,7 +81,7 @@ def parse(path, raw):
     return [], (json.loads(line) for line in raw.splitlines() if line.strip())
 
 
-def insert_rows(db, aid, path, raw, sections):
+def insert_rows(db, aid, path, raw, sections, offer_ids):
     headers, rows = parse(path, raw)
     table = destination(path, headers)
     columns = [c[1] for c in db.execute(f'PRAGMA table_info({table})')]
@@ -97,8 +97,20 @@ def insert_rows(db, aid, path, raw, sections):
             values['locator'] = row.get('section_locator')
             if table == 'offers':
                 values['row_key'] = row_key(row)
-        db.execute(statement, [values.get(c) for c in columns])
-    db.execute('UPDATE artifacts SET records=?,headers=? WHERE id=?', (n,json.dumps(headers),aid))
+        if table == 'offers':
+            # Only identical complete rows share storage. Keep every occurrence.
+            fields = values['fields']
+            if fields not in offer_ids:
+                offer_ids[fields] = db.execute(
+                    '''INSERT INTO offer_values VALUES(
+                       NULL,:section,:row_key,:row_order,:service_name,:price_type,
+                       :amount,:amount_max,:condition,:parser_version,:fields)''',
+                    {c: values.get(c) for c in columns}
+                ).lastrowid
+            db.execute('INSERT INTO offer_positions VALUES(?,?,?)', (aid,n,offer_ids[fields]))
+        else:
+            db.execute(statement, [values.get(c) for c in columns])
+    db.execute('UPDATE artifact_paths SET records=?,headers=? WHERE id=?', (n,json.dumps(headers),aid))
 
 
 def entries(bundle):
@@ -114,10 +126,13 @@ def entries(bundle):
 
 
 def populate(db, bundle):
-    ids, sections = {}, {}
+    ids, sections, offer_ids = {}, {}, {}
     for path, raw, parent in entries(bundle):
-        aid = db.execute('INSERT INTO artifacts(path,version,parent,sha256,content) VALUES(?,?,?,?,?)',
-                         (path,str(Path(path).parent),ids.get(parent),digest(raw),raw)).lastrowid
+        sha = digest(raw)
+        db.execute('INSERT INTO file_contents VALUES(?,?) ON CONFLICT(sha256) DO NOTHING',
+                   (sha,raw))
+        aid = db.execute('INSERT INTO artifact_paths(path,version,parent,sha256) VALUES(?,?,?,?)',
+                         (path,str(Path(path).parent),ids.get(parent),sha)).lastrowid
         ids[path] = aid
         if path == CONFIG:
             import_registry(db, raw)
@@ -128,7 +143,7 @@ def populate(db, bundle):
                                 (ids[BASE],key)).fetchone()
                 db.execute('INSERT INTO sample VALUES(?,?,?,?)',(key,aid,ids[BASE],n))
         elif path.endswith(('.csv','.jsonl')):
-            insert_rows(db, aid, path, raw, sections)
+            insert_rows(db, aid, path, raw, sections, offer_ids)
 
 
 def csv_bytes(db, aid, path, raw, headers):

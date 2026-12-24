@@ -2,11 +2,37 @@
 from contextlib import closing
 import csv
 import hashlib
+import io
+import json
+import sqlite3
+import zipfile
 from pathlib import Path
 import tempfile
 import unittest
 
-from priceparcel.store import connect, export, registry
+from priceparcel.store import ROOT, connect, export, populate, registry
+
+
+class CompactStorageTests(unittest.TestCase):
+    def test_equal_files_and_repeated_rows_preserve_each_occurrence(self):
+        raw = (b'site_id,url,section_name,row_order,service_name,amount\n'
+               b's,https://s.test/,prices,1,repair,0\n'
+               b's,https://s.test/,prices,1,repair,0\n'
+               b's,https://s.test/,prices,1,repair,\n')
+        info = dict(size=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+        with closing(sqlite3.connect(':memory:')) as db, zipfile.ZipFile(io.BytesIO(), 'w') as archive:
+            db.execute('PRAGMA foreign_keys=ON')
+            db.executescript((ROOT/'priceparcel/schema.sql').read_text())
+            paths = ['first.csv', 'repeat.csv']
+            archive.writestr('inventory.json', json.dumps(dict.fromkeys(paths, info)))
+            for path in paths:
+                archive.writestr(path, raw)
+            populate(db, archive)
+            self.assertEqual(db.execute('SELECT count(*) FROM file_contents').fetchone(), (1,))
+            self.assertEqual(db.execute('SELECT count(*) FROM offer_values').fetchone(), (2,))
+            rows = db.execute('SELECT path,n,amount FROM offers JOIN artifacts ON artifact=id '
+                              'ORDER BY path,n').fetchall()
+            self.assertEqual(rows, [(p,n,v) for p in paths for n,v in enumerate(['0','0',''],1)])
 
 
 class SnapshotTests(unittest.TestCase):
