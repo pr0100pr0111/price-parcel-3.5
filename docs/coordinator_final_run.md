@@ -4,7 +4,7 @@
 
 После подключения SQLite пути данных относятся к автоматической выгрузке `local_data/work/`. Эталон 454 и формы 114 находятся в её каталоге data. По сообщению координатора u01 и u02 независимо сверили выборку и подтвердили её. Проверка документов: reports/source_review/review_completion_active.json. Прогон с этими входами находится в reports/reviewed-current и помечен PROVISIONAL.
 
-1. Завершить установление девяти владельцев и проверить связи между train и holdout. Сведения и ограничения: reports/coordinator_decisions/owner_followup.md и reports/source_review/readiness_after_owner_followup.json. Не утверждать, что просмотренный holdout был невидимым.
+1. Завершить установление девяти владельцев и проверить связи между train и holdout. Сведения и ограничения: [раздел об источниках](../reports/final_report.md#задача-и-данные) и reports/source_review/readiness_after_owner_followup.json. Не утверждать, что просмотренный holdout был невидимым.
 2. После обоснованного обновления config/dataset.json выполнить финальный прогон в новый каталог:
 
 ```bash
