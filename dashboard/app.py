@@ -480,6 +480,162 @@ with tab_errors:
                 "«Причина» и «Что будет при импорте» заполнены у разобранных записей."
             )
 
+            st.markdown("**Когда можно импортировать прайс?**")
+            criteria = pd.DataFrame(
+                [
+                    [
+                        "Источник и раздел",
+                        "URL, раздел, владелец и сохранённый HTML подтверждены; раздел входит в проверенный набор",
+                        "Нет подтверждения или незнакомая вёрстка — ручная проверка",
+                    ],
+                    [
+                        "Название и тип цены",
+                        "Название и тип (exact / from / range / free / cond_free / missing) валидны",
+                        "Название склеено, тип неизвестен или противоречит HTML — ручная проверка",
+                    ],
+                    [
+                        "Сумма, валюта, единица",
+                        "amount, amount_max, currency и unit заполнены по контракту",
+                        "Нет валюты, сумма потеряна, range без границ или подозрительная сумма — ручная проверка",
+                    ],
+                    [
+                        "Условия и сноски",
+                        "Условие и бесплатность перенесены в condition",
+                        "Условие потеряно, конфликтует или относится к другой строке — ручная проверка",
+                    ],
+                    [
+                        "Дубли и лишние строки",
+                        "Нет повторов ключа, лишних строк и пропусков",
+                        "Повтор ключа, лишняя строка или пропуск — ручная проверка",
+                    ],
+                    [
+                        "Проверенный шаблон",
+                        "Строки прошли валидацию полей; шаблон уже проверен",
+                        "Новый шаблон или пустой раздел — ручная проверка",
+                    ],
+                ],
+                columns=["Критерий", "Можно импортировать", "Когда нужна ручная проверка"],
+            )
+            st.dataframe(criteria, width="stretch", hide_index=True)
+            st.caption("Критерии — из раздела «Ошибки и решение об импорте» итогового отчёта; автоматический импорт всего прайса ими не обоснован.")
+
+            if a is not None and b is not None:
+                total = int(a["gold_count"])
+                exact_a = int(a["exact_count"])
+                exact_b = int(b["exact_count"])
+                if exact_a == exact_b:
+                    summary = (
+                        f"**Итог по выборке {split}.** Оба метода полностью корректно извлекли "
+                        f"{exact_a} из {total} предложений ({pct(a['exact_row_recall'])})."
+                    )
+                else:
+                    summary = (
+                        f"**Итог по выборке {split}.** Полностью корректных строк: "
+                        f"A — {exact_a} из {total} ({pct(a['exact_row_recall'])}), "
+                        f"B — {exact_b} из {total} ({pct(b['exact_row_recall'])})."
+                    )
+                if b["exact_row_precision"] > a["exact_row_precision"]:
+                    precision = (
+                        f"Точность полностью корректных строк выше у B: "
+                        f"{pct(b['exact_row_precision'])} против {pct(a['exact_row_precision'])}. "
+                    )
+                elif a["exact_row_precision"] > b["exact_row_precision"]:
+                    precision = (
+                        f"Точность полностью корректных строк выше у A: "
+                        f"{pct(a['exact_row_precision'])} против {pct(b['exact_row_precision'])}. "
+                    )
+                else:
+                    precision = f"Точность полностью корректных строк одинаковая: {pct(a['exact_row_precision'])}. "
+                if a["pred_count"] > b["pred_count"]:
+                    coverage = f"A извлекает больше строк: {whole(a['pred_count'])} против {whole(b['pred_count'])}. "
+                elif b["pred_count"] > a["pred_count"]:
+                    coverage = f"B извлекает больше строк: {whole(b['pred_count'])} против {whole(a['pred_count'])}. "
+                else:
+                    coverage = f"Оба метода вернули по {whole(a['pred_count'])} строк. "
+                if b["exact_row_recall"] + 0.01 < a["exact_row_recall"]:
+                    recall_note = (
+                        f"B пропускает больше полностью корректных строк: полнота "
+                        f"{pct(b['exact_row_recall'])} против {pct(a['exact_row_recall'])} у A. "
+                    )
+                elif a["exact_row_recall"] + 0.01 < b["exact_row_recall"]:
+                    recall_note = (
+                        f"A пропускает больше полностью корректных строк: полнота "
+                        f"{pct(a['exact_row_recall'])} против {pct(b['exact_row_recall'])} у B. "
+                    )
+                else:
+                    recall_note = f"Полнота полностью корректных строк одинаковая: {pct(a['exact_row_recall'])}. "
+                st.markdown(
+                    summary + " " + precision + coverage + recall_note
+                    + "Автоматический импорт всего прайса без дополнительной проверки не рекомендуется. "
+                    "Для проверенных шаблонов возможен выборочный импорт после валидации полей."
+                )
+            else:
+                st.info("Недостаточно метрик, чтобы сформулировать итог по выбранной выборке.")
+
+            explained = split_errors[
+                split_errors["root_cause"].fillna("").astype(str).str.strip().ne("")
+            ].copy()
+            specs = [
+                (
+                    "Сумма потеряна без валюты",
+                    explained["error_type"].astype(str).str.contains("amount", na=False)
+                    & explained["error_type"].astype(str).str.contains("currency", na=False)
+                    & (explained["method"].astype(str) == "regex"),
+                ),
+                (
+                    "Услуги не найдены в нестандартном HTML-блоке",
+                    (explained["method"].astype(str) == "html")
+                    & (explained["error_type"].astype(str) == "missed_row")
+                    & explained["root_cause"].astype(str).str.contains(
+                        "BLOCK_FIELDS|page_error", case=False, regex=True, na=False
+                    ),
+                ),
+                (
+                    "Условие или бесплатность потеряны",
+                    explained["error_type"].astype(str).str.contains("condition", na=False)
+                    | explained["root_cause"].astype(str).str.contains(
+                        "услов|сноск|price-note|бесплат", case=False, regex=True, na=False
+                    ),
+                ),
+            ]
+            examples = []
+            used = set()
+            for label, mask in specs:
+                candidates = explained[mask & ~explained.index.isin(used)]
+                if not candidates.empty:
+                    row = candidates.iloc[0]
+                    used.add(row.name)
+                    examples.append((label, row))
+            for _, row in explained[~explained.index.isin(used)].iterrows():
+                if len(examples) >= 3:
+                    break
+                examples.append(("Другой пример", row))
+                used.add(row.name)
+
+            if examples:
+                st.markdown("**Почему это важно: реальные примеры**")
+                example_rows = []
+                for label, row in examples[:3]:
+                    raw = str(row.get("raw_text", "")).replace("\n", " ").strip()
+                    if len(raw) > 120:
+                        raw = raw[:117] + "..."
+                    cause = str(row.get("root_cause", "")).strip()
+                    impact = str(row.get("import_impact", "")).strip()
+                    why = cause
+                    if impact and impact.casefold() != "nan":
+                        why = f"{why} → {impact}" if why else impact
+                    if len(why) > 260:
+                        why = why[:257] + "..."
+                    example_rows.append({
+                        "Что случилось": label,
+                        "Пример": f"{method_name(row['method'])} · {row['site_id']} · строка {row['row_order']}: «{raw}»",
+                        "Почему нужна проверка": why,
+                    })
+                st.dataframe(pd.DataFrame(example_rows), width="stretch", hide_index=True)
+                st.caption("Примеры взяты из errors_catalog.csv: только записи, у которых уже заполнена причина.")
+            else:
+                st.info("В этой выборке нет разобранных ошибок с причиной.")
+
 with tab_speed:
     if benchmarks.empty:
         st.info("Нет данных: benchmarks.csv")
