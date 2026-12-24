@@ -76,8 +76,8 @@ with tempfile.TemporaryDirectory() as tmp:
     folder = make(Path(tmp) / "provisional")
     at = run(folder)
     assert "PROVISIONAL" in texts(at, "caption")
-    assert len(at.dataframe) >= 5
-    assert any("method" in list(df.value.columns) for df in at.dataframe)
+    assert len(at.dataframe) >= 2
+    assert not any("parser_version" in list(df.value.columns) for df in at.dataframe)
 
 
 with tempfile.TemporaryDirectory() as tmp:

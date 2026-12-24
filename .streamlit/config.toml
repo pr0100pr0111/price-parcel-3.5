@@ -3,3 +3,11 @@ toolbarMode = "viewer"
 
 [browser]
 gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#FC3F1D"
+backgroundColor = "#FFFDF7"
+secondaryBackgroundColor = "#FFF3C4"
+textColor = "#1F1F1F"
+font = "sans serif"

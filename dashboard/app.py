@@ -27,6 +27,15 @@ except (Exception, SystemExit):
 
 METHOD_LABEL = {"regex": "A · regex", "html": "B · HTML"}
 SHORT_LABEL = {"regex": "A", "html": "B"}
+YANDEX_RED = "#FC3F1D"
+YANDEX_YELLOW = "#F2C200"
+CHART_COLORS = [YANDEX_RED, YANDEX_YELLOW]
+SPEED_COLORS = {
+    "A, 1 процесс": "#FC3F1D",
+    "A, 2 процесса": "#F59A8C",
+    "B, 1 процесс": "#F2C200",
+    "B, 2 процесса": "#B58B00",
+}
 
 
 def data_dir_from_args():
@@ -104,14 +113,14 @@ def method_name(value):
 def error_group(value):
     value = str(value)
     if value == "missed_row":
-        return "не нашёл строку"
+        return "Не нашёл строку"
     if value == "extra_or_duplicate_row":
-        return "лишняя / дубль"
+        return "Лишняя / дубль"
     if value == "condition":
-        return "условие"
+        return "Условие"
     if "service_name" in value:
-        return "название / поля"
-    return "цена / тип"
+        return "Название / поля"
+    return "Цена / тип"
 
 
 manifest = {}
@@ -152,6 +161,7 @@ STATE_TEXT = {
 }
 
 st.title("Кейс 05: A и B — два парсера на одних данных")
+st.markdown("<style>h1 { color: #FC3F1D; }</style>", unsafe_allow_html=True)
 try:
     shown = FOLDER.relative_to(ROOT)
 except ValueError:
@@ -167,6 +177,21 @@ st.markdown(
     "**B** разбирает структуру HTML: таблицы, блоки и повторы. "
     "Эталон, разбиение и правила оценки у них общие — различается только способ извлечения."
 )
+
+st.markdown("**Как читать цифры**")
+left_help, right_help = st.columns(2)
+with left_help:
+    st.markdown(
+        "- **Эталон** — ручная разметка, с которой сравниваем парсеры.\n"
+        "- **Точность** — из найденных строк доля правильных: 90% = 9 из 10 найденных верны.\n"
+        "- **Полнота** — из строк эталона доля найденных: 75% = парсер нашёл 3/4 эталонных строк."
+    )
+with right_help:
+    st.markdown(
+        "- **Строк в разметке** — сколько эталонных строк на сайте или в выборке.\n"
+        "- **Полные строки** — все поля совпали: название, тип, сумма, валюта, единица, условие.\n"
+        "- **Успешный сайт** — по полным строкам полнота ≥ 80% и точность ≥ 90%."
+    )
 
 split_values = []
 for table in (summary, by_site):
@@ -219,28 +244,33 @@ else:
             success = f"{int(method_sites['site_success'].sum())} / {len(method_sites)}"
         rows.append({
             "Метод": method_name(method),
-            "Версия": current.get("parser_version", "—"),
             "Нашёл строк": whole(current["pred_count"]),
-            "В эталоне": whole(current["gold_count"]),
+            "Строк в разметке": whole(current["gold_count"]),
             "Точность": pct(current["precision"]),
             "Полнота": pct(current["recall"]),
-            "Полностью правильных": f"{whole(current['exact_count'])} / {whole(current['gold_count'])}",
-            "Успешных сайтов": success,
+            "Полные строки": f"{whole(current['exact_count'])} / {whole(current['gold_count'])}",
+            "Сайтов по порогу": success,
         })
     st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+    st.caption("«Нашёл строк» — сколько строк вернул парсер. «Строк в разметке» — сколько строк эталона на этой выборке. Точность считается от найденных, полнота — от разметки.")
 
     chart = pd.DataFrame(
         {
-            "Точность": [a["precision"] * 100 if a is not None else None,
-                          b["precision"] * 100 if b is not None else None],
-            "Полнота": [a["recall"] * 100 if a is not None else None,
-                        b["recall"] * 100 if b is not None else None],
-            "Полные строки": [a["exact_row_acc"] * 100 if a is not None else None,
-                              b["exact_row_acc"] * 100 if b is not None else None],
+            "A · regex": [
+                a["precision"] * 100 if a is not None else None,
+                a["recall"] * 100 if a is not None else None,
+                a["exact_row_acc"] * 100 if a is not None else None,
+            ],
+            "B · HTML": [
+                b["precision"] * 100 if b is not None else None,
+                b["recall"] * 100 if b is not None else None,
+                b["exact_row_acc"] * 100 if b is not None else None,
+            ],
         },
-        index=["A · regex", "B · HTML"],
+        index=["Точность", "Полнота", "Полные строки"],
     )
-    st.bar_chart(chart)
+    st.bar_chart(chart, color=CHART_COLORS)
+    st.caption("Точность и полнота — в процентах; «полные строки» — доля строк, где совпали все поля.")
     if a is not None and b is not None:
         left, right = st.columns(2)
         with left:
@@ -266,9 +296,8 @@ tab_compare, tab_errors, tab_speed, tab_required = st.tabs(
 
 with tab_compare:
     st.markdown(
-        "Точность отвечает на вопрос «если парсер что-то нашёл, насколько это верно», "
-        "полнота — «какую долю эталона он вообще нашёл». Поэтому парсер может быть очень точным "
-        "и при этом бесполезным: если он молчит на новых сайтах."
+        "Полнота показывает, сколько эталона парсер вообще нашёл. Поэтому парсер может быть очень точным "
+        "и при этом бесполезным: если он молчит на новых сайтах, точность не спасает."
     )
 
     if sites_split.empty:
@@ -277,7 +306,8 @@ with tab_compare:
         site_chart = sites_split.pivot(index="site_id", columns="method", values="recall")
         site_chart = site_chart.rename(columns=METHOD_LABEL).fillna(0.0) * 100
         st.write("**Полнота по сайтам, %**")
-        st.bar_chart(site_chart)
+        st.bar_chart(site_chart, color=CHART_COLORS)
+        st.caption("Столбик — доля эталонных строк, которую парсер нашёл на сайте. 0% значит, что он не нашёл там ни одной строки.")
 
         site_rows = []
         for site_id in sorted(sites_split["site_id"].astype(str).unique()):
@@ -287,7 +317,7 @@ with tab_compare:
             gold_value = int(current.iloc[0]["gold_count"])
             site_rows.append({
                 "Сайт": site_id,
-                "В эталоне": gold_value,
+                "Строк в разметке": gold_value,
                 "A: нашёл": int(a_row.iloc[0]["pred_count"]) if not a_row.empty else None,
                 "A: полнота": pct(a_row.iloc[0]["recall"]) if not a_row.empty else "—",
                 "B: нашёл": int(b_row.iloc[0]["pred_count"]) if not b_row.empty else None,
@@ -295,6 +325,7 @@ with tab_compare:
             })
         site_table = pd.DataFrame(site_rows).sort_values("B: полнота")
         st.dataframe(site_table, width="stretch", hide_index=True)
+        st.caption("«Строк в разметке» — эталонные строки сайта; «нашёл» — сколько вернул парсер; полнота — доля эталона. Ноль у B — он не нашёл знакомую структуру.")
 
     if a is not None and b is not None:
         field_rows = []
@@ -313,7 +344,8 @@ with tab_compare:
                 "B": float(b[column]) * 100,
             })
         st.write("**Полнота по полям, %**")
-        st.bar_chart(pd.DataFrame(field_rows).set_index("Поле"))
+        st.bar_chart(pd.DataFrame(field_rows).set_index("Поле"), color=CHART_COLORS)
+        st.caption("Какую долю эталонных значений поля парсер нашёл. Например, 100% по «Сумме» — суммы найдены во всех эталонных строках.")
 
 with tab_errors:
     if errors.empty:
@@ -335,11 +367,12 @@ with tab_errors:
             )
             split_errors["Группа"] = split_errors["error_type"].map(error_group)
             error_chart = (
-                split_errors.groupby(["method", "Группа"]).size().unstack(fill_value=0)
-                .rename(index=METHOD_LABEL)
+                split_errors.groupby(["Группа", "method"]).size().unstack(fill_value=0)
+                .rename(columns=METHOD_LABEL)
             )
             st.write("**Ошибки по типам**")
-            st.bar_chart(error_chart)
+            st.bar_chart(error_chart, color=CHART_COLORS)
+            st.caption("Одна запись — одна ошибка каталога: пропуск строки, лишняя строка или неверный набор полей. Сравнивай типы, а не только общее число.")
 
             counts = split_errors.groupby("method").size()
             missed = split_errors[split_errors["error_type"] == "missed_row"].groupby("method").size()
@@ -361,8 +394,22 @@ with tab_errors:
                 detail = detail[detail["error_type"].astype(str) == choice_type]
             wanted = [c for c in ["site_id", "row_order", "error_type", "raw_text", "root_cause",
                                   "import_impact", "review_status"] if c in detail.columns]
-            st.dataframe(detail[wanted], width="stretch", hide_index=True)
-            st.caption(f"Разобрано: {int((errors['review_status'] == 'source_analyzed').sum())} из {len(errors)} записей.")
+            detail_view = detail[wanted].rename(columns={
+                "site_id": "Сайт",
+                "row_order": "Строка",
+                "error_type": "Тип ошибки",
+                "raw_text": "Текст из HTML",
+                "root_cause": "Причина",
+                "import_impact": "Что будет при импорте",
+                "review_status": "Разбор",
+            })
+            if "Разбор" in detail_view.columns:
+                detail_view["Разбор"] = detail_view["Разбор"].map({
+                    "source_analyzed": "разобрано",
+                    "pending": "ещё не разобрано",
+                }).fillna(detail_view["Разбор"])
+            st.dataframe(detail_view, width="stretch", hide_index=True)
+            st.caption("«Причина» и «Что будет при импорте» заполнены только у разобранных записей; остальные — из автоматического каталога.")
 
 with tab_speed:
     if benchmarks.empty:
@@ -372,18 +419,24 @@ with tab_speed:
     else:
         bench = benchmarks.copy()
         bench["Подпись"] = bench.apply(
-            lambda row: f"{SHORT_LABEL.get(str(row['method']), row['method'])}, {int(row['workers'])} проц.",
+            lambda row: f"{SHORT_LABEL.get(str(row['method']), row['method'])}, "
+                        f"{int(row['workers'])} {'процесс' if int(row['workers']) == 1 else 'процесса'}",
             axis=1,
         )
+        speed_order = ["A, 1 процесс", "A, 2 процесса", "B, 1 процесс", "B, 2 процесса"]
         st.write("**Время работы, секунды**")
         time_chart = bench.pivot_table(index="volume_pages", columns="Подпись", values="seconds", aggfunc="mean")
-        st.line_chart(time_chart)
+        time_chart = time_chart[[c for c in speed_order if c in time_chart.columns]]
+        st.line_chart(time_chart, color=[SPEED_COLORS[c] for c in time_chart.columns])
+        st.caption("Точка — медиана трёх повторов; ниже — быстрее. Для каждого парсера две линии: 1 и 2 процесса.")
 
         memory_column = "peak_rss_mib" if "peak_rss_mib" in bench.columns else "peak_ram_mb"
         if memory_column in bench.columns:
             st.write("**Память, МиБ**")
             memory_chart = bench.pivot_table(index="volume_pages", columns="Подпись", values=memory_column, aggfunc="mean")
-            st.line_chart(memory_chart)
+            memory_chart = memory_chart[[c for c in speed_order if c in memory_chart.columns]]
+            st.line_chart(memory_chart, color=[SPEED_COLORS[c] for c in memory_chart.columns])
+            st.caption("Пик RSS: сумма по процессам. Два процесса обрабатывают быстрее, но занимают больше памяти.")
 
         max_volume = int(bench["volume_pages"].max())
         final_bench = bench[bench["volume_pages"] == max_volume].copy()
@@ -391,7 +444,22 @@ with tab_speed:
                                    "pages_per_sec", "rows", "pages_with_prices", "errors", "empty_pages"]
                         if c in final_bench.columns]
         st.write(f"**На {max_volume} разделах**")
-        st.dataframe(final_bench[show_columns], width="stretch", hide_index=True)
+        bench_view = final_bench[show_columns].copy()
+        if "method" in bench_view.columns:
+            bench_view["method"] = bench_view["method"].map(METHOD_LABEL).fillna(bench_view["method"])
+        bench_view = bench_view.rename(columns={
+            "method": "Парсер",
+            "workers": "Процессов",
+            "seconds": "Время, с",
+            "peak_rss_mib": "Пик памяти, МиБ",
+            "peak_ram_mb": "Пик памяти, МиБ",
+            "pages_per_sec": "Разделов/с",
+            "rows": "Строк",
+            "pages_with_prices": "Разделов с ценой",
+            "errors": "Ошибок",
+            "empty_pages": "Пустых разделов",
+        })
+        st.dataframe(bench_view, width="stretch", hide_index=True)
 
         if all(c in final_bench.columns for c in ("seconds", "pages_with_prices", "errors", "empty_pages")):
             a1 = final_bench[(final_bench["method"].astype(str) == "regex") & (final_bench["workers"] == 1)]
@@ -412,10 +480,27 @@ with tab_speed:
             restart_columns = [c for c in ["method", "volume_pages", "mode", "losses", "extra_rows",
                                             "duplicate_keys", "added_duplicate_keys", "identical", "rows"]
                                if c in restarts.columns]
-            st.dataframe(restarts[restart_columns], width="stretch", hide_index=True)
+            restart_view = restarts[restart_columns].copy()
+            if "method" in restart_view.columns:
+                restart_view["method"] = restart_view["method"].map(METHOD_LABEL).fillna(restart_view["method"])
+            if "mode" in restart_view.columns:
+                restart_view["mode"] = restart_view["mode"].map({
+                    "sequential_vs_parallel": "1 против 2 процессов",
+                    "sigkill": "SIGKILL и продолжение",
+                    "missing_file": "Пропал HTML",
+                }).fillna(restart_view["mode"])
+            if "identical" in restart_view.columns:
+                restart_view["identical"] = restart_view["identical"].map({True: "да", False: "нет"}).fillna(restart_view["identical"])
+            restart_view = restart_view.rename(columns={
+                "method": "Парсер", "volume_pages": "Разделов", "mode": "Проверка",
+                "losses": "Потери", "extra_rows": "Лишние строки", "duplicate_keys": "Повторы",
+                "added_duplicate_keys": "Новые повторы", "identical": "Совпало", "rows": "Строк",
+            })
+            st.dataframe(restart_view, width="stretch", hide_index=True)
             st.caption(
                 f"Все проверки совпали: {bool(restarts['identical'].all())}; "
-                f"потерь: {int(restarts['losses'].sum()) if 'losses' in restarts.columns else '—'}."
+                f"потерь: {int(restarts['losses'].sum()) if 'losses' in restarts.columns else '—'}. "
+                "Смысл: остановить обработку и продолжить с сохранённого места — результат должен совпасть с непрерывным запуском."
             )
 
 with tab_required:
@@ -447,13 +532,5 @@ with tab_required:
                      f"процессов: {', '.join(map(str, workers)) or '—'}; повторов: {repeats if repeats is not None else '—'}"),
     ]
     st.markdown("**Что требовалось по кейсу — и что получилось**")
-    st.dataframe(pd.DataFrame(requirements, columns=["Требование", "Факт"]), width="stretch", hide_index=True)
-
-    with st.expander("Сырые метрики по методам"):
-        st.dataframe(summary, width="stretch", hide_index=True)
-    with st.expander("Метрики по сайтам"):
-        st.dataframe(by_site, width="stretch", hide_index=True)
-    if not gold.empty and "price_type" in gold.columns:
-        with st.expander("Эталон по типам цен"):
-            types = gold["price_type"].value_counts().rename_axis("price_type").reset_index(name="строк")
-            st.dataframe(types, width="stretch", hide_index=True)
+    st.dataframe(pd.DataFrame(requirements, columns=["Что проверяем", "Результат"]), width="stretch", hide_index=True)
+    st.caption("Эталон — ручная разметка, с которой сравниваются парсеры; сверка 25% — сколько эталонных строк независимо проверили два участника; Big Data — нагрузочный прогон на 320 разделах с повторами.")
